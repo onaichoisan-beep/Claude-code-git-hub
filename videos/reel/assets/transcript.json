@@ -1,0 +1,608 @@
+[
+  {
+    "text": "so",
+    "start": 0,
+    "end": 0.11,
+    "id": "w0"
+  },
+  {
+    "text": "I",
+    "start": 0.12,
+    "end": 0.14,
+    "id": "w1"
+  },
+  {
+    "text": "was",
+    "start": 0.21,
+    "end": 0.33,
+    "id": "w2"
+  },
+  {
+    "text": "actually",
+    "start": 0.33,
+    "end": 0.76,
+    "id": "w3"
+  },
+  {
+    "text": "reading",
+    "start": 0.81,
+    "end": 1.19,
+    "id": "w4"
+  },
+  {
+    "text": "this",
+    "start": 1.19,
+    "end": 1.39,
+    "id": "w5"
+  },
+  {
+    "text": "book",
+    "start": 1.46,
+    "end": 1.68,
+    "id": "w6"
+  },
+  {
+    "text": "and",
+    "start": 1.68,
+    "end": 1.85,
+    "id": "w7"
+  },
+  {
+    "text": "I",
+    "start": 1.85,
+    "end": 1.9,
+    "id": "w8"
+  },
+  {
+    "text": "suddenly",
+    "start": 1.9,
+    "end": 2.34,
+    "id": "w9"
+  },
+  {
+    "text": "felt",
+    "start": 2.37,
+    "end": 2.59,
+    "id": "w10"
+  },
+  {
+    "text": "sleepy.",
+    "start": 2.59,
+    "end": 3.01,
+    "id": "w11"
+  },
+  {
+    "text": "So",
+    "start": 3.13,
+    "end": 3.19,
+    "id": "w12"
+  },
+  {
+    "text": "I",
+    "start": 3.19,
+    "end": 3.23,
+    "id": "w13"
+  },
+  {
+    "text": "decided",
+    "start": 3.23,
+    "end": 3.6,
+    "id": "w14"
+  },
+  {
+    "text": "to",
+    "start": 3.6,
+    "end": 3.64,
+    "id": "w15"
+  },
+  {
+    "text": "make",
+    "start": 3.71,
+    "end": 3.84,
+    "id": "w16"
+  },
+  {
+    "text": "a",
+    "start": 3.84,
+    "end": 3.91,
+    "id": "w17"
+  },
+  {
+    "text": "coffee",
+    "start": 3.91,
+    "end": 4.21,
+    "id": "w18"
+  },
+  {
+    "text": "for",
+    "start": 4.24,
+    "end": 4.4,
+    "id": "w19"
+  },
+  {
+    "text": "myself.",
+    "start": 4.61,
+    "end": 4.89,
+    "id": "w20"
+  },
+  {
+    "text": "That's",
+    "start": 4.89,
+    "end": 5.22,
+    "id": "w21"
+  },
+  {
+    "text": "why",
+    "start": 5.25,
+    "end": 5.38,
+    "id": "w22"
+  },
+  {
+    "text": "I",
+    "start": 5.38,
+    "end": 5.43,
+    "id": "w23"
+  },
+  {
+    "text": "think",
+    "start": 5.43,
+    "end": 5.71,
+    "id": "w24"
+  },
+  {
+    "text": "why",
+    "start": 5.71,
+    "end": 5.79,
+    "id": "w25"
+  },
+  {
+    "text": "does",
+    "start": 5.86,
+    "end": 6.08,
+    "id": "w26"
+  },
+  {
+    "text": "coffee",
+    "start": 6.1,
+    "end": 6.42,
+    "id": "w27"
+  },
+  {
+    "text": "take",
+    "start": 6.42,
+    "end": 6.64,
+    "id": "w28"
+  },
+  {
+    "text": "away",
+    "start": 6.64,
+    "end": 6.86,
+    "id": "w29"
+  },
+  {
+    "text": "our",
+    "start": 6.86,
+    "end": 7.02,
+    "id": "w30"
+  },
+  {
+    "text": "need.",
+    "start": 7.02,
+    "end": 7.38,
+    "id": "w31"
+  },
+  {
+    "text": "Then",
+    "start": 7.53,
+    "end": 7.62,
+    "id": "w32"
+  },
+  {
+    "text": "I",
+    "start": 7.62,
+    "end": 7.66,
+    "id": "w33"
+  },
+  {
+    "text": "researched",
+    "start": 7.67,
+    "end": 8.23,
+    "id": "w34"
+  },
+  {
+    "text": "a",
+    "start": 8.23,
+    "end": 8.28,
+    "id": "w35"
+  },
+  {
+    "text": "little",
+    "start": 8.28,
+    "end": 8.72,
+    "id": "w36"
+  },
+  {
+    "text": "bit.",
+    "start": 8.72,
+    "end": 9.04,
+    "id": "w37"
+  },
+  {
+    "text": "Caffeine",
+    "start": 9.04,
+    "end": 9.52,
+    "id": "w38"
+  },
+  {
+    "text": "is",
+    "start": 9.52,
+    "end": 9.63,
+    "id": "w39"
+  },
+  {
+    "text": "actually",
+    "start": 9.67,
+    "end": 10.13,
+    "id": "w40"
+  },
+  {
+    "text": "methylxanthine",
+    "start": 10.13,
+    "end": 10.97,
+    "id": "w41"
+  },
+  {
+    "text": "that",
+    "start": 10.97,
+    "end": 11.21,
+    "id": "w42"
+  },
+  {
+    "text": "wakes",
+    "start": 11.21,
+    "end": 11.51,
+    "id": "w43"
+  },
+  {
+    "text": "us",
+    "start": 11.51,
+    "end": 11.63,
+    "id": "w44"
+  },
+  {
+    "text": "up",
+    "start": 11.63,
+    "end": 11.75,
+    "id": "w45"
+  },
+  {
+    "text": "by",
+    "start": 11.75,
+    "end": 11.87,
+    "id": "w46"
+  },
+  {
+    "text": "A,",
+    "start": 11.87,
+    "end": 12.05,
+    "id": "w47"
+  },
+  {
+    "text": "B,",
+    "start": 12.05,
+    "end": 12.23,
+    "id": "w48"
+  },
+  {
+    "text": "C,",
+    "start": 12.23,
+    "end": 12.48,
+    "id": "w49"
+  },
+  {
+    "text": "D,",
+    "start": 12.48,
+    "end": 12.64,
+    "id": "w50"
+  },
+  {
+    "text": "E.",
+    "start": 12.64,
+    "end": 12.95,
+    "id": "w51"
+  },
+  {
+    "text": "A",
+    "start": 12.95,
+    "end": 13.25,
+    "id": "w52"
+  },
+  {
+    "text": "is",
+    "start": 13.28,
+    "end": 13.41,
+    "id": "w53"
+  },
+  {
+    "text": "endogonist",
+    "start": 13.41,
+    "end": 14.05,
+    "id": "w54"
+  },
+  {
+    "text": "at",
+    "start": 14.09,
+    "end": 14.24,
+    "id": "w55"
+  },
+  {
+    "text": "adenosine",
+    "start": 14.24,
+    "end": 14.96,
+    "id": "w56"
+  },
+  {
+    "text": "A1",
+    "start": 14.96,
+    "end": 15.28,
+    "id": "w57"
+  },
+  {
+    "text": "and",
+    "start": 15.28,
+    "end": 15.52,
+    "id": "w58"
+  },
+  {
+    "text": "A2",
+    "start": 15.52,
+    "end": 15.84,
+    "id": "w59"
+  },
+  {
+    "text": "receptor.",
+    "start": 15.84,
+    "end": 16.72,
+    "id": "w60"
+  },
+  {
+    "text": "In",
+    "start": 16.72,
+    "end": 16.88,
+    "id": "w61"
+  },
+  {
+    "text": "turn",
+    "start": 16.88,
+    "end": 17.2,
+    "id": "w62"
+  },
+  {
+    "text": "Bis",
+    "start": 17.2,
+    "end": 17.44,
+    "id": "w63"
+  },
+  {
+    "text": "the",
+    "start": 17.44,
+    "end": 17.68,
+    "id": "w64"
+  },
+  {
+    "text": "blockage",
+    "start": 17.68,
+    "end": 18.28,
+    "id": "w65"
+  },
+  {
+    "text": "that",
+    "start": 18.32,
+    "end": 18.64,
+    "id": "w66"
+  },
+  {
+    "text": "it",
+    "start": 18.64,
+    "end": 18.8,
+    "id": "w67"
+  },
+  {
+    "text": "does",
+    "start": 18.8,
+    "end": 19.11,
+    "id": "w68"
+  },
+  {
+    "text": "at",
+    "start": 19.13,
+    "end": 19.25,
+    "id": "w69"
+  },
+  {
+    "text": "brain",
+    "start": 19.29,
+    "end": 19.76,
+    "id": "w70"
+  },
+  {
+    "text": "sleepiness",
+    "start": 19.76,
+    "end": 20.23,
+    "id": "w71"
+  },
+  {
+    "text": "signals",
+    "start": 20.37,
+    "end": 21.04,
+    "id": "w72"
+  },
+  {
+    "text": "and",
+    "start": 21.04,
+    "end": 21.26,
+    "id": "w73"
+  },
+  {
+    "text": "Cinhibits",
+    "start": 21.26,
+    "end": 21.91,
+    "id": "w74"
+  },
+  {
+    "text": "PDE",
+    "start": 21.94,
+    "end": 22.15,
+    "id": "w75"
+  },
+  {
+    "text": "which",
+    "start": 22.15,
+    "end": 22.53,
+    "id": "w76"
+  },
+  {
+    "text": "in",
+    "start": 22.53,
+    "end": 22.68,
+    "id": "w77"
+  },
+  {
+    "text": "turn",
+    "start": 22.68,
+    "end": 22.98,
+    "id": "w78"
+  },
+  {
+    "text": "raises",
+    "start": 22.98,
+    "end": 23.43,
+    "id": "w79"
+  },
+  {
+    "text": "C,",
+    "start": 23.43,
+    "end": 23.64,
+    "id": "w80"
+  },
+  {
+    "text": "A,",
+    "start": 23.64,
+    "end": 23.87,
+    "id": "w81"
+  },
+  {
+    "text": "M,",
+    "start": 23.87,
+    "end": 24.06,
+    "id": "w82"
+  },
+  {
+    "text": "Pand",
+    "start": 24.16,
+    "end": 24.38,
+    "id": "w83"
+  },
+  {
+    "text": "Dis",
+    "start": 24.38,
+    "end": 24.59,
+    "id": "w84"
+  },
+  {
+    "text": "enhances",
+    "start": 24.6,
+    "end": 25.2,
+    "id": "w85"
+  },
+  {
+    "text": "dopamine",
+    "start": 25.2,
+    "end": 25.91,
+    "id": "w86"
+  },
+  {
+    "text": "signaling.",
+    "start": 26.01,
+    "end": 26.72,
+    "id": "w87"
+  },
+  {
+    "text": "he",
+    "start": 26.72,
+    "end": 26.85,
+    "id": "w88"
+  },
+  {
+    "text": "triggers",
+    "start": 26.89,
+    "end": 27.43,
+    "id": "w89"
+  },
+  {
+    "text": "adrenal",
+    "start": 27.43,
+    "end": 27.93,
+    "id": "w90"
+  },
+  {
+    "text": "epinephrine",
+    "start": 27.93,
+    "end": 28.72,
+    "id": "w91"
+  },
+  {
+    "text": "which",
+    "start": 28.72,
+    "end": 29.02,
+    "id": "w92"
+  },
+  {
+    "text": "in",
+    "start": 29.02,
+    "end": 29.14,
+    "id": "w93"
+  },
+  {
+    "text": "turns",
+    "start": 29.14,
+    "end": 29.43,
+    "id": "w94"
+  },
+  {
+    "text": "wakes",
+    "start": 29.43,
+    "end": 29.74,
+    "id": "w95"
+  },
+  {
+    "text": "us",
+    "start": 29.85,
+    "end": 29.86,
+    "id": "w96"
+  },
+  {
+    "text": "up",
+    "start": 29.86,
+    "end": 30,
+    "id": "w97"
+  },
+  {
+    "text": "subscribe",
+    "start": 30,
+    "end": 30.34,
+    "id": "w98"
+  },
+  {
+    "text": "for",
+    "start": 30.43,
+    "end": 30.59,
+    "id": "w99"
+  },
+  {
+    "text": "more",
+    "start": 30.59,
+    "end": 30.76,
+    "id": "w100"
+  }
+]
