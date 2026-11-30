@@ -1,0 +1,9 @@
+assets/clips/
+assets/audio/
+assets/baked/
+renders/
+.hyperframes/
+.snap*/
+*.mp4
+*.wav
+*.mp3
