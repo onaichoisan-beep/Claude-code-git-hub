@@ -15,7 +15,7 @@ M = HERE / "media"
 OUT = HERE / "renders"; OUT.mkdir(exist_ok=True)
 W, H, FPS, SR = 1080, 1920, 30, 48000
 ORANGE = (0xF4, 0x7B, 0x20)
-VERSION = "v4.1"
+VERSION = "v5"
 
 GRADE = ("zscale=t=linear:npl=100,format=gbrpf32le,tonemap=hable:desat=0,"
          "zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p,"
@@ -71,6 +71,26 @@ MONTAGE = [  # clip, in, out(max), beats, impact strength
     (1040, 1.60, 3.60, 3, 0.12),   # garnish
     (1041, 0.30, 3.20, 4, 0.12),   # final tray
 ]
+# v5: camera move inside each montage shot (varied, subtle) and the transition INTO the next shot
+MOVES = ["push", "pan_r", "pull", "pan_l", "push", "pull", "cook", "push", "push", "pan_d",
+         "pull", "push", "pan_d", "pull", "slow_push"]
+# keyed by OUTGOING shot index in `shots` (0-2 hook, 3-17 montage, 18 tasting, 19-21 final line)
+CUTS = {0: "zoom", 1: "zoom", 2: "zoom",
+        3: "push",            # oil pour -> oil heats: new shot slides in
+        4: "ramp", 5: "ramp", # oil heats -> veg in -> veg toss: speed ramps
+        6: "whip_up+flash",   # veg toss -> FIRE: whip up with the flame + warm flash
+        7: "flash",           # fire -> sauce: fire bloom out
+        8: "whip_left",       # sauce -> noodles lifted (cook)
+        9: "shake",           # noodles lifted -> noodles land in the wok
+        10: "match", 11: "match",   # wok -> wok -> wok: soft match dissolve, wok held in place
+        12: "whip_right",     # spring onion -> toss
+        13: "ramp",           # toss -> toss close
+        14: "spin",           # toss close -> into tray
+        15: "ramp", 16: "ramp",     # into tray -> garnish -> hero tray
+        17: "zoom", 18: "zoom", 19: "zoom", 20: "zoom"}
+MATCH_IN = {11: (1.30, (0.55, 0.62))}   # 1032 arrives scaled so its wok lines up with 1031, then eases out
+TAIL = 10                                  # extra decoded frames per shot (ramps / overlaps)
+
 TASTE = dict(clip=1043, a=1.25, b=3.45, kind="foley", label="tasting bite",
              zoom=dict(type="punch", c=(0.30, 0.66), steps=[("beat", 1.25)]))
 FINAL = [  # final line, pauses removed; zoom changes hide the jump cuts
@@ -124,7 +144,7 @@ for clip, a, bmax, nb, imp in MONTAGE:
     z = (dict(type="punch", c=(0.16, 0.36), steps=[("beat", 1.12)]) if imp == "cook"
          else dict(type="impact", amt=imp))
     shots.append(dict(clip=clip, a=a, b=a + d * speed, t0=t0, t1=t1, speed=speed,
-                      kind="sizzle", zoom=z, label=f"cook {clip}", dir=1 if len(shots) % 2 else -1))
+                      kind="sizzle", zoom=z, label=f"cook {clip}", move=MOVES[len(shots) - 3]))
     bi += nb
 t = beatsT[bi]
 logo_T = beatsT[bi + AFTER_MONTAGE_BEATS]
@@ -164,11 +184,20 @@ def zoom_at(s, tl):
     """scale and centre for local time tl (s)."""
     z = s["zoom"]
     dur = s["t1"] - s["t0"]
-    if z["type"] == "impact":           # v4: food shots glide (alternate push-in / pull-out) instead of snapping
-        amt = 0.07 if z["amt"] >= 0.1 else 0.05
-        u = ease_io(tl / dur)
-        sc = 1 + amt * u if s.get("dir", 1) > 0 else 1 + amt * (1 - u)
-        return sc, (0.5, 0.55)
+    if z["type"] == "impact":           # v5: varied subtle camera moves (push / pull / pans)
+        u = ease_io(tl / dur); mv = s.get("move", "push")
+        if mv == "push": sc, c = 1.0 + 0.07 * u, (0.5, 0.55)
+        elif mv == "slow_push": sc, c = 1.0 + 0.05 * u, (0.5, 0.55)
+        elif mv == "pull": sc, c = 1.07 - 0.07 * u, (0.5, 0.55)
+        elif mv == "pan_r": sc, c = 1.08, (0.465 + 0.07 * u, 0.55)
+        elif mv == "pan_l": sc, c = 1.08, (0.535 - 0.07 * u, 0.55)
+        elif mv == "pan_d": sc, c = 1.08, (0.5, 0.465 + 0.07 * u)
+        else: sc, c = 1.0 + 0.07 * u, (0.5, 0.55)
+        si = shots.index(s)
+        if si in MATCH_IN and tl < 0.5:
+            ms, mc = MATCH_IN[si]; k = ease_io(tl / 0.5)
+            sc = sc * (ms + (1 - ms) * k); c = (mc[0] + (c[0] - mc[0]) * k, mc[1] + (c[1] - mc[1]) * k)
+        return sc, c
     if z["type"] == "push":
         return 1 + 0.04 * tl / LOGO_DUR, (0.5, 0.5)
     sc = z.get("start", 1.0)
@@ -226,7 +255,7 @@ def decode(s, n):
         im = np.array(Image.open(M / "ref2/logo_frame.png").convert("RGB"))
         return [im] * n
     src = M / f"raw/IMG_{s['clip']}.MOV"
-    dur = s["b"] - s["a"] + 0.3
+    dur = s["b"] - s["a"] + 0.3 + TAIL / FPS * s["speed"]   # v5: extra tail for ramps/overlaps
     vf = f"{GRADE},setpts=(PTS-STARTPTS)/{s['speed']:.4f},fps={FPS},scale={W}:{H},format=rgb24"
     raw = run(["ffmpeg", "-v", "error", "-ss", f"{s['a']}", "-t", f"{dur}", "-i", str(src),
                "-vf", vf, "-f", "rawvideo", "-"], capture_output=True).stdout
@@ -330,34 +359,50 @@ def render_video(path):
     hook = G.HookText(TEXT_WORDS, TEXT_LINE_Y)
     lmap = G.LondonMap(centre=(540, 610), width=820)
     stick = [(fi, ts, G.Sticker(tx, em, col)) for fi, ts, tx, em, col in STICKERS]
+    import transitions as X
     prev_mask = None
-    for s in shots:
+    prev_tail = None
+
+    def compose(s, fr, tl):
+        nonlocal prev_mask
+        sc, c = zoom_at(s, tl)
+        img = transform(fr, sc, c).astype(np.float32)
+        if s.get("text"):                    # map + words BEHIND the person
+            tsrc = s["a"] + tl
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            lmap.layer(tsrc - MAP_AT, lay)
+            hook.layer(tsrc, lay, compact_at=MAP_AT, compact=TEXT_COMPACT)
+            lay = np.array(lay).astype(np.float32) / 255.0
+            m = person_mask(img.astype(np.uint8))
+            prev_mask = m if prev_mask is None else 0.6 * m + 0.4 * prev_mask
+            a = lay[..., 3:4] * (1 - prev_mask[..., None])
+            img = img * (1 - a) + lay[..., :3] * 255.0 * a
+        fi = s.get("final_idx", -9)
+        if fi >= 0:                           # stickers ON TOP, kept clear of the face
+            tsrc = s["a"] + tl
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            G.sticker_stack(lay, [(ts, st) for k, ts, st in stick if k == fi], tsrc)
+            lay = np.array(lay).astype(np.float32) / 255.0
+            img = img * (1 - lay[..., 3:4]) + lay[..., :3] * 255.0 * lay[..., 3:4]
+        return img
+
+    for si, s in enumerate(shots):
         n = s["f1"] - s["f0"]
-        frames = decode(s, n)
-        print(f"  {s['label']:<38} T {s['t0']:6.2f}-{s['t1']:6.2f}  x{s['speed']:.2f}  {n}f")
-        for i, fr in enumerate(frames):
+        frames = decode(s, n + TAIL)
+        cut_in = CUTS.get(si - 1, "none") if si > 0 else "none"
+        cut_out = CUTS.get(si, "none")
+        print(f"  {s['label']:<38} T {s['t0']:6.2f}-{s['t1']:6.2f}  x{s['speed']:.2f}  {n}f  in:{cut_in} out:{cut_out}")
+        for i in range(n):
             tl = i / FPS
-            sc, c = zoom_at(s, tl)
-            img = transform(fr, sc, c).astype(np.float32)
-            if s.get("text"):                    # map + words BEHIND the person
-                tsrc = s["a"] + tl
-                lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                lmap.layer(tsrc - MAP_AT, lay)
-                hook.layer(tsrc, lay, compact_at=MAP_AT, compact=TEXT_COMPACT)
-                lay = np.array(lay).astype(np.float32) / 255.0
-                m = person_mask(img.astype(np.uint8))
-                prev_mask = m if prev_mask is None else 0.6 * m + 0.4 * prev_mask
-                a = lay[..., 3:4] * (1 - prev_mask[..., None])
-                img = img * (1 - a) + lay[..., :3] * 255.0 * a
-            fi = s.get("final_idx", -9)
-            if fi >= 0:                           # stickers ON TOP, kept clear of the face
-                tsrc = s["a"] + tl
-                lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                G.sticker_stack(lay, [(ts, st) for k, ts, st in stick if k == fi], tsrc)
-                lay = np.array(lay).astype(np.float32) / 255.0
-                img = img * (1 - lay[..., 3:4]) + lay[..., :3] * 255.0 * lay[..., 3:4]
-            si = shots.index(s)
-            img = transition(img, i, n, si > 0, si < len(shots) - 1)
+            fidx = X.ramp_index(i, n, cut_in == "ramp", cut_out == "ramp")
+            f0_ = int(fidx); fr_ = fidx - f0_
+            fr = frames[min(f0_, len(frames) - 1)]
+            if fr_ > 0.05:                    # temporal blend while ramping = natural motion blur
+                fr = (fr.astype(np.float32) * (1 - fr_) +
+                      frames[min(f0_ + 1, len(frames) - 1)].astype(np.float32) * fr_).astype(np.uint8)
+            img = compose(s, fr, tl)
+            img = X.in_fx(cut_in, img, i, prev_tail)
+            img = X.out_fx(cut_out, img, n - 1 - i)
             if s["clip"] == "logo" and i < 6:              # logo fades up from black as it settles
                 img = img * ease(i / 6)
             T = (s["f0"] + i) / FPS
@@ -366,6 +411,9 @@ def render_video(path):
                 fa = 0.85 if dtf < 0 else 0.95 * (1 - ease(dtf / 0.25))
                 img = img * (1 - fa) + 255.0 * fa
             enc.stdin.write(np.clip(img, 0, 255).astype(np.uint8).tobytes())
+        # continuation frames of this shot, for overlap transitions into the next one
+        prev_tail = ([compose(s, frames[min(n + k, len(frames) - 1)], (n + k) / FPS) for k in range(6)]
+                     if CUTS.get(si) in ("push", "match") else None)
     enc.stdin.close(); enc.wait()
 
 
