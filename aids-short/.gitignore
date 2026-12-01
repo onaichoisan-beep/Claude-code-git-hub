@@ -1,5 +1,7 @@
 *.webm
 *.mov
-*.mp4
+assets/footage.mp4
+assets/voice.wav
 assets/.tmp-*
 node_modules/
+renders/
