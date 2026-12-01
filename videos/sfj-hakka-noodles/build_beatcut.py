@@ -15,7 +15,7 @@ M = HERE / "media"
 OUT = HERE / "renders"; OUT.mkdir(exist_ok=True)
 W, H, FPS, SR = 1080, 1920, 30, 48000
 ORANGE = (0xF4, 0x7B, 0x20)
-VERSION = "v4"
+VERSION = "v4.1"
 
 GRADE = ("zscale=t=linear:npl=100,format=gbrpf32le,tonemap=hable:desat=0,"
          "zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p,"
@@ -462,11 +462,16 @@ def build_audio():
     taste_t0 = [x for x in shots if x["label"] == "tasting bite"][0]["t0"]
     # 1st appearance (hook, T=0): music fades gradually over ~1.2 s as he appears, stays low
     # 2nd appearance (tasting bite): same gradual fade as soon as he's back on screen
-    keys = [(0, 0.45), (1.2, DUCK), (hook_speech_end + 0.05, DUCK), (T_DROP - 0.02, 1.0),
-            (taste_t0, 1.0), (taste_t0 + 1.2, FDUCK),
-            (final_end + 0.1, FDUCK), (final_end + 0.3, 0.75), (TOTAL - 1.2, 0.75), (TOTAL, 0.0), (N / SR, 0.0)]
+    # v4.1: fades run in dB (a linear-gain ramp sounds flat, then plunges at the end = "sudden").
+    # Hook: slides down from when he appears until he speaks. Ending: starts when he reappears
+    # (tasting bite) and glides down over ~2.3 s until his line.
+    keys = [(0, 0.45), (hook_speech_start - 0.1, DUCK), (hook_speech_end + 0.05, DUCK), (T_DROP - 0.02, 1.0),
+            (taste_t0, 1.0), (final_start - 0.1, FDUCK),
+            (final_end + 0.1, FDUCK), (final_end + 0.5, 0.75), (TOTAL - 1.2, 0.75), (TOTAL, 0.0), (N / SR, 0.0)]
     kt, kg = zip(*keys)
-    env = np.interp(np.arange(N) / SR, kt, kg).astype(np.float32)[:, None]
+    kdb = [20 * np.log10(max(g_, 1e-3)) for g_ in kg]          # interpolate in dB, floor -60 dB
+    env = db(np.interp(np.arange(N) / SR, kt, kdb)).astype(np.float32)[:, None]
+    env[np.arange(N) / SR >= TOTAL] = 0
     music = mus * env
 
     with_music = voice_fx + foley + sizzle + music
