@@ -1,0 +1,7 @@
+assets/*.mp4
+assets/*.m4a
+assets/*.wav
+assets/broll/
+renders/
+.hyperframes/
+node_modules/

@@ -1,0 +1,462 @@
+[
+{
+"text": "Pet",
+"start": 0.17,
+"end": 0.17
+},
+{
+"text": "parents",
+"start": 0.17,
+"end": 0.58
+},
+{
+"text": "asked",
+"start": 0.58,
+"end": 0.87
+},
+{
+"text": "for",
+"start": 0.87,
+"end": 1.07
+},
+{
+"text": "this",
+"start": 1.07,
+"end": 1.27
+},
+{
+"text": "zipper.",
+"start": 1.27,
+"end": 1.95
+},
+{
+"text": "Watch.",
+"start": 1.95,
+"end": 2.75
+},
+{
+"text": "Open,",
+"start": 2.75,
+"end": 3.43
+},
+{
+"text": "scoop,",
+"start": 3.43,
+"end": 4.05
+},
+{
+"text": "serve,",
+"start": 4.05,
+"end": 4.81
+},
+{
+"text": "reseal.",
+"start": 4.81,
+"end": 5.72
+},
+{
+"text": "That's",
+"start": 5.72,
+"end": 6.16
+},
+{
+"text": "the",
+"start": 6.16,
+"end": 6.4
+},
+{
+"text": "everyday",
+"start": 6.4,
+"end": 6.8
+},
+{
+"text": "win",
+"start": 6.8,
+"end": 7.12
+},
+{
+"text": "on",
+"start": 7.12,
+"end": 7.29
+},
+{
+"text": "Yumwoof's",
+"start": 7.29,
+"end": 7.89
+},
+{
+"text": "new",
+"start": 7.89,
+"end": 8.11
+},
+{
+"text": "bag.",
+"start": 8.11,
+"end": 8.51
+},
+{
+"text": "And,",
+"start": 8.51,
+"end": 9.07
+},
+{
+"text": "Ancestral",
+"start": 9.07,
+"end": 9.85
+},
+{
+"text": "Blend",
+"start": 9.85,
+"end": 9.87
+},
+{
+"text": "is",
+"start": 9.87,
+"end": 10.06
+},
+{
+"text": "a",
+"start": 10.06,
+"end": 10.07
+},
+{
+"text": "new",
+"start": 10.07,
+"end": 10.55
+},
+{
+"text": "recipe",
+"start": 10.55,
+"end": 10.69
+},
+{
+"text": "inside",
+"start": 10.69,
+"end": 11.17
+},
+{
+"text": "of",
+"start": 11.17,
+"end": 11.25
+},
+{
+"text": "it.",
+"start": 11.25,
+"end": 11.89
+},
+{
+"text": "The",
+"start": 11.89,
+"end": 11.93
+},
+{
+"text": "recipe",
+"start": 11.93,
+"end": 12.32
+},
+{
+"text": "got",
+"start": 12.32,
+"end": 12.64
+},
+{
+"text": "a",
+"start": 12.64,
+"end": 12.84
+},
+{
+"text": "real",
+"start": 12.84,
+"end": 12.96
+},
+{
+"text": "update",
+"start": 12.96,
+"end": 13.35
+},
+{
+"text": "too.",
+"start": 13.35,
+"end": 13.73
+},
+{
+"text": "Organ",
+"start": 13.73,
+"end": 14.05
+},
+{
+"text": "meats,",
+"start": 14.05,
+"end": 14.5
+},
+{
+"text": "wild",
+"start": 14.5,
+"end": 14.91
+},
+{
+"text": "codfish,",
+"start": 14.91,
+"end": 15.47
+},
+{
+"text": "oysters,",
+"start": 15.47,
+"end": 15.92
+},
+{
+"text": "and",
+"start": 15.92,
+"end": 16.1
+},
+{
+"text": "kelp.",
+"start": 16.1,
+"end": 16.56
+},
+{
+"text": "It's",
+"start": 16.56,
+"end": 17.01
+},
+{
+"text": "built",
+"start": 17.01,
+"end": 17.14
+},
+{
+"text": "around",
+"start": 17.14,
+"end": 17.72
+},
+{
+"text": "the",
+"start": 17.72,
+"end": 17.77
+},
+{
+"text": "idea",
+"start": 17.77,
+"end": 17.98
+},
+{
+"text": "that",
+"start": 17.98,
+"end": 18.64
+},
+{
+"text": "every",
+"start": 18.64,
+"end": 18.64
+},
+{
+"text": "ingredient",
+"start": 18.64,
+"end": 19.29
+},
+{
+"text": "should",
+"start": 19.29,
+"end": 19.71
+},
+{
+"text": "earn",
+"start": 19.71,
+"end": 19.94
+},
+{
+"text": "its",
+"start": 19.94,
+"end": 20.13
+},
+{
+"text": "place.",
+"start": 20.13,
+"end": 20.64
+},
+{
+"text": "It's",
+"start": 20.64,
+"end": 20.9
+},
+{
+"text": "still",
+"start": 20.9,
+"end": 21.39
+},
+{
+"text": "gently",
+"start": 21.39,
+"end": 21.61
+},
+{
+"text": "air",
+"start": 21.61,
+"end": 22.07
+},
+{
+"text": "dried",
+"start": 22.07,
+"end": 22.12
+},
+{
+"text": "and",
+"start": 22.12,
+"end": 22.31
+},
+{
+"text": "shelf",
+"start": 22.31,
+"end": 22.69
+},
+{
+"text": "stable,",
+"start": 22.69,
+"end": 23.04
+},
+{
+"text": "so",
+"start": 23.04,
+"end": 23.45
+},
+{
+"text": "storage",
+"start": 23.45,
+"end": 23.84
+},
+{
+"text": "stays",
+"start": 23.84,
+"end": 24.2
+},
+{
+"text": "easy.",
+"start": 24.2,
+"end": 24.7
+},
+{
+"text": "No",
+"start": 24.7,
+"end": 24.84
+},
+{
+"text": "seed",
+"start": 24.84,
+"end": 25.13
+},
+{
+"text": "oils,",
+"start": 25.13,
+"end": 25.7
+},
+{
+"text": "no",
+"start": 25.7,
+"end": 25.79
+},
+{
+"text": "legumes,",
+"start": 25.79,
+"end": 26.48
+},
+{
+"text": "no",
+"start": 26.48,
+"end": 26.59
+},
+{
+"text": "glycerin,",
+"start": 26.59,
+"end": 27.27
+},
+{
+"text": "and",
+"start": 27.27,
+"end": 27.41
+},
+{
+"text": "no",
+"start": 27.41,
+"end": 27.53
+},
+{
+"text": "natural",
+"start": 27.53,
+"end": 28.04
+},
+{
+"text": "flavors.",
+"start": 28.04,
+"end": 28.88
+},
+{
+"text": "If",
+"start": 28.88,
+"end": 28.96
+},
+{
+"text": "you've",
+"start": 28.96,
+"end": 29.37
+},
+{
+"text": "been",
+"start": 29.37,
+"end": 29.56
+},
+{
+"text": "waiting",
+"start": 29.56,
+"end": 29.76
+},
+{
+"text": "for",
+"start": 29.76,
+"end": 29.95
+},
+{
+"text": "the",
+"start": 29.95,
+"end": 30.14
+},
+{
+"text": "new",
+"start": 30.14,
+"end": 30.33
+},
+{
+"text": "Yumwoof",
+"start": 30.33,
+"end": 30.92
+},
+{
+"text": "bag,",
+"start": 30.92,
+"end": 31.24
+},
+{
+"text": "this",
+"start": 31.24,
+"end": 31.63
+},
+{
+"text": "is",
+"start": 31.63,
+"end": 31.71
+},
+{
+"text": "it,",
+"start": 31.71,
+"end": 31.89
+},
+{
+"text": "Ancestral",
+"start": 31.89,
+"end": 32.51
+},
+{
+"text": "Blend.",
+"start": 32.51,
+"end": 33.3
+}
+]

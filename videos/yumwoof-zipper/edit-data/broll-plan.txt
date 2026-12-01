@@ -1,0 +1,11 @@
+id  clip           in    out_start out_end  line
+b01 zipper         1.6   1.267   3.433   "zipper. Watch. Open,"
+b02 pour-scoop     6.4   3.433   4.800   "scoop, serve,"
+b03 zipper         8.5   4.800   6.233   "reseal. That's"
+b04 pour-scoop     0.3   8.500   10.500  "And Ancestral Blend is a new"
+b05 pour-scoop     15.6  10.500  11.900  "recipe inside of it."
+b06 pour-scoop     21.0  13.733  17.000  "Organ meats, wild codfish, oysters, and kelp. It's"
+b07 reaction-bowl  0.3   20.200  22.200  "It's still gently air dried"
+b08 pantry-shelf   3.0   22.200  24.900  "and shelf stable, so storage stays easy."
+b09 zipper         14.0  28.800  31.200  "If you've been waiting for the new Yumwoof bag,"
+b10 reaction-bowl  5.6   31.200  33.333  "this is it, Ancestral Blend." (ends on the dog)
