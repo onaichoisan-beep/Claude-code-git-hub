@@ -15,12 +15,12 @@ M = HERE / "media"
 OUT = HERE / "renders"; OUT.mkdir(exist_ok=True)
 W, H, FPS, SR = 1080, 1920, 30, 48000
 ORANGE = (0xF4, 0x7B, 0x20)
-VERSION = "v5"
+VERSION = "v6"
 
 GRADE = ("zscale=t=linear:npl=100,format=gbrpf32le,tonemap=hable:desat=0,"
          "zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p,"
-         "eq=contrast=1.10:saturation=1.30:gamma=0.97,"
-         "colorbalance=rs=0.03:bs=-0.04:rm=0.05:gm=0.01:bm=-0.06:rh=0.03:bh=-0.04")
+         "eq=contrast=1.07:saturation=1.10:gamma=0.98,"          # v6: toned down (was sat 1.30 + warm highlights
+         "colorbalance=rm=0.02:bm=-0.02")                         #     -> yellow cast on foil/noodles)
 
 # ---------------------------------------------------------------- music grid
 SONG = M / "music/kala_chashma.mp4"
@@ -68,8 +68,8 @@ MONTAGE = [  # clip, in, out(max), beats, impact strength
     (1035, 0.00, 2.00, 3, 0.12),   # toss
     (1036, 0.00, 2.00, 3, 0.12),   # toss close
     (1039, 1.40, 4.40, 4, 0.07),   # into tray
-    (1040, 1.60, 3.60, 3, 0.12),   # garnish
-    (1041, 0.30, 3.20, 4, 0.12),   # final tray
+    (1040, 2.30, 3.50, 2, 0.12),   # garnish - v6: only the best moment (onion ring + greens landing)
+    (1041, 0.30, 3.20, 5, 0.12),   # final tray (hero glide, takes the spare beat)
 ]
 # v5: camera move inside each montage shot (varied, subtle) and the transition INTO the next shot
 MOVES = ["push", "pan_r", "pull", "pan_l", "push", "pull", "cook", "push", "push", "pan_d",
@@ -87,19 +87,21 @@ CUTS = {0: "zoom", 1: "zoom", 2: "zoom",
         13: "ramp",           # toss -> toss close
         14: "spin",           # toss close -> into tray
         15: "ramp", 16: "ramp",     # into tray -> garnish -> hero tray
-        17: "zoom", 18: "zoom", 19: "zoom", 20: "zoom"}
+        17: "match", 18: "match", 19: "match", 20: "match"}   # v6: soft dissolves, no zooms, in the last section
 MATCH_IN = {11: (1.30, (0.55, 0.62))}   # 1032 arrives scaled so its wok lines up with 1031, then eases out
 TAIL = 10                                  # extra decoded frames per shot (ramps / overlaps)
 
 TASTE = dict(clip=1043, a=1.25, b=3.45, kind="foley", label="tasting bite",
              zoom=dict(type="punch", c=(0.30, 0.66), steps=[("beat", 1.25)]))
-FINAL = [  # final line, pauses removed; zoom changes hide the jump cuts
+# v6: ONE steady framing for the whole final line (no extra punches); the pause cuts are
+# hidden with short soft dissolves instead of zooms.
+FINAL = [
     dict(clip=1043, a=10.00, b=12.05, kind="final", label="very fresh, very tasty",
-         zoom=dict(type="punch", c=(0.50, 0.53), steps=[("beat", 1.12)])),
+         zoom=dict(type="punch", c=(0.50, 0.52), start=1.12, steps=[], drift=0.0)),
     dict(clip=1043, a=12.90, b=14.05, kind="final", label="nice spice level",
-         zoom=dict(type="punch", c=(0.50, 0.52), start=1.22, steps=[])),
+         zoom=dict(type="punch", c=(0.50, 0.52), start=1.12, steps=[], drift=0.0)),
     dict(clip=1043, a=15.35, b=16.65, kind="final", label="please come try it",
-         zoom=dict(type="punch", c=(0.48, 0.50), start=1.06, steps=[("beat", 1.16)])),
+         zoom=dict(type="punch", c=(0.50, 0.52), start=1.12, steps=[], drift=0.0)),
 ]
 LOGO_DUR = 2.0
 VOICE_DB = -15          # v3: voice up 3 dB (was -18)
@@ -207,7 +209,7 @@ def zoom_at(s, tl):
         t_start = tb - PUNCH_DUR * 0.45                 # move peaks right on the beat
         if tl >= t_start:
             sc = sc + (target - sc) * ease_io((tl - t_start) / PUNCH_DUR)
-    return sc * (1 + DRIFT * tl), z["c"]
+    return sc * (1 + z.get("drift", DRIFT) * tl), z["c"]
 
 
 TR_OUT, TR_IN = 3, 4    # frames of zoom-through on each side of every cut
