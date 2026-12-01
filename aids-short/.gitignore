@@ -1,0 +1,5 @@
+*.webm
+*.mov
+*.mp4
+assets/.tmp-*
+node_modules/
