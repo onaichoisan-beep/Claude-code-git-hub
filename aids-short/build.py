@@ -90,18 +90,17 @@ for k, (s, e, img, stamp) in enumerate(cuts):
     d = round(e - s, 2)
     img_tags.append(f'<div id="cut{k}" class="clip cut" data-start="{s}" data-duration="{d}" data-track-index="2">'
                     f'<img id="cut{k}-img" src="assets/img/{img}.jpg" alt=""><div class="shade"></div></div>')
-    tl.append(f'tl.fromTo("#cut{k}-img",{{scale:1.18,filter:"blur(14px)"}},{{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"}},{s});')
-    tl.append(f'tl.to("#cut{k}-img",{{scale:1.06,duration:{max(d-0.22,0.1):.2f},ease:"none"}},{s+0.22:.2f});')
+    tl.append(f'tl.fromTo("#cut{k}-img",{{opacity:0.4,filter:"blur(10px)"}},{{opacity:1,filter:"blur(0px)",duration:0.18,ease:"power3.out"}},{s});')
     if stamp:
         stamp_tags.append(f'<div id="x{k}" class="clip stamp" data-start="{s+0.2:.2f}" data-duration="{max(d-0.2,0.3):.2f}" data-track-index="4"><div id="x{k}-in" class="x">✕</div></div>')
-        tl.append(f'tl.fromTo("#x{k}-in",{{scale:2.2,opacity:0}},{{scale:1,opacity:1,duration:0.18,ease:"back.out(2)"}},{s+0.2:.2f});')
+        tl.append(f'tl.fromTo("#x{k}-in",{{opacity:0}},{{opacity:1,duration:0.12,ease:"power2.out"}},{s+0.2:.2f});')
 
 # punch-ins on the real footage, alternating at caption groups (fast-cut feel)
 zoom = []
 for k, (s, e, t) in enumerate(caps):
     if s < HOOK_END: continue
     z = [1.0, 1.12, 1.05, 1.18][k % 4]
-    zoom.append(f'tl.set("#foot-wrap",{{scale:{z}}},{s:.2f});')
+    pass
 
 sfx_tags = "\n      ".join(
     f'<audio id="sfx{k}" class="clip" src="assets/sfx/{name}.mp3" data-start="{max(t,0):.2f}" data-duration="{SFXDUR[name]}" data-volume="{v}" data-track-index="11"></audio>'
@@ -151,8 +150,7 @@ index = f"""<!doctype html>
     </div>
     <script>
       const tl = gsap.timeline({{ paused: true }});
-      tl.fromTo("#hook-me", {{ scale: 1.12 }}, {{ scale: 1.0, duration: 0.5, ease: "expo.out" }}, 0);
-      tl.fromTo("#endcard-img", {{ scale: 1.08, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.35, ease: "power3.out" }}, {VIDEO_END});
+      tl.fromTo("#endcard-img", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.35, ease: "power3.out" }}, {VIDEO_END});
       {chr(10).join('      ' + t for t in tl + zoom).strip()}
       window.__timelines["main"] = tl;
     </script>
