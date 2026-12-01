@@ -15,7 +15,7 @@ M = HERE / "media"
 OUT = HERE / "renders"; OUT.mkdir(exist_ok=True)
 W, H, FPS, SR = 1080, 1920, 30, 48000
 ORANGE = (0xF4, 0x7B, 0x20)
-VERSION = "v1"
+VERSION = "v2"
 
 GRADE = ("zscale=t=linear:npl=100,format=gbrpf32le,tonemap=hable:desat=0,"
          "zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p,"
@@ -32,7 +32,7 @@ _B = np.load(M / "music/beats.npy")             # librosa beat times (s), ~107.7
 #  - 266->258 extends the chorus by 2 bars so the montage gets 42 full-energy beats
 #  - 272->260 after the montage keeps the chorus going under tasting + final line (12 beats),
 #    so the song's real ending (from beat 272) plays over the logo instead of silence.
-SONG_SEGS = [(0, 266), (258, 272), (260, None)]
+SONG_SEGS = [(0, 266), (258, 266), (258, 272), (260, None)]   # v2: chorus +2 bars twice (50-beat montage)
 AFTER_MONTAGE_BEATS = 12
 _parts, _off = [], 0.0
 for k, (a_, b_) in enumerate(SONG_SEGS):
@@ -53,23 +53,24 @@ HOOK = [  # clip, in, out, kind, zoom-spec
          zoom=dict(type="punch", c=(0.51, 0.40), steps=[("beat", 1.08), ("beat+4", 1.15)]),
          text=True),
 ]
+MAX_SPEED = 1.3                 # v2: client found 1.6-1.8x too fast
 MONTAGE = [  # clip, in, out(max), beats, impact strength
     (1020, 0.30, 2.10, 3, 0.07),   # oil in
     (1019, 2.00, 4.20, 3, 0.07),   # oil heats
     (1021, 0.20, 2.00, 3, 0.07),   # veg in
     (1022, 4.80, 6.80, 3, 0.07),   # veg toss
-    (1026, 0.60, 3.40, 3, 0.12),   # FIRE (bar start)
+    (1026, 0.60, 3.40, 4, 0.12),   # FIRE (bar start)
     (1027, 2.20, 4.20, 2, 0.07),   # smoke
     (1028, 2.80, 5.60, 3, 0.12),   # sauce + chilli
     (1030, 0.60, 2.60, 3, "cook"), # noodles lifted, cook on screen
-    (1031, 3.80, 5.80, 2, 0.07),   # noodles drop in
-    (1032, 2.00, 3.90, 2, 0.12),   # soy sauce
+    (1031, 3.80, 5.80, 3, 0.07),   # noodles drop in
+    (1032, 2.00, 3.90, 3, 0.12),   # soy sauce
     (1033, 1.20, 3.40, 3, 0.12),   # spring onion
-    (1035, 0.00, 2.00, 2, 0.12),   # toss
-    (1036, 0.00, 2.00, 2, 0.12),   # toss close
-    (1039, 1.40, 4.40, 3, 0.07),   # into tray
-    (1040, 1.60, 3.60, 2, 0.12),   # garnish
-    (1041, 0.30, 3.20, 3, 0.12),   # final tray
+    (1035, 0.00, 2.00, 3, 0.12),   # toss
+    (1036, 0.00, 2.00, 3, 0.12),   # toss close
+    (1039, 1.40, 4.40, 4, 0.07),   # into tray
+    (1040, 1.60, 3.60, 3, 0.12),   # garnish
+    (1041, 0.30, 3.20, 4, 0.12),   # final tray
 ]
 TASTE = dict(clip=1043, a=1.25, b=3.45, kind="foley", label="tasting bite",
              zoom=dict(type="punch", c=(0.30, 0.66), steps=[("beat", 1.25)]))
@@ -84,8 +85,15 @@ FINAL = [  # final line, pauses removed; zoom changes hide the jump cuts
 LOGO_DUR = 2.0
 
 # hook text: (word, src time in IMG_1042, line, colour)
-TEXT_WORDS = [("HAKKA", 13.92, 0, "o"), ("NOODLES", 14.27, 1, "o"),
+TEXT_WORDS = [("HAKKA", 13.92, 0, "y"), ("NOODLES", 14.27, 1, "y"),
               ("IN", 14.82, 2, "w"), ("LONDON", 14.98, 2, "w")]
+MAP_AT = 15.20                                   # src time: map rises once "London" has landed
+TEXT_COMPACT = {0: (0.45, 125), 1: (0.45, 240)}    # dish name shrinks to the top to make room
+# final-line stickers: (shot index in FINAL, src time, text, emoji, colour, x, y, rotation)
+STICKERS = [(0, 10.13, "VERY FRESH", "\U0001F33F", (46, 158, 68), 330, 520, -7),
+            (0, 11.19, "VERY TASTY", "\U0001F60B", (244, 123, 32), 740, 630, 6),
+            (1, 13.02, "NICE SPICE", "\U0001F336", (215, 38, 30), 540, 560, -5),
+            (2, 15.60, "COME TRY IT!", "\U0001F449", (244, 123, 32), 540, 1420, -4)]
 TEXT_LINE_Y = [300, 555, 800]                   # cap-centre per line (px); line 3 tucks behind the head
 TEXT_MAX_SIZE, TEXT_MAX_W = 310, 980
 
@@ -108,7 +116,7 @@ bi = DROP_BEAT
 for clip, a, bmax, nb, imp in MONTAGE:
     t0, t1 = beatsT[bi], beatsT[bi + nb]
     d = t1 - t0
-    speed = min(2.0, max(1.0, (bmax - a) / d))
+    speed = min(MAX_SPEED, max(1.0, (bmax - a) / d))
     z = (dict(type="punch", c=(0.16, 0.36), steps=[("beat", 1.12)]) if imp == "cook"
          else dict(type="impact", amt=imp))
     shots.append(dict(clip=clip, a=a, b=a + d * speed, t0=t0, t1=t1, speed=speed,
@@ -119,8 +127,8 @@ logo_T = beatsT[bi + AFTER_MONTAGE_BEATS]
 _used = sum(x["b"] - x["a"] for x in [TASTE] + FINAL[:-1])
 FINAL[-1]["b"] = FINAL[-1]["a"] + (logo_T - t - _used)
 assert FINAL[-1]["b"] >= 16.50, FINAL[-1]["b"]          # never clip "try it" (word ends 16.45)
-for s in [TASTE] + FINAL:
-    shots.append(dict(s, t0=t, t1=t + s["b"] - s["a"], speed=1.0)); t += s["b"] - s["a"]
+for k, s in enumerate([TASTE] + FINAL):
+    shots.append(dict(s, t0=t, t1=t + s["b"] - s["a"], speed=1.0, final_idx=k - 1)); t += s["b"] - s["a"]
 shots.append(dict(clip="logo", t0=t, t1=t + LOGO_DUR, kind="none", speed=1.0,
                   zoom=dict(type="push"), label="logo"))
 TOTAL = t + LOGO_DUR
@@ -271,7 +279,10 @@ def render_video(path):
                             "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
                             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                             str(path)], stdin=subprocess.PIPE)
-    layout = build_text_layout()
+    import graphics as G
+    hook = G.HookText(TEXT_WORDS, TEXT_LINE_Y)
+    lmap = G.LondonMap(centre=(540, 610), width=820)
+    stick = [(fi, ts, G.Sticker(tx, em, col), x, y, r) for fi, ts, tx, em, col, x, y, r in STICKERS]
     prev_mask = None
     for s in shots:
         n = s["f1"] - s["f0"]
@@ -281,13 +292,24 @@ def render_video(path):
             tl = i / FPS
             sc, c = zoom_at(s, tl)
             img = transform(fr, sc, c).astype(np.float32)
-            if s.get("text"):
+            if s.get("text"):                    # map + words BEHIND the person
                 tsrc = s["a"] + tl
-                lay = text_layer(tsrc, layout).astype(np.float32) / 255.0
+                lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                lmap.layer(tsrc - MAP_AT, lay)
+                hook.layer(tsrc, lay, compact_at=MAP_AT, compact=TEXT_COMPACT)
+                lay = np.array(lay).astype(np.float32) / 255.0
                 m = person_mask(img.astype(np.uint8))
                 prev_mask = m if prev_mask is None else 0.6 * m + 0.4 * prev_mask
                 a = lay[..., 3:4] * (1 - prev_mask[..., None])
                 img = img * (1 - a) + lay[..., :3] * 255.0 * a
+            fi = s.get("final_idx", -9)
+            if fi >= 0:                           # stickers ON TOP, kept clear of the face
+                tsrc = s["a"] + tl
+                lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                for k, ts, st, x, y, r in stick:
+                    if k == fi: st.draw(lay, tsrc - ts, x, y, r)
+                lay = np.array(lay).astype(np.float32) / 255.0
+                img = img * (1 - lay[..., 3:4]) + lay[..., :3] * 255.0 * lay[..., 3:4]
             T = (s["f0"] + i) / FPS
             dtf = T - T_DROP                     # white flash on the drop
             if -2 / FPS <= dtf < 0.25:
@@ -329,11 +351,38 @@ def build_audio():
             foley[i0:i0 + n] += x * db(min(g, -8 - pk))
         elif s["kind"] == "sizzle":
             sizzle[i0:i0 + n] += x * db(-30 - rms_db(x))
-    # echo: one clean repeat, 350 ms, -14 dB, band-limited, no feedback / no reverb
+    # Echo "throw": only the LAST word of each phrase is sent to one clean repeat
+    # (350 ms, -14 dB, 300-3500 Hz, no feedback). v1 echoed every syllable, which smeared
+    # under continuous speech and read as reverb.
     sos = butter(2, [300, 3500], btype="band", fs=SR, output="sos")
     d = int(0.35 * SR)
+    send = np.zeros(N, np.float32)
+    for t0, t1, _ in speech_spans:
+        i0, i1 = int(t0 * SR), int(t1 * SR)
+        e = np.sqrt(np.convolve(voice[i0:i1].mean(1) ** 2, np.ones(480) / 480, "same"))
+        act = e > db(-40)
+        k = 0; L = len(act)
+        while k < L:                              # phrase = speech with gaps < 0.22 s
+            if not act[k]: k += 1; continue
+            j = k
+            while j < L and (act[j] or act[j:j + int(0.22 * SR)].any()): j += 1
+            end = j; last = end
+            while last > k and not act[last - 1]: last -= 1
+            a0 = max(k, last - int(0.30 * SR))
+            win = np.ones(last - a0, np.float32); r_ = min(len(win) // 2, int(0.03 * SR))
+            if r_: win[:r_] = np.linspace(0, 1, r_); win[-r_:] = np.linspace(1, 0, r_)
+            send[i0 + a0:i0 + last] = win
+            k = end
+    # gentle gate on the dry voice so the room tail drops away cleanly after each phrase
+    env = np.sqrt(np.convolve(voice.mean(1) ** 2, np.ones(480) / 480, "same"))
+    gdb = np.clip((20 * np.log10(env + 1e-9) + 44) * 1.5, -15, 0)
+    g = db(gdb)
+    rel = np.exp(-1 / (0.08 * SR)); gs = np.empty_like(g); acc = 1.0
+    for k in range(len(g)):                       # instant attack, 80 ms release
+        acc = g[k] if g[k] > acc else rel * acc + (1 - rel) * g[k]; gs[k] = acc
+    voice = voice * gs[:, None].astype(np.float32)
     echo = np.zeros_like(voice)
-    echo[d:] = sosfilt(sos, voice[:-d], axis=0) * db(-14)
+    echo[d:] = sosfilt(sos, (voice * send[:, None])[:-d], axis=0) * db(-14)
     voice_fx = voice + echo
 
     # music section
