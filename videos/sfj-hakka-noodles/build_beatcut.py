@@ -15,7 +15,7 @@ M = HERE / "media"
 OUT = HERE / "renders"; OUT.mkdir(exist_ok=True)
 W, H, FPS, SR = 1080, 1920, 30, 48000
 ORANGE = (0xF4, 0x7B, 0x20)
-VERSION = "v3"
+VERSION = "v4"
 
 GRADE = ("zscale=t=linear:npl=100,format=gbrpf32le,tonemap=hable:desat=0,"
          "zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p,"
@@ -124,7 +124,7 @@ for clip, a, bmax, nb, imp in MONTAGE:
     z = (dict(type="punch", c=(0.16, 0.36), steps=[("beat", 1.12)]) if imp == "cook"
          else dict(type="impact", amt=imp))
     shots.append(dict(clip=clip, a=a, b=a + d * speed, t0=t0, t1=t1, speed=speed,
-                      kind="sizzle", zoom=z, label=f"cook {clip}"))
+                      kind="sizzle", zoom=z, label=f"cook {clip}", dir=1 if len(shots) % 2 else -1))
     bi += nb
 t = beatsT[bi]
 logo_T = beatsT[bi + AFTER_MONTAGE_BEATS]
@@ -152,20 +152,63 @@ def ease(x):
     x = min(1.0, max(0.0, x)); return 1 - (1 - x) ** 3
 
 
+def ease_io(x):
+    x = min(1.0, max(0.0, x)); return 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
+
+
+PUNCH_DUR = 0.36        # v4: face punches are smooth eases (were 0.12 s snaps that read as hard cuts)
+DRIFT = 0.025           # slow continuous push per second after a punch, so shots never sit dead still
+
+
 def zoom_at(s, tl):
     """scale and centre for local time tl (s)."""
     z = s["zoom"]
-    if z["type"] == "impact":
-        return 1 + z["amt"] * (1 - ease(tl / 0.3)), (0.5, 0.55)
+    dur = s["t1"] - s["t0"]
+    if z["type"] == "impact":           # v4: food shots glide (alternate push-in / pull-out) instead of snapping
+        amt = 0.07 if z["amt"] >= 0.1 else 0.05
+        u = ease_io(tl / dur)
+        sc = 1 + amt * u if s.get("dir", 1) > 0 else 1 + amt * (1 - u)
+        return sc, (0.5, 0.55)
     if z["type"] == "push":
         return 1 + 0.04 * tl / LOGO_DUR, (0.5, 0.5)
     sc = z.get("start", 1.0)
     for when, target in z["steps"]:
         k = 4 if when == "beat+4" else 0
         tb = next_beat(s["t0"], k) - s["t0"]
-        if tl >= tb:
-            sc = sc + (target - sc) * ease((tl - tb) / 0.12)
-    return sc, z["c"]
+        t_start = tb - PUNCH_DUR * 0.45                 # move peaks right on the beat
+        if tl >= t_start:
+            sc = sc + (target - sc) * ease_io((tl - t_start) / PUNCH_DUR)
+    return sc * (1 + DRIFT * tl), z["c"]
+
+
+TR_OUT, TR_IN = 3, 4    # frames of zoom-through on each side of every cut
+
+
+def zoom_blur(img, scale, blur, centre=(540, 900)):
+    """scale about centre with a radial (zoom) blur of strength `blur` (fraction of scale)."""
+    cx, cy = centre
+    def warp(sc):
+        Mx = np.float32([[sc, 0, cx - sc * cx], [0, sc, cy - sc * cy]])
+        return cv2.warpAffine(img, Mx, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    if blur < 0.004:
+        return warp(scale)
+    n = 6
+    acc = np.zeros_like(img, dtype=np.float32)
+    for k in range(n):
+        acc += warp(scale * (1 + blur * k / (n - 1)))
+    return acc / n
+
+
+def transition(img, i, n, has_prev, has_next):
+    """zoom-through across cuts: outgoing pushes forward + blurs, incoming arrives zoomed + settles."""
+    k_out = n - 1 - i
+    if has_next and k_out < TR_OUT:
+        u = (TR_OUT - k_out) / TR_OUT                 # 1/3, 2/3, 1
+        return zoom_blur(img, 1 + 0.16 * u ** 2, 0.07 * u)
+    if has_prev and i < TR_IN:
+        u = 1 - i / TR_IN                              # 1, .75, .5, .25
+        return zoom_blur(img, 1 + 0.16 * u ** 2, 0.07 * u)
+    return img
 
 
 def transform(img, scale, c):
@@ -313,6 +356,10 @@ def render_video(path):
                 G.sticker_stack(lay, [(ts, st) for k, ts, st in stick if k == fi], tsrc)
                 lay = np.array(lay).astype(np.float32) / 255.0
                 img = img * (1 - lay[..., 3:4]) + lay[..., :3] * 255.0 * lay[..., 3:4]
+            si = shots.index(s)
+            img = transition(img, i, n, si > 0, si < len(shots) - 1)
+            if s["clip"] == "logo" and i < 6:              # logo fades up from black as it settles
+                img = img * ease(i / 6)
             T = (s["f0"] + i) / FPS
             dtf = T - T_DROP                     # white flash on the drop
             if -2 / FPS <= dtf < 0.25:
