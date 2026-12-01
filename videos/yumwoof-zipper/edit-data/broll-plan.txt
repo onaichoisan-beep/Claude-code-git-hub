@@ -1,11 +1,11 @@
 id  clip           in    out_start out_end  line
 b01 zipper         1.6   1.267   3.433   "zipper. Watch. Open," (hands unzip the bag)
 b02 pour-scoop     6.6   3.433   4.833   "scoop, serve," (full scoop, pours into empty bowl on "serve")
-b03 zipper         8.5   4.833   6.233   "reseal. That's the" (hands press the zipper shut)
-b04 pour-scoop     0.5   8.967   10.6    "And Ancestral Blend is a new" (label + bowl)
-b05 pour-scoop     20.6  10.6    12.133  "recipe inside of it." (second scoop pours)
-b06 pour-scoop     31.9  13.9    17.267  "Organ meats, wild codfish, oysters, and kelp," (third scoop pours)
-b07 reaction-bowl  0.3   20.7    22.6    "It's still gently air dried"
-b08 pantry-shelf   3.6   22.6    25.4    "and shelf stable, so storage stays easy." (bag goes on shelf)
-b09 zipper         14.0  29.5    31.9    "If you've been waiting for the new Yumwoof bag,"
-b10 reaction-bowl  6.0   32.6    34.2    "Ancestral Blend." (dog eating, ending)
+b03 zipper         8.5   4.833   5.733   "reseal. That's the" (hands press the zipper shut)
+b04 pour-scoop     0.5   8.467   10.100  "And Ancestral Blend is a new" (label + bowl)
+b05 pour-scoop     20.6  10.100  11.633  "recipe inside of it." (second scoop pours)
+b06 pour-scoop     31.9  13.400  16.767  "Organ meats, wild codfish, oysters, and kelp," (third scoop pours)
+b07 reaction-bowl  0.3   20.200  22.100  "It's still gently air dried"
+b08 pantry-shelf   3.6   22.100  24.900  "and shelf stable, so storage stays easy." (bag goes on shelf)
+b09 zipper         14.0  29.000  31.400  "If you've been waiting for the new Yumwoof bag,"
+b10 reaction-bowl  6.0   32.100  33.700  "Ancestral Blend." (dog eating, ending)
