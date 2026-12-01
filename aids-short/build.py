@@ -28,19 +28,19 @@ cut_plan = [
     ("HIV ek virus hai", "virus", None),
     ("CD4 cells pe attack karta hai", "tcell", None),
     ("immune system ke soldiers hain", "wbc", None),
-    ("last stage hai", "virus2", None),
-    ("chhota sa infection bhi dangerous ban jaata hai", "hospital", None),
+    ("last stage hota hai", "virus2", None),
+    ("gambhir bimariyan de sakta hai", "hospital", None),
     ("Lekin medicines ke saath", "pills", None),
-    ("saza samajhne lage", "lonely", None),
+    ("ek taboo sa maan liya hai", "lonely", None),
     ("hug karne se", "hug", "x"),
     ("khana share karne se", "food", "x"),
-    ("machhar ke kaatne se", "mosquito", "x"),
-    ("kiss karne se", "kiss", "x"),
     ("Sirf blood", "blood", None),
-    ("unprotected sex", "couple", None),
+    ("unprotected intercourse", "couple", None),
     ("shared needles", "needle", None),
     ("maa se bachche mein", "mother", None),
-    ("Test karwao, free hai", "steth", None),
+    ("World AIDS Day ka important motto", "ribbon", None),
+    ("virus ka ilaaj hai", "pills", None),
+    ("Test karwao free hai", "steth", None),
 ]
 cuts, pos = [], 0
 for phrase, img, stamp in cut_plan:
@@ -57,7 +57,8 @@ groups, cur = [], []
 for w in words:
     cur.append(w)
     t = w["text"]
-    if t[-1] in ".,?!" or len(cur) >= 4:
+    nxt = words[words.index(w)+1] if words.index(w)+1 < len(words) else None
+    if t[-1] in ".,?!" or len(cur) >= 4 or (nxt and nxt["start"] - w["end"] > 0.3):
         groups.append(cur); cur = []
 if cur: groups.append(cur)
 caps = []
@@ -82,6 +83,7 @@ s_stig, _, _ = span("Stigma ka nahi")
 sfx.append((s_stig - 0.03, "sfx_004", 0.7))
 sfx.append((VIDEO_END - 0.16, "sfx_002", 0.6))
 
+SFXDUR={"sfx_001":2.6,"sfx_002":0.6,"sfx_003":0.4,"sfx_004":2.0,"sfx_005":1.9,"sfx_006":0.7,"sfx_007":0.6}
 # --- index.html ------------------------------------------------------------------
 img_tags, stamp_tags, tl = [], [], []
 for k, (s, e, img, stamp) in enumerate(cuts):
@@ -102,7 +104,7 @@ for k, (s, e, t) in enumerate(caps):
     zoom.append(f'tl.set("#foot-wrap",{{scale:{z}}},{s:.2f});')
 
 sfx_tags = "\n      ".join(
-    f'<audio id="sfx{k}" class="clip" src="assets/sfx/{name}.mp3" data-start="{max(t,0):.2f}" data-volume="{v}" data-track-index="11"></audio>'
+    f'<audio id="sfx{k}" class="clip" src="assets/sfx/{name}.mp3" data-start="{max(t,0):.2f}" data-duration="{SFXDUR[name]}" data-volume="{v}" data-track-index="11"></audio>'
     for k, (t, name, v) in enumerate(sorted(sfx)))
 
 index = f"""<!doctype html>
@@ -125,6 +127,7 @@ index = f"""<!doctype html>
       .shade {{ position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.05) 40%, rgba(0,0,0,.55) 100%); }}
       .stamp {{ position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; }}
       .x {{ font-family: "Poppins"; font-weight: 900; font-size: 520px; line-height: 1; color: #ff2a3a; text-shadow: 0 10px 40px rgba(0,0,0,.6); margin-top: -260px; }}
+      #captions {{ position: absolute; inset: 0; z-index: 8; }}
       #corner {{ position: absolute; inset: 0; z-index: 9; pointer-events: none; }}
       #ribbon {{ position: absolute; right: 44px; top: 190px; width: 78px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.45)); }}
       #handle {{ position: absolute; left: 44px; top: 206px; font-weight: 700; font-size: 30px; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.7); }}
@@ -136,7 +139,7 @@ index = f"""<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="{W}" data-height="{H}">
       <div id="foot-wrap"><video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="{VIDEO_END}" data-track-index="0" muted playsinline></video></div>
       <div id="hook-bg" class="clip" data-start="0" data-duration="{HOOK_END}" data-track-index="1"><div id="hook-ribbons"></div></div>
-      <video id="hook-me" class="clip" src="assets/hook_cutout.webm" data-start="0" data-duration="{HOOK_END}" data-track-index="2" muted playsinline data-layout-allow-occlusion></video>
+      <video id="hook-me" class="clip" src="assets/hook_cutout.webm" data-start="0" data-duration="{HOOK_END}" data-track-index="2" muted playsinline data-layout-allow-occlusion data-layout-ignore></video>
       {chr(10).join('      ' + t for t in img_tags).strip()}
       {chr(10).join('      ' + t for t in stamp_tags).strip()}
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{VIDEO_END}" data-track-index="5" data-track-kind="captions" data-width="{W}" data-height="{H}"></div>
@@ -169,7 +172,7 @@ captions = f"""<template>
   <style>
     #root {{ position: absolute; inset: 0; pointer-events: none; }}
     .cap {{ position: absolute; left: 0; width: 100%; top: 1110px; text-align: center; opacity: 0; visibility: hidden; overflow: visible; }}
-    .cap span {{ display: inline-block; white-space: nowrap; font-family: "Poppins", sans-serif; font-weight: 800; font-size: 62px; line-height: 1.15;
+    .cap span {{ display: inline-block; white-space: nowrap; font-family: "Poppins", sans-serif; font-weight: 800; font-size: 58px; line-height: 1.15;
       color: #fff; padding: 10px 26px; border-radius: 14px; background: rgba(0,0,0,.62); letter-spacing: -0.5px; }}
   </style>
   <div id="root" data-composition-id="captions" data-width="{W}" data-height="{H}">

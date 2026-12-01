@@ -1,0 +1,1214 @@
+[
+{
+"id": "w0",
+"text": "Kya",
+"start": 0.08,
+"end": 0.22
+},
+{
+"id": "w1",
+"text": "aap",
+"start": 0.22,
+"end": 0.36
+},
+{
+"id": "w2",
+"text": "HIV",
+"start": 0.41,
+"end": 0.669
+},
+{
+"id": "w3",
+"text": "positive",
+"start": 0.669,
+"end": 1.36
+},
+{
+"id": "w4",
+"text": "patient",
+"start": 1.36,
+"end": 2.0
+},
+{
+"id": "w5",
+"text": "ko",
+"start": 2,
+"end": 2.19
+},
+{
+"id": "w6",
+"text": "hug",
+"start": 2.19,
+"end": 2.46
+},
+{
+"id": "w7",
+"text": "karoge?",
+"start": 2.55,
+"end": 2.93
+},
+{
+"id": "w8",
+"text": "Agar",
+"start": 3.21,
+"end": 3.34
+},
+{
+"id": "w9",
+"text": "ek",
+"start": 3.34,
+"end": 3.44
+},
+{
+"id": "w10",
+"text": "second",
+"start": 3.48,
+"end": 3.87
+},
+{
+"id": "w11",
+"text": "bhi",
+"start": 3.87,
+"end": 4.06
+},
+{
+"id": "w12",
+"text": "socha,",
+"start": 4.06,
+"end": 4.45
+},
+{
+"id": "w13",
+"text": "toh",
+"start": 4.45,
+"end": 4.55
+},
+{
+"id": "w14",
+"text": "yeh",
+"start": 4.55,
+"end": 4.65
+},
+{
+"id": "w15",
+"text": "video",
+"start": 4.65,
+"end": 4.8
+},
+{
+"id": "w16",
+"text": "aapke",
+"start": 4.8,
+"end": 5.246
+},
+{
+"id": "w17",
+"text": "liye",
+"start": 5.246,
+"end": 5.603
+},
+{
+"id": "w18",
+"text": "hai.",
+"start": 5.603,
+"end": 5.96
+},
+{
+"id": "w19",
+"text": "Aaj",
+"start": 6.06,
+"end": 6.25
+},
+{
+"id": "w20",
+"text": "World",
+"start": 6.25,
+"end": 6.61
+},
+{
+"id": "w21",
+"text": "AIDS",
+"start": 6.67,
+"end": 7.03
+},
+{
+"id": "w22",
+"text": "Day",
+"start": 7.03,
+"end": 7.295
+},
+{
+"id": "w23",
+"text": "hai",
+"start": 7.295,
+"end": 7.56
+},
+{
+"id": "w24",
+"text": "aur",
+"start": 7.56,
+"end": 7.82
+},
+{
+"id": "w25",
+"text": "main",
+"start": 7.88,
+"end": 8.167
+},
+{
+"id": "w26",
+"text": "ek",
+"start": 8.167,
+"end": 8.31
+},
+{
+"id": "w27",
+"text": "MBBS",
+"start": 8.31,
+"end": 8.68
+},
+{
+"id": "w28",
+"text": "student",
+"start": 8.68,
+"end": 9.117
+},
+{
+"id": "w29",
+"text": "hoon,",
+"start": 9.117,
+"end": 9.43
+},
+{
+"id": "w30",
+"text": "toh",
+"start": 9.43,
+"end": 9.65
+},
+{
+"id": "w31",
+"text": "socha",
+"start": 9.65,
+"end": 9.925
+},
+{
+"id": "w32",
+"text": "yeh",
+"start": 9.925,
+"end": 10.09
+},
+{
+"id": "w33",
+"text": "sab",
+"start": 10.1,
+"end": 10.293
+},
+{
+"id": "w34",
+"text": "baat",
+"start": 10.293,
+"end": 10.55
+},
+{
+"id": "w35",
+"text": "ko",
+"start": 10.55,
+"end": 10.7
+},
+{
+"id": "w36",
+"text": "clear",
+"start": 10.7,
+"end": 11.15
+},
+{
+"id": "w37",
+"text": "kar",
+"start": 11.15,
+"end": 11.312
+},
+{
+"id": "w38",
+"text": "dete",
+"start": 11.312,
+"end": 11.529
+},
+{
+"id": "w39",
+"text": "hain.",
+"start": 11.529,
+"end": 11.8
+},
+{
+"id": "w40",
+"text": "HIV",
+"start": 11.94,
+"end": 12.22
+},
+{
+"id": "w41",
+"text": "ek",
+"start": 12.22,
+"end": 12.45
+},
+{
+"id": "w42",
+"text": "virus",
+"start": 12.52,
+"end": 13.21
+},
+{
+"id": "w43",
+"text": "hai",
+"start": 13.21,
+"end": 13.65
+},
+{
+"id": "w44",
+"text": "jo",
+"start": 13.65,
+"end": 13.89
+},
+{
+"id": "w45",
+"text": "aapke",
+"start": 13.89,
+"end": 14.27
+},
+{
+"id": "w46",
+"text": "CD4",
+"start": 14.32,
+"end": 14.76
+},
+{
+"id": "w47",
+"text": "cells",
+"start": 14.76,
+"end": 15.15
+},
+{
+"id": "w48",
+"text": "pe",
+"start": 15.21,
+"end": 15.54
+},
+{
+"id": "w49",
+"text": "attack",
+"start": 15.6,
+"end": 16.11
+},
+{
+"id": "w50",
+"text": "karta",
+"start": 16.11,
+"end": 16.388
+},
+{
+"id": "w51",
+"text": "hai.",
+"start": 16.388,
+"end": 16.61
+},
+{
+"id": "w52",
+"text": "Yeh",
+"start": 16.61,
+"end": 17.09
+},
+{
+"id": "w53",
+"text": "aapke",
+"start": 17.09,
+"end": 17.54
+},
+{
+"id": "w54",
+"text": "immune",
+"start": 17.6,
+"end": 18.19
+},
+{
+"id": "w55",
+"text": "system",
+"start": 18.19,
+"end": 18.73
+},
+{
+"id": "w56",
+"text": "ke",
+"start": 18.8,
+"end": 18.98
+},
+{
+"id": "w57",
+"text": "soldiers",
+"start": 19.05,
+"end": 19.75
+},
+{
+"id": "w58",
+"text": "hain.",
+"start": 19.75,
+"end": 19.8
+},
+{
+"id": "w59",
+"text": "AIDS",
+"start": 20.29,
+"end": 20.52
+},
+{
+"id": "w60",
+"text": "untreated",
+"start": 20.52,
+"end": 21.52
+},
+{
+"id": "w61",
+"text": "HIV",
+"start": 21.52,
+"end": 21.85
+},
+{
+"id": "w62",
+"text": "ka",
+"start": 21.85,
+"end": 22.07
+},
+{
+"id": "w63",
+"text": "last",
+"start": 22.07,
+"end": 22.51
+},
+{
+"id": "w64",
+"text": "stage",
+"start": 22.51,
+"end": 22.99
+},
+{
+"id": "w65",
+"text": "hota",
+"start": 22.99,
+"end": 23.335
+},
+{
+"id": "w66",
+"text": "hai,",
+"start": 23.335,
+"end": 23.68
+},
+{
+"id": "w67",
+"text": "jab",
+"start": 23.75,
+"end": 23.9
+},
+{
+"id": "w68",
+"text": "chhota",
+"start": 23.9,
+"end": 24.24
+},
+{
+"id": "w69",
+"text": "sa",
+"start": 24.32,
+"end": 24.42
+},
+{
+"id": "w70",
+"text": "infection",
+"start": 24.42,
+"end": 25.08
+},
+{
+"id": "w71",
+"text": "bhi",
+"start": 25.08,
+"end": 25.3
+},
+{
+"id": "w72",
+"text": "bada",
+"start": 25.3,
+"end": 25.54
+},
+{
+"id": "w73",
+"text": "ho",
+"start": 25.6,
+"end": 25.738
+},
+{
+"id": "w74",
+"text": "jaata",
+"start": 25.738,
+"end": 26.084
+},
+{
+"id": "w75",
+"text": "hai,",
+"start": 26.084,
+"end": 26.36
+},
+{
+"id": "w76",
+"text": "aur",
+"start": 26.57,
+"end": 26.61
+},
+{
+"id": "w77",
+"text": "chhota",
+"start": 26.61,
+"end": 27.03
+},
+{
+"id": "w78",
+"text": "chhota",
+"start": 27.03,
+"end": 27.45
+},
+{
+"id": "w79",
+"text": "infection",
+"start": 27.45,
+"end": 28.2
+},
+{
+"id": "w80",
+"text": "aapko",
+"start": 28.2,
+"end": 28.62
+},
+{
+"id": "w81",
+"text": "gambhir",
+"start": 28.62,
+"end": 29.12
+},
+{
+"id": "w82",
+"text": "bimariyan",
+"start": 29.12,
+"end": 29.96
+},
+{
+"id": "w83",
+"text": "de",
+"start": 29.96,
+"end": 30.04
+},
+{
+"id": "w84",
+"text": "sakta",
+"start": 30.04,
+"end": 30.24
+},
+{
+"id": "w85",
+"text": "hai.",
+"start": 30.24,
+"end": 30.4
+},
+{
+"id": "w86",
+"text": "Lekin",
+"start": 30.4,
+"end": 30.69
+},
+{
+"id": "w87",
+"text": "medicines",
+"start": 30.69,
+"end": 31.38
+},
+{
+"id": "w88",
+"text": "ke",
+"start": 31.38,
+"end": 31.557
+},
+{
+"id": "w89",
+"text": "saath",
+"start": 31.557,
+"end": 32.0
+},
+{
+"id": "w90",
+"text": "HIV",
+"start": 32,
+"end": 32.3
+},
+{
+"id": "w91",
+"text": "wale",
+"start": 32.37,
+"end": 32.78
+},
+{
+"id": "w92",
+"text": "patient",
+"start": 32.78,
+"end": 33.48
+},
+{
+"id": "w93",
+"text": "ek",
+"start": 33.48,
+"end": 33.69
+},
+{
+"id": "w94",
+"text": "lambi",
+"start": 33.69,
+"end": 34.14
+},
+{
+"id": "w95",
+"text": "life",
+"start": 34.19,
+"end": 34.5
+},
+{
+"id": "w96",
+"text": "jee",
+"start": 34.5,
+"end": 34.726
+},
+{
+"id": "w97",
+"text": "sakte",
+"start": 34.726,
+"end": 35.103
+},
+{
+"id": "w98",
+"text": "hain.",
+"start": 35.103,
+"end": 35.48
+},
+{
+"id": "w99",
+"text": "Problem",
+"start": 35.69,
+"end": 36.2
+},
+{
+"id": "w100",
+"text": "yeh",
+"start": 36.2,
+"end": 36.455
+},
+{
+"id": "w101",
+"text": "hai",
+"start": 36.455,
+"end": 36.71
+},
+{
+"id": "w102",
+"text": "ki",
+"start": 36.71,
+"end": 36.91
+},
+{
+"id": "w103",
+"text": "HIV",
+"start": 36.91,
+"end": 37.24
+},
+{
+"id": "w104",
+"text": "ko",
+"start": 37.24,
+"end": 37.44
+},
+{
+"id": "w105",
+"text": "intercourse",
+"start": 37.44,
+"end": 38.2
+},
+{
+"id": "w106",
+"text": "aur",
+"start": 38.41,
+"end": 38.43
+},
+{
+"id": "w107",
+"text": "drugs",
+"start": 38.43,
+"end": 38.74
+},
+{
+"id": "w108",
+"text": "se",
+"start": 38.74,
+"end": 38.85
+},
+{
+"id": "w109",
+"text": "relate",
+"start": 38.92,
+"end": 39.36
+},
+{
+"id": "w110",
+"text": "kar",
+"start": 39.36,
+"end": 39.568
+},
+{
+"id": "w111",
+"text": "diya",
+"start": 39.568,
+"end": 39.845
+},
+{
+"id": "w112",
+"text": "gaya",
+"start": 39.845,
+"end": 40.123
+},
+{
+"id": "w113",
+"text": "hai,",
+"start": 40.123,
+"end": 40.4
+},
+{
+"id": "w114",
+"text": "aur",
+"start": 40.61,
+"end": 40.68
+},
+{
+"id": "w115",
+"text": "logon",
+"start": 40.68,
+"end": 41.066
+},
+{
+"id": "w116",
+"text": "ne",
+"start": 41.066,
+"end": 41.22
+},
+{
+"id": "w117",
+"text": "bimari",
+"start": 41.28,
+"end": 41.87
+},
+{
+"id": "w118",
+"text": "se",
+"start": 41.87,
+"end": 42.044
+},
+{
+"id": "w119",
+"text": "zyada",
+"start": 42.044,
+"end": 42.48
+},
+{
+"id": "w120",
+"text": "ek",
+"start": 42.48,
+"end": 42.67
+},
+{
+"id": "w121",
+"text": "taboo",
+"start": 42.68,
+"end": 43.08
+},
+{
+"id": "w122",
+"text": "sa",
+"start": 43.08,
+"end": 43.12
+},
+{
+"id": "w123",
+"text": "maan",
+"start": 43.12,
+"end": 43.4
+},
+{
+"id": "w124",
+"text": "liya",
+"start": 43.4,
+"end": 43.68
+},
+{
+"id": "w125",
+"text": "hai.",
+"start": 43.68,
+"end": 43.96
+},
+{
+"id": "w126",
+"text": "Problem",
+"start": 43.96,
+"end": 44.545
+},
+{
+"id": "w127",
+"text": "yeh",
+"start": 44.545,
+"end": 44.987
+},
+{
+"id": "w128",
+"text": "hai",
+"start": 44.987,
+"end": 45.43
+},
+{
+"id": "w129",
+"text": "ki",
+"start": 45.43,
+"end": 45.67
+},
+{
+"id": "w130",
+"text": "log",
+"start": 45.67,
+"end": 46.2
+},
+{
+"id": "w131",
+"text": "HIV",
+"start": 46.2,
+"end": 46.68
+},
+{
+"id": "w132",
+"text": "ko",
+"start": 46.68,
+"end": 46.9
+},
+{
+"id": "w133",
+"text": "sex",
+"start": 46.9,
+"end": 47.24
+},
+{
+"id": "w134",
+"text": "aur",
+"start": 47.45,
+"end": 47.52
+},
+{
+"id": "w135",
+"text": "drugs",
+"start": 47.52,
+"end": 47.89
+},
+{
+"id": "w136",
+"text": "se",
+"start": 47.95,
+"end": 48.084
+},
+{
+"id": "w137",
+"text": "zyada",
+"start": 48.084,
+"end": 48.42
+},
+{
+"id": "w138",
+"text": "jod",
+"start": 48.46,
+"end": 48.705
+},
+{
+"id": "w139",
+"text": "dete",
+"start": 48.705,
+"end": 49.032
+},
+{
+"id": "w140",
+"text": "hain,",
+"start": 49.032,
+"end": 49.44
+},
+{
+"id": "w141",
+"text": "aur",
+"start": 49.65,
+"end": 50.23
+},
+{
+"id": "w142",
+"text": "yeh",
+"start": 50.23,
+"end": 50.76
+},
+{
+"id": "w143",
+"text": "bimari",
+"start": 50.76,
+"end": 51.39
+},
+{
+"id": "w144",
+"text": "kam,",
+"start": 51.39,
+"end": 51.76
+},
+{
+"id": "w145",
+"text": "saza",
+"start": 51.76,
+"end": 51.88
+},
+{
+"id": "w146",
+"text": "zyada",
+"start": 51.99,
+"end": 52.27
+},
+{
+"id": "w147",
+"text": "ban",
+"start": 52.27,
+"end": 52.513
+},
+{
+"id": "w148",
+"text": "jaati",
+"start": 52.513,
+"end": 52.917
+},
+{
+"id": "w149",
+"text": "hai.",
+"start": 52.917,
+"end": 53.24
+},
+{
+"id": "w150",
+"text": "HIV",
+"start": 53.42,
+"end": 53.77
+},
+{
+"id": "w151",
+"text": "kabhi",
+"start": 53.77,
+"end": 54.539
+},
+{
+"id": "w152",
+"text": "bhi",
+"start": 54.539,
+"end": 55.0
+},
+{
+"id": "w153",
+"text": "hug",
+"start": 55.21,
+"end": 55.56
+},
+{
+"id": "w154",
+"text": "karne",
+"start": 55.64,
+"end": 56.24
+},
+{
+"id": "w155",
+"text": "se,",
+"start": 56.24,
+"end": 56.6
+},
+{
+"id": "w156",
+"text": "khana",
+"start": 56.6,
+"end": 56.8
+},
+{
+"id": "w157",
+"text": "share",
+"start": 56.8,
+"end": 57.2
+},
+{
+"id": "w158",
+"text": "karne",
+"start": 57.2,
+"end": 57.971
+},
+{
+"id": "w159",
+"text": "se",
+"start": 57.971,
+"end": 58.28
+},
+{
+"id": "w160",
+"text": "nahi",
+"start": 58.49,
+"end": 58.87
+},
+{
+"id": "w161",
+"text": "failta.",
+"start": 58.92,
+"end": 59.64
+},
+{
+"id": "w162",
+"text": "Sirf",
+"start": 59.76,
+"end": 60.0
+},
+{
+"id": "w163",
+"text": "blood,",
+"start": 60,
+"end": 60.64
+},
+{
+"id": "w164",
+"text": "unprotected",
+"start": 60.64,
+"end": 61.5
+},
+{
+"id": "w165",
+"text": "intercourse,",
+"start": 61.56,
+"end": 62.44
+},
+{
+"id": "w166",
+"text": "shared",
+"start": 62.65,
+"end": 63.01
+},
+{
+"id": "w167",
+"text": "needles",
+"start": 63.08,
+"end": 63.84
+},
+{
+"id": "w168",
+"text": "aur",
+"start": 64.05,
+"end": 64.1
+},
+{
+"id": "w169",
+"text": "maa",
+"start": 64.1,
+"end": 64.34
+},
+{
+"id": "w170",
+"text": "se",
+"start": 64.34,
+"end": 64.5
+},
+{
+"id": "w171",
+"text": "bachche",
+"start": 64.54,
+"end": 65.12
+},
+{
+"id": "w172",
+"text": "mein.",
+"start": 65.12,
+"end": 65.46
+},
+{
+"id": "w173",
+"text": "World",
+"start": 65.73,
+"end": 66.02
+},
+{
+"id": "w174",
+"text": "AIDS",
+"start": 66.02,
+"end": 66.42
+},
+{
+"id": "w175",
+"text": "Day",
+"start": 66.42,
+"end": 66.672
+},
+{
+"id": "w176",
+"text": "ka",
+"start": 66.672,
+"end": 66.84
+},
+{
+"id": "w177",
+"text": "important",
+"start": 66.84,
+"end": 67.48
+},
+{
+"id": "w178",
+"text": "motto",
+"start": 67.48,
+"end": 67.8
+},
+{
+"id": "w179",
+"text": "yehi",
+"start": 67.8,
+"end": 68.097
+},
+{
+"id": "w180",
+"text": "hai",
+"start": 68.097,
+"end": 68.32
+},
+{
+"id": "w181",
+"text": "ki",
+"start": 68.32,
+"end": 68.92
+},
+{
+"id": "w182",
+"text": "virus",
+"start": 69.13,
+"end": 69.49
+},
+{
+"id": "w183",
+"text": "ka",
+"start": 69.49,
+"end": 69.71
+},
+{
+"id": "w184",
+"text": "ilaaj",
+"start": 69.71,
+"end": 70.16
+},
+{
+"id": "w185",
+"text": "hai,",
+"start": 70.16,
+"end": 70.52
+},
+{
+"id": "w186",
+"text": "stigma",
+"start": 70.73,
+"end": 71.07
+},
+{
+"id": "w187",
+"text": "ka",
+"start": 71.07,
+"end": 71.25
+},
+{
+"id": "w188",
+"text": "nahi.",
+"start": 71.25,
+"end": 71.64
+},
+{
+"id": "w189",
+"text": "Stigma",
+"start": 71.85,
+"end": 72.14
+},
+{
+"id": "w190",
+"text": "ko",
+"start": 72.14,
+"end": 72.3
+},
+{
+"id": "w191",
+"text": "humein",
+"start": 72.35,
+"end": 72.64
+},
+{
+"id": "w192",
+"text": "badalna",
+"start": 72.64,
+"end": 73.26
+},
+{
+"id": "w193",
+"text": "hoga.",
+"start": 73.34,
+"end": 73.68
+},
+{
+"id": "w194",
+"text": "Test",
+"start": 73.89,
+"end": 74.01
+},
+{
+"id": "w195",
+"text": "karwao,",
+"start": 74.01,
+"end": 74.5
+},
+{
+"id": "w196",
+"text": "free",
+"start": 74.56,
+"end": 74.93
+},
+{
+"id": "w197",
+"text": "hai.",
+"start": 74.93,
+"end": 75.3
+},
+{
+"id": "w198",
+"text": "Stay",
+"start": 75.57,
+"end": 75.62
+},
+{
+"id": "w199",
+"text": "healthy,",
+"start": 75.62,
+"end": 76.08
+},
+{
+"id": "w200",
+"text": "stay",
+"start": 76.08,
+"end": 76.48
+},
+{
+"id": "w201",
+"text": "safe.",
+"start": 76.48,
+"end": 76.83
+}
+]

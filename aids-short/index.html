@@ -2,60 +2,172 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1920, height=1080" />
+    <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      /* Placeholders: replace all three with the film's own palette and display face. */
-      :root {
-        --ground: #000;
-        --ink: #ffffff;
-        --font-display: sans-serif;
-      }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
-        background: var(--ground);
-      }
-      #root {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
-      }
-      #title {
-        color: var(--ink);
-        font-size: 72px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
-      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; font-family: "Poppins", sans-serif; overflow: hidden; }
+      #foot-wrap { position: absolute; inset: 0; transform-origin: 50% 35%; }
+      #footage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #hook-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 38%, #e0303c 0%, #b3121f 45%, #4a050c 100%); z-index: 3; }
+      #hook-ribbons { position: absolute; inset: 0; opacity: .12; background-image: url(assets/img/ribbon.png); background-size: 160px; }
+      #hook-me { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 4; }
+      .cut { position: absolute; inset: 0; overflow: hidden; z-index: 5; }
+      .cut img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.05) 40%, rgba(0,0,0,.55) 100%); }
+      .stamp { position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; }
+      .x { font-family: "Poppins"; font-weight: 900; font-size: 520px; line-height: 1; color: #ff2a3a; text-shadow: 0 10px 40px rgba(0,0,0,.6); margin-top: -260px; }
+      #captions { position: absolute; inset: 0; z-index: 8; }
+      #corner { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
+      #ribbon { position: absolute; right: 44px; top: 190px; width: 78px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.45)); }
+      #handle { position: absolute; left: 44px; top: 206px; font-weight: 700; font-size: 30px; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+      #endcard { position: absolute; inset: 0; z-index: 10; }
+      #endcard img { width: 100%; height: 100%; }
     </style>
   </head>
   <body>
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="10"
-      data-width="1920"
-      data-height="1080"
-    >
-      <h1 id="title" class="clip" data-start="0" data-duration="10" data-track-index="0">Title</h1>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="79.43" data-width="1080" data-height="1920">
+      <div id="foot-wrap"><video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="76.83" data-track-index="0" muted playsinline></video></div>
+      <div id="hook-bg" class="clip" data-start="0" data-duration="6.2" data-track-index="1"><div id="hook-ribbons"></div></div>
+      <video id="hook-me" class="clip" src="assets/hook_cutout.webm" data-start="0" data-duration="6.2" data-track-index="2" muted playsinline data-layout-allow-occlusion data-layout-ignore></video>
+      <div id="cut0" class="clip cut" data-start="6.2" data-duration="1.51" data-track-index="2"><img id="cut0-img" src="assets/img/ribbon.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut1" class="clip cut" data-start="8.23" data-duration="1.35" data-track-index="2"><img id="cut1-img" src="assets/img/steth.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut2" class="clip cut" data-start="11.86" data-duration="1.94" data-track-index="2"><img id="cut2-img" src="assets/img/virus.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut3" class="clip cut" data-start="14.24" data-duration="2.52" data-track-index="2"><img id="cut3-img" src="assets/img/tcell.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut4" class="clip cut" data-start="17.52" data-duration="2.43" data-track-index="2"><img id="cut4-img" src="assets/img/wbc.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut5" class="clip cut" data-start="21.99" data-duration="1.84" data-track-index="2"><img id="cut5-img" src="assets/img/virus2.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut6" class="clip cut" data-start="28.54" data-duration="1.78" data-track-index="2"><img id="cut6-img" src="assets/img/hospital.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut7" class="clip cut" data-start="30.32" data-duration="1.83" data-track-index="2"><img id="cut7-img" src="assets/img/pills.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut8" class="clip cut" data-start="42.4" data-duration="1.71" data-track-index="2"><img id="cut8-img" src="assets/img/lonely.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut9" class="clip cut" data-start="55.13" data-duration="1.39" data-track-index="2"><img id="cut9-img" src="assets/img/hug.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut10" class="clip cut" data-start="56.52" data-duration="1.91" data-track-index="2"><img id="cut10-img" src="assets/img/food.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut11" class="clip cut" data-start="59.68" data-duration="0.88" data-track-index="2"><img id="cut11-img" src="assets/img/blood.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut12" class="clip cut" data-start="60.56" data-duration="2.01" data-track-index="2"><img id="cut12-img" src="assets/img/couple.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut13" class="clip cut" data-start="62.57" data-duration="1.42" data-track-index="2"><img id="cut13-img" src="assets/img/needle.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut14" class="clip cut" data-start="64.02" data-duration="1.59" data-track-index="2"><img id="cut14-img" src="assets/img/mother.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut15" class="clip cut" data-start="65.65" data-duration="2.3" data-track-index="2"><img id="cut15-img" src="assets/img/ribbon.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut16" class="clip cut" data-start="69.05" data-duration="1.62" data-track-index="2"><img id="cut16-img" src="assets/img/pills.jpg" alt=""><div class="shade"></div></div>
+      <div id="cut17" class="clip cut" data-start="73.81" data-duration="1.64" data-track-index="2"><img id="cut17-img" src="assets/img/steth.jpg" alt=""><div class="shade"></div></div>
+      <div id="x9" class="clip stamp" data-start="55.33" data-duration="1.19" data-track-index="4"><div id="x9-in" class="x">✕</div></div>
+      <div id="x10" class="clip stamp" data-start="56.72" data-duration="1.71" data-track-index="4"><div id="x10-in" class="x">✕</div></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="76.83" data-track-index="5" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+      <div id="corner" class="clip" data-start="0" data-duration="76.83" data-track-index="6" data-layout-ignore><img id="ribbon" src="assets/img/ribbon.png" alt=""><div id="handle">@hey.rishish</div></div>
+      <div id="endcard" class="clip" data-start="76.83" data-duration="2.6" data-track-index="1"><img id="endcard-img" src="assets/img/cover.png" alt=""></div>
+      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="76.83" data-volume="1" data-track-index="9"></audio>
+      <audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="79.43" data-volume="0.13" data-fade-in="0.8" data-fade-out="1.5" data-track-index="10"></audio>
+      <audio id="sfx0" class="clip" src="assets/sfx/sfx_002.mp3" data-start="6.04" data-duration="0.6" data-volume="0.55" data-track-index="11"></audio>
+      <audio id="sfx1" class="clip" src="assets/sfx/sfx_006.mp3" data-start="11.70" data-duration="0.7" data-volume="0.55" data-track-index="11"></audio>
+      <audio id="sfx2" class="clip" src="assets/sfx/sfx_007.mp3" data-start="17.36" data-duration="0.6" data-volume="0.55" data-track-index="11"></audio>
+      <audio id="sfx3" class="clip" src="assets/sfx/sfx_002.mp3" data-start="28.38" data-duration="0.6" data-volume="0.55" data-track-index="11"></audio>
+      <audio id="sfx4" class="clip" src="assets/sfx/sfx_005.mp3" data-start="34.97" data-duration="1.9" data-volume="0.45" data-track-index="11"></audio>
+      <audio id="sfx5" class="clip" src="assets/sfx/sfx_006.mp3" data-start="42.24" data-duration="0.7" data-volume="0.55" data-track-index="11"></audio>
+      <audio id="sfx6" class="clip" src="assets/sfx/sfx_003.mp3" data-start="55.09" data-duration="0.4" data-volume="0.9" data-track-index="11"></audio>
+      <audio id="sfx7" class="clip" src="assets/sfx/sfx_003.mp3" data-start="56.48" data-duration="0.4" data-volume="0.9" data-track-index="11"></audio>
+      <audio id="sfx8" class="clip" src="assets/sfx/sfx_007.mp3" data-start="60.40" data-duration="0.6" data-volume="0.55" data-track-index="11"></audio>
+      <audio id="sfx9" class="clip" src="assets/sfx/sfx_002.mp3" data-start="63.86" data-duration="0.6" data-volume="0.55" data-track-index="11"></audio>
+      <audio id="sfx10" class="clip" src="assets/sfx/sfx_006.mp3" data-start="68.89" data-duration="0.7" data-volume="0.55" data-track-index="11"></audio>
+      <audio id="sfx11" class="clip" src="assets/sfx/sfx_004.mp3" data-start="70.70" data-duration="2.0" data-volume="0.7" data-track-index="11"></audio>
+      <audio id="sfx12" class="clip" src="assets/sfx/sfx_002.mp3" data-start="76.67" data-duration="0.6" data-volume="0.6" data-track-index="11"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-      // Example: tl.fromTo("#title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0);
+      tl.fromTo("#hook-me", { scale: 1.12 }, { scale: 1.0, duration: 0.5, ease: "expo.out" }, 0);
+      tl.fromTo("#endcard-img", { scale: 1.08, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "power3.out" }, 76.83);
+      tl.fromTo("#cut0-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},6.2);
+      tl.to("#cut0-img",{scale:1.06,duration:1.29,ease:"none"},6.42);
+      tl.fromTo("#cut1-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},8.23);
+      tl.to("#cut1-img",{scale:1.06,duration:1.13,ease:"none"},8.45);
+      tl.fromTo("#cut2-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},11.86);
+      tl.to("#cut2-img",{scale:1.06,duration:1.72,ease:"none"},12.08);
+      tl.fromTo("#cut3-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},14.24);
+      tl.to("#cut3-img",{scale:1.06,duration:2.30,ease:"none"},14.46);
+      tl.fromTo("#cut4-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},17.52);
+      tl.to("#cut4-img",{scale:1.06,duration:2.21,ease:"none"},17.74);
+      tl.fromTo("#cut5-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},21.99);
+      tl.to("#cut5-img",{scale:1.06,duration:1.62,ease:"none"},22.21);
+      tl.fromTo("#cut6-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},28.54);
+      tl.to("#cut6-img",{scale:1.06,duration:1.56,ease:"none"},28.76);
+      tl.fromTo("#cut7-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},30.32);
+      tl.to("#cut7-img",{scale:1.06,duration:1.61,ease:"none"},30.54);
+      tl.fromTo("#cut8-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},42.4);
+      tl.to("#cut8-img",{scale:1.06,duration:1.49,ease:"none"},42.62);
+      tl.fromTo("#cut9-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},55.13);
+      tl.to("#cut9-img",{scale:1.06,duration:1.17,ease:"none"},55.35);
+      tl.fromTo("#x9-in",{scale:2.2,opacity:0},{scale:1,opacity:1,duration:0.18,ease:"back.out(2)"},55.33);
+      tl.fromTo("#cut10-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},56.52);
+      tl.to("#cut10-img",{scale:1.06,duration:1.69,ease:"none"},56.74);
+      tl.fromTo("#x10-in",{scale:2.2,opacity:0},{scale:1,opacity:1,duration:0.18,ease:"back.out(2)"},56.72);
+      tl.fromTo("#cut11-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},59.68);
+      tl.to("#cut11-img",{scale:1.06,duration:0.66,ease:"none"},59.90);
+      tl.fromTo("#cut12-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},60.56);
+      tl.to("#cut12-img",{scale:1.06,duration:1.79,ease:"none"},60.78);
+      tl.fromTo("#cut13-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},62.57);
+      tl.to("#cut13-img",{scale:1.06,duration:1.20,ease:"none"},62.79);
+      tl.fromTo("#cut14-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},64.02);
+      tl.to("#cut14-img",{scale:1.06,duration:1.37,ease:"none"},64.24);
+      tl.fromTo("#cut15-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},65.65);
+      tl.to("#cut15-img",{scale:1.06,duration:2.08,ease:"none"},65.87);
+      tl.fromTo("#cut16-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},69.05);
+      tl.to("#cut16-img",{scale:1.06,duration:1.40,ease:"none"},69.27);
+      tl.fromTo("#cut17-img",{scale:1.18,filter:"blur(14px)"},{scale:1.0,filter:"blur(0px)",duration:0.22,ease:"power3.out"},73.81);
+      tl.to("#cut17-img",{scale:1.06,duration:1.42,ease:"none"},74.03);
+      tl.set("#foot-wrap",{scale:1.18},7.25);
+      tl.set("#foot-wrap",{scale:1.0},8.26);
+      tl.set("#foot-wrap",{scale:1.12},9.38);
+      tl.set("#foot-wrap",{scale:1.05},10.24);
+      tl.set("#foot-wrap",{scale:1.18},11.26);
+      tl.set("#foot-wrap",{scale:1.0},11.89);
+      tl.set("#foot-wrap",{scale:1.12},13.60);
+      tl.set("#foot-wrap",{scale:1.05},15.16);
+      tl.set("#foot-wrap",{scale:1.18},16.56);
+      tl.set("#foot-wrap",{scale:1.0},18.75);
+      tl.set("#foot-wrap",{scale:1.12},20.24);
+      tl.set("#foot-wrap",{scale:1.05},22.02);
+      tl.set("#foot-wrap",{scale:1.18},23.70);
+      tl.set("#foot-wrap",{scale:1.0},25.03);
+      tl.set("#foot-wrap",{scale:1.12},26.03);
+      tl.set("#foot-wrap",{scale:1.05},26.52);
+      tl.set("#foot-wrap",{scale:1.18},28.15);
+      tl.set("#foot-wrap",{scale:1.0},29.99);
+      tl.set("#foot-wrap",{scale:1.12},30.35);
+      tl.set("#foot-wrap",{scale:1.05},31.95);
+      tl.set("#foot-wrap",{scale:1.18},33.64);
+      tl.set("#foot-wrap",{scale:1.0},35.05);
+      tl.set("#foot-wrap",{scale:1.12},35.64);
+      tl.set("#foot-wrap",{scale:1.05},36.86);
+      tl.set("#foot-wrap",{scale:1.18},38.38);
+      tl.set("#foot-wrap",{scale:1.0},39.52);
+      tl.set("#foot-wrap",{scale:1.12},40.56);
+      tl.set("#foot-wrap",{scale:1.05},41.82);
+      tl.set("#foot-wrap",{scale:1.18},43.03);
+      tl.set("#foot-wrap",{scale:1.0},43.91);
+      tl.set("#foot-wrap",{scale:1.12},45.62);
+      tl.set("#foot-wrap",{scale:1.05},47.40);
+      tl.set("#foot-wrap",{scale:1.18},48.41);
+      tl.set("#foot-wrap",{scale:1.0},49.60);
+      tl.set("#foot-wrap",{scale:1.12},51.71);
+      tl.set("#foot-wrap",{scale:1.05},52.87);
+      tl.set("#foot-wrap",{scale:1.18},53.37);
+      tl.set("#foot-wrap",{scale:1.0},55.59);
+      tl.set("#foot-wrap",{scale:1.12},56.55);
+      tl.set("#foot-wrap",{scale:1.05},58.44);
+      tl.set("#foot-wrap",{scale:1.18},59.71);
+      tl.set("#foot-wrap",{scale:1.0},60.59);
+      tl.set("#foot-wrap",{scale:1.12},62.60);
+      tl.set("#foot-wrap",{scale:1.05},64.29);
+      tl.set("#foot-wrap",{scale:1.18},65.68);
+      tl.set("#foot-wrap",{scale:1.0},66.79);
+      tl.set("#foot-wrap",{scale:1.12},68.27);
+      tl.set("#foot-wrap",{scale:1.05},70.11);
+      tl.set("#foot-wrap",{scale:1.18},70.68);
+      tl.set("#foot-wrap",{scale:1.0},71.80);
+      tl.set("#foot-wrap",{scale:1.12},73.29);
+      tl.set("#foot-wrap",{scale:1.05},73.84);
+      tl.set("#foot-wrap",{scale:1.18},74.51);
+      tl.set("#foot-wrap",{scale:1.0},75.52);
+      tl.set("#foot-wrap",{scale:1.12},76.03);
       window.__timelines["main"] = tl;
-      tl.seek(0);
     </script>
   </body>
 </html>
