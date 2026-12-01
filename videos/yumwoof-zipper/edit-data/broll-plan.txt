@@ -1,7 +1,7 @@
 id  clip           in    out_start out_end  line
 b01 zipper         1.6   1.267   3.433   "zipper. Watch. Open," (hands unzip the bag)
 b02 pour-scoop     6.6   3.433   4.833   "scoop, serve," (full scoop, pours into empty bowl on "serve")
-b03 zipper         8.5   4.833   5.733   "reseal. That's the" (hands press the zipper shut)
+b03 zipper         8.9   4.800   7.600   "reseal. That's the everyday win on Yumwoof's" (full zip-up, hands sealing the bag)
 b04 pour-scoop     0.5   8.467   10.100  "And Ancestral Blend is a new" (label + bowl)
 b05 pour-scoop     20.6  10.100  11.633  "recipe inside of it." (second scoop pours)
 b06 pour-scoop     31.9  13.400  16.767  "Organ meats, wild codfish, oysters, and kelp," (third scoop pours)
