@@ -168,36 +168,44 @@ class LondonMap:
 
 # ------------------------------------------------------------------ stickers
 class Sticker:
-    def __init__(self, text, emoji, colour, size=92):
+    """Clean, straight pill label (no tilt). Sized for Reels: ~470 px wide at 58 px type."""
+    def __init__(self, text, emoji, colour, size=58):
         f = ImageFont.truetype(FONT, size)
-        tw = f.getlength(text); em = _emoji(emoji, int(size * 1.15))
-        pad = 34
-        w = int(tw + em.width + pad * 2 + 22); h = int(size * 1.05 + pad * 2)
-        im = Image.new("RGBA", (w + 40, h + 50), (0, 0, 0, 0))
+        tw = f.getlength(text); em = _emoji(emoji, int(size * 1.1))
+        padx, pady = 30, 18
+        w = int(tw + em.width + padx * 2 + 14); h = int(size + pady * 2)
+        im = Image.new("RGBA", (w + 24, h + 30), (0, 0, 0, 0))
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
-        ImageDraw.Draw(sh).rounded_rectangle((20, 30, 20 + w, 30 + h), h // 2, fill=(0, 0, 0, 120))
-        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
+        ImageDraw.Draw(sh).rounded_rectangle((12, 16, 12 + w, 16 + h), h // 2, fill=(0, 0, 0, 90))
+        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)))
         d = ImageDraw.Draw(im)
-        d.rounded_rectangle((20, 18, 20 + w, 18 + h), h // 2, fill=(*WHITE, 255), outline=(*INK, 255), width=7)
-        d.text((20 + pad, 18 + pad + 4), text, font=f, fill=(*colour, 255))
-        im.alpha_composite(em, (int(20 + pad + tw + 18), int(18 + (h - em.height) / 2)))
+        d.rounded_rectangle((12, 10, 12 + w, 10 + h), h // 2, fill=(*WHITE, 255), outline=(*INK, 255), width=4)
+        d.text((12 + padx, 10 + pady + 3), text, font=f, fill=(*colour, 255))
+        im.alpha_composite(em, (int(12 + padx + tw + 14), int(10 + (h - em.height) / 2)))
         self.im = im
         self.colour = colour
+        self.h = h
 
-    def draw(self, layer, dt, x, y, rot):
+    def draw(self, layer, dt, x, y):
         if dt < 0: return
-        sc = back(dt / 0.28, 2.6)
-        r = rot + (1 - ease(dt / 0.3)) * -14 * np.sign(rot or 1) + 2.0 * math.sin(dt * 2 * math.pi * 1.6) * min(1, dt / 0.3)
-        _paste(layer, self.im, x, y, sc, r, min(1, dt / 0.05))
-        # sparkle burst
-        if dt < 0.5:
+        _paste(layer, self.im, x, y, 0.75 + 0.25 * back(dt / 0.25, 1.8), 0, min(1, dt / 0.08))
+        if dt < 0.4:                                  # small, subtle sparkle pop
             d = ImageDraw.Draw(layer)
-            for k in range(7):
-                ang = k / 7 * 2 * math.pi + 0.4
-                rad = 40 + 330 * ease(dt / 0.45)
-                px, py = x + math.cos(ang) * rad * 1.3, y + math.sin(ang) * rad * 0.7
-                s = 16 * (1 - dt / 0.5)
-                col = (*(self.colour if k % 2 else YELLOW), int(255 * (1 - dt / 0.5)))
-                d.polygon([(px, py - s * 1.8), (px + s * 0.45, py - s * 0.45), (px + s * 1.8, py),
-                           (px + s * 0.45, py + s * 0.45), (px, py + s * 1.8), (px - s * 0.45, py + s * 0.45),
-                           (px - s * 1.8, py), (px - s * 0.45, py - s * 0.45)], fill=col)
+            for k in range(6):
+                ang = k / 6 * 2 * math.pi + 0.5
+                rad = self.im.width * 0.38 + 70 * ease(dt / 0.35)
+                px, py = x + math.cos(ang) * rad, y + math.sin(ang) * rad * 0.35
+                s_ = 9 * (1 - dt / 0.4)
+                col = (*(self.colour if k % 2 else YELLOW), int(230 * (1 - dt / 0.4)))
+                d.polygon([(px, py - s_ * 1.8), (px + s_ * 0.4, py - s_ * 0.4), (px + s_ * 1.8, py),
+                           (px + s_ * 0.4, py + s_ * 0.4), (px, py + s_ * 1.8), (px - s_ * 0.4, py + s_ * 0.4),
+                           (px - s_ * 1.8, py), (px - s_ * 0.4, py - s_ * 0.4)], fill=col)
+
+
+def sticker_stack(layer, items, t, x=540, slot_y=640, gap=126):
+    """items: [(appear_time, Sticker)]. Newest sits in the slot; earlier ones slide up one row."""
+    shown = [(ts, st) for ts, st in items if t >= ts]
+    for i, (ts, st) in enumerate(shown):
+        later = [t2 for t2, _ in shown[i + 1:]]
+        y = slot_y - sum(gap * ease((t - t2) / 0.22) for t2 in later)
+        st.draw(layer, t - ts, x, y)

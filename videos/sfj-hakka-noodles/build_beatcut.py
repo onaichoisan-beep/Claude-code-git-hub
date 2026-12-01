@@ -15,7 +15,7 @@ M = HERE / "media"
 OUT = HERE / "renders"; OUT.mkdir(exist_ok=True)
 W, H, FPS, SR = 1080, 1920, 30, 48000
 ORANGE = (0xF4, 0x7B, 0x20)
-VERSION = "v2"
+VERSION = "v3"
 
 GRADE = ("zscale=t=linear:npl=100,format=gbrpf32le,tonemap=hable:desat=0,"
          "zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p,"
@@ -60,12 +60,11 @@ MONTAGE = [  # clip, in, out(max), beats, impact strength
     (1021, 0.20, 2.00, 3, 0.07),   # veg in
     (1022, 4.80, 6.80, 3, 0.07),   # veg toss
     (1026, 0.60, 3.40, 4, 0.12),   # FIRE (bar start)
-    (1027, 2.20, 4.20, 2, 0.07),   # smoke
-    (1028, 2.80, 5.60, 3, 0.12),   # sauce + chilli
+    (1028, 2.80, 5.60, 4, 0.12),   # sauce + chilli   (v3: smoke shot 1027 removed at client request)
     (1030, 0.60, 2.60, 3, "cook"), # noodles lifted, cook on screen
     (1031, 3.80, 5.80, 3, 0.07),   # noodles drop in
     (1032, 2.00, 3.90, 3, 0.12),   # soy sauce
-    (1033, 1.20, 3.40, 3, 0.12),   # spring onion
+    (1033, 1.20, 3.45, 4, 0.12),   # spring onion
     (1035, 0.00, 2.00, 3, 0.12),   # toss
     (1036, 0.00, 2.00, 3, 0.12),   # toss close
     (1039, 1.40, 4.40, 4, 0.07),   # into tray
@@ -83,6 +82,10 @@ FINAL = [  # final line, pauses removed; zoom changes hide the jump cuts
          zoom=dict(type="punch", c=(0.48, 0.50), start=1.06, steps=[("beat", 1.16)])),
 ]
 LOGO_DUR = 2.0
+VOICE_DB = -15          # v3: voice up 3 dB (was -18)
+ECHO_DB = -10           # v3: echo more audible (was -14); still ONE repeat, no feedback, no reverb
+PHRASE_GAP = 0.15       # pause that ends a phrase -> its last word gets the echo
+MUSIC_DUCK_DB = -26     # music under the man (both appearances)
 
 # hook text: (word, src time in IMG_1042, line, colour)
 TEXT_WORDS = [("HAKKA", 13.92, 0, "y"), ("NOODLES", 14.27, 1, "y"),
@@ -90,10 +93,11 @@ TEXT_WORDS = [("HAKKA", 13.92, 0, "y"), ("NOODLES", 14.27, 1, "y"),
 MAP_AT = 15.20                                   # src time: map rises once "London" has landed
 TEXT_COMPACT = {0: (0.45, 125), 1: (0.45, 240)}    # dish name shrinks to the top to make room
 # final-line stickers: (shot index in FINAL, src time, text, emoji, colour, x, y, rotation)
-STICKERS = [(0, 10.13, "VERY FRESH", "\U0001F33F", (46, 158, 68), 330, 520, -7),
-            (0, 11.19, "VERY TASTY", "\U0001F60B", (244, 123, 32), 740, 630, 6),
-            (1, 13.02, "NICE SPICE", "\U0001F336", (215, 38, 30), 540, 560, -5),
-            (2, 15.60, "COME TRY IT!", "\U0001F449", (244, 123, 32), 540, 1420, -4)]
+# v3: normal size, straight, centred above his head inside the Reels safe zone (y 470-700).
+STICKERS = [(0, 10.13, "VERY FRESH", "\U0001F33F", (46, 158, 68)),
+            (0, 11.19, "VERY TASTY", "\U0001F60B", (244, 123, 32)),
+            (1, 13.02, "NICE SPICE", "\U0001F336", (215, 38, 30)),
+            (2, 15.60, "COME TRY IT!", "\U0001F449", (244, 123, 32))]
 TEXT_LINE_Y = [300, 555, 800]                   # cap-centre per line (px); line 3 tucks behind the head
 TEXT_MAX_SIZE, TEXT_MAX_W = 310, 980
 
@@ -282,7 +286,7 @@ def render_video(path):
     import graphics as G
     hook = G.HookText(TEXT_WORDS, TEXT_LINE_Y)
     lmap = G.LondonMap(centre=(540, 610), width=820)
-    stick = [(fi, ts, G.Sticker(tx, em, col), x, y, r) for fi, ts, tx, em, col, x, y, r in STICKERS]
+    stick = [(fi, ts, G.Sticker(tx, em, col)) for fi, ts, tx, em, col in STICKERS]
     prev_mask = None
     for s in shots:
         n = s["f1"] - s["f0"]
@@ -306,8 +310,7 @@ def render_video(path):
             if fi >= 0:                           # stickers ON TOP, kept clear of the face
                 tsrc = s["a"] + tl
                 lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                for k, ts, st, x, y, r in stick:
-                    if k == fi: st.draw(lay, tsrc - ts, x, y, r)
+                G.sticker_stack(lay, [(ts, st) for k, ts, st in stick if k == fi], tsrc)
                 lay = np.array(lay).astype(np.float32) / 255.0
                 img = img * (1 - lay[..., 3:4]) + lay[..., :3] * 255.0 * lay[..., 3:4]
             T = (s["f0"] + i) / FPS
@@ -342,7 +345,7 @@ def build_audio():
         i0 = int(round(s["f0"] / FPS * SR)); n = int(round((s["f1"] - s["f0"]) / FPS * SR))
         x = audio(s, n)
         if s["kind"] in ("voice", "final"):
-            g = min(30.0, -18 - speech_rms_db(x)) + (3 if s["kind"] == "final" else 0)
+            g = min(30.0, VOICE_DB - speech_rms_db(x)) + (3 if s["kind"] == "final" else 0)
             voice[i0:i0 + n] += x * db(g)
             speech_spans.append((s["t0"], s["t1"], s["kind"]))
         elif s["kind"] == "foley":
@@ -365,7 +368,7 @@ def build_audio():
         while k < L:                              # phrase = speech with gaps < 0.22 s
             if not act[k]: k += 1; continue
             j = k
-            while j < L and (act[j] or act[j:j + int(0.22 * SR)].any()): j += 1
+            while j < L and (act[j] or act[j:j + int(PHRASE_GAP * SR)].any()): j += 1
             end = j; last = end
             while last > k and not act[last - 1]: last -= 1
             a0 = max(k, last - int(0.30 * SR))
@@ -382,7 +385,7 @@ def build_audio():
         acc = g[k] if g[k] > acc else rel * acc + (1 - rel) * g[k]; gs[k] = acc
     voice = voice * gs[:, None].astype(np.float32)
     echo = np.zeros_like(voice)
-    echo[d:] = sosfilt(sos, (voice * send[:, None])[:-d], axis=0) * db(-14)
+    echo[d:] = sosfilt(sos, (voice * send[:, None])[:-d], axis=0) * db(ECHO_DB)
     voice_fx = voice + echo
 
     # music section
@@ -408,10 +411,12 @@ def build_audio():
     fin = [s for s in shots if s["kind"] == "final"]
     final_start = fin[0]["t0"] + (10.13 - fin[0]["a"])
     final_end = fin[-1]["t0"] + (16.45 - fin[-1]["a"])
-    DUCK, FDUCK = db(-20), db(-23)
-    keys = [(0, 0.42), (hook_speech_start - 1.05, 0.42), (hook_speech_start - 0.05, DUCK),
-            (hook_speech_end + 0.05, DUCK), (T_DROP - 0.02, 1.0),
-            (final_start - 1.05, 1.0), (final_start - 0.05, FDUCK),
+    DUCK = FDUCK = db(MUSIC_DUCK_DB)
+    taste_t0 = [x for x in shots if x["label"] == "tasting bite"][0]["t0"]
+    # 1st appearance (hook, T=0): music fades gradually over ~1.2 s as he appears, stays low
+    # 2nd appearance (tasting bite): same gradual fade as soon as he's back on screen
+    keys = [(0, 0.45), (1.2, DUCK), (hook_speech_end + 0.05, DUCK), (T_DROP - 0.02, 1.0),
+            (taste_t0, 1.0), (taste_t0 + 1.2, FDUCK),
             (final_end + 0.1, FDUCK), (final_end + 0.3, 0.75), (TOTAL - 1.2, 0.75), (TOTAL, 0.0), (N / SR, 0.0)]
     kt, kg = zip(*keys)
     env = np.interp(np.arange(N) / SR, kt, kg).astype(np.float32)[:, None]
