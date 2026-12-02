@@ -1,0 +1,196 @@
+{
+ "shoot": "27 Nov 2026 (IMG_8358-8382) - masala dosa",
+ "note": "times are source seconds; audio: sync=dialogue kept, amb=natural sound kept low, mute=chatter removed; punch=1.0 or zoom to hide same-angle jump cut",
+ "segments": [
+  {
+   "id": "01",
+   "part": "HOOK",
+   "clip": "IMG_8381",
+   "in": 0.0,
+   "out": 5.5,
+   "audio": "sync",
+   "punch": 1.0,
+   "label": "Hook line (Gujarati) + walks in"
+  },
+  {
+   "id": "02",
+   "part": "HOOK",
+   "clip": "IMG_8382",
+   "in": 0.0,
+   "out": 2.0,
+   "audio": "amb",
+   "punch": 1.0,
+   "label": "Walks to the tawa"
+  },
+  {
+   "id": "03",
+   "part": "MAKING",
+   "clip": "IMG_8359",
+   "in": 3.6,
+   "out": 6.9,
+   "audio": "mute",
+   "punch": 1.0,
+   "label": "Batter pour"
+  },
+  {
+   "id": "04",
+   "part": "MAKING",
+   "clip": "IMG_8359",
+   "in": 7.0,
+   "out": 10.0,
+   "audio": "amb",
+   "punch": 1.08,
+   "label": "Spread - spiral"
+  },
+  {
+   "id": "05",
+   "part": "MAKING",
+   "clip": "IMG_8359",
+   "in": 19.3,
+   "out": 21.5,
+   "audio": "amb",
+   "punch": 1.0,
+   "label": "Spiral close-up"
+  },
+  {
+   "id": "06",
+   "part": "MAKING",
+   "clip": "IMG_8360",
+   "in": 11.1,
+   "out": 13.95,
+   "audio": "sync",
+   "punch": 1.0,
+   "label": "Masala spread + line: 'Ab ye aa gaya hamara masala dosa' (take 2)"
+  },
+  {
+   "id": "07",
+   "part": "MAKING",
+   "clip": "IMG_8360",
+   "in": 44.25,
+   "out": 46.75,
+   "audio": "amb",
+   "punch": 1.0,
+   "label": "Onion + coriander garnish"
+  },
+  {
+   "id": "08",
+   "part": "MAKING",
+   "clip": "IMG_8361",
+   "in": 20.8,
+   "out": 24.3,
+   "audio": "amb",
+   "punch": 1.0,
+   "label": "Fold"
+  },
+  {
+   "id": "09",
+   "part": "MAKING",
+   "clip": "IMG_8361",
+   "in": 26.0,
+   "out": 29.0,
+   "audio": "amb",
+   "punch": 1.08,
+   "label": "Roll"
+  },
+  {
+   "id": "10",
+   "part": "MAKING",
+   "clip": "IMG_8361",
+   "in": 51.0,
+   "out": 53.9,
+   "audio": "amb",
+   "punch": 1.0,
+   "label": "Off the tawa"
+  },
+  {
+   "id": "11",
+   "part": "MAKING",
+   "clip": "IMG_8361",
+   "in": 73.3,
+   "out": 75.8,
+   "audio": "mute",
+   "punch": 1.0,
+   "label": "Onto the plate"
+  },
+  {
+   "id": "12",
+   "part": "MAKING",
+   "clip": "IMG_8361",
+   "in": 85.0,
+   "out": 89.5,
+   "audio": "amb",
+   "punch": 1.08,
+   "label": "Sambar pour"
+  },
+  {
+   "id": "13",
+   "part": "MAKING",
+   "clip": "IMG_8362",
+   "in": 0.8,
+   "out": 3.6,
+   "audio": "amb",
+   "punch": 1.0,
+   "label": "Coconut chutney"
+  },
+  {
+   "id": "14",
+   "part": "MAKING",
+   "clip": "IMG_8362",
+   "in": 18.0,
+   "out": 20.3,
+   "audio": "amb",
+   "punch": 1.08,
+   "label": "Onion cup"
+  },
+  {
+   "id": "15",
+   "part": "SERVE",
+   "clip": "IMG_8363",
+   "in": 2.8,
+   "out": 7.9,
+   "audio": "sync",
+   "punch": 1.0,
+   "label": "Tray lifted + 'Aiyo anna, dosa ready'"
+  },
+  {
+   "id": "16",
+   "part": "SERVE",
+   "clip": "IMG_8369",
+   "in": 2.0,
+   "out": 4.75,
+   "audio": "mute",
+   "punch": 1.0,
+   "label": "Push-in on the tray"
+  },
+  {
+   "id": "17",
+   "part": "SERVE",
+   "clip": "IMG_8372",
+   "in": 4.1,
+   "out": 5.3,
+   "audio": "mute",
+   "punch": 1.0,
+   "label": "Filling reveal"
+  },
+  {
+   "id": "18",
+   "part": "CLOSE",
+   "clip": "IMG_8374",
+   "in": 1.0,
+   "out": 8.35,
+   "audio": "sync",
+   "punch": 1.0,
+   "label": "Closing line: 'Dosa Mysore ho ya masala ho...' (clean take)"
+  },
+  {
+   "id": "19",
+   "part": "END",
+   "clip": "BLACK",
+   "in": 0,
+   "out": 2.0,
+   "audio": "mute",
+   "punch": 1.0,
+   "label": "End card - SFJ logo needed"
+  }
+ ]
+}
