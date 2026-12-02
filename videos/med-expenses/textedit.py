@@ -32,7 +32,7 @@ random.seed(11)
 def find(stem):
     for f in sorted(os.listdir(A)):                      # top-level clips first (your own picks)
         if f.startswith(stem) and os.path.isfile(os.path.join(A, f)): return os.path.join(A, f)
-    for fo in ("B.RoLLs", "CollegeNMCH", "Food"):
+    for fo in ["NEW_Dec", "B.RoLLs", "CollegeNMCH", "Food"] + sorted(d for d in os.listdir(A) if os.path.isdir(os.path.join(A, d)) and d not in ("NEW_Dec", "B.RoLLs", "CollegeNMCH", "Food")):
         for f in sorted(os.listdir(os.path.join(A, fo))):
             if f.startswith(stem): return os.path.join(A, fo, f)
     raise FileNotFoundError(stem)
@@ -257,9 +257,10 @@ if spec.get("FLASH") is not None:
 
 # watermark: small handle for the whole video (e.g. WATERMARK = ("@hey.rishish", 0.79))
 if spec.get("WATERMARK"):
-    wt, wy = spec["WATERMARK"]
+    wt, wy = spec["WATERMARK"][:2]; walign = spec["WATERMARK"][2] if len(spec["WATERMARK"]) > 2 else "center"
     wf = ImageFont.truetype(os.path.join(W, "fonts", "Ubuntu-Medium.ttf"), 30)
-    im = Image.new("RGBA", (FW, 70), (0, 0, 0, 0)); sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); x = (FW - wf.getlength(wt)) / 2
+    im = Image.new("RGBA", (FW, 70), (0, 0, 0, 0)); sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    x = 46 if walign == "left" else (FW - wf.getlength(wt)) / 2
     ImageDraw.Draw(sh).text((x + 2, 20), wt, font=wf, fill=(0, 0, 0, 170)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(3)))
     ImageDraw.Draw(im).text((x, 18), wt, font=wf, fill=(255, 255, 255, 190))
     wp = os.path.join(ovl, "watermark.png"); im.save(wp); inputs += ["-loop", "1", "-framerate", str(FPS), "-t", str(END), "-i", wp]; k += 1
