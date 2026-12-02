@@ -38,7 +38,7 @@ for s in edl:
     subprocess.run(cmd,check=True)
     parts.append(o); print(f"{s['id']} @ {t:6.2f}s  len {d:.2f}  {s['clip']} {s['label']}"); t+=d
 lst=os.path.join(TMP,"list.txt"); open(lst,"w").write("".join(f"file '{p}'\n" for p in parts))
-name="SFJ_dosa_roughcut_labelled.mp4" if labels else "SFJ_dosa_roughcut_clean.mp4"
+name="SFJ_dosa_roughcut_v2_labelled.mp4" if labels else "SFJ_dosa_roughcut_v2_clean.mp4"
 final=os.path.join(OUT,name)
 inputs=[]; 
 for p in parts: inputs+=["-i",p]
