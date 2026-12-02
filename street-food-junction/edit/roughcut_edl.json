@@ -1,5 +1,5 @@
 {
- "version": "v2",
+ "version": "v3",
  "shoot": "Hook/serve/close: 27 Nov (IMG_83xx). Cook reply, making, sambar, plating: 13 Nov (IMG_81xx).",
  "segments": [
   {
@@ -35,6 +35,16 @@
   {
    "id": "04",
    "part": "MAKING",
+   "clip": "IMG_8108",
+   "in": 0.0,
+   "out": 2.0,
+   "audio": "amb",
+   "punch": 1.0,
+   "label": "Tawa prep - oil/water sizzle"
+  },
+  {
+   "id": "05",
+   "part": "MAKING",
    "clip": "IMG_8104",
    "in": 2.2,
    "out": 5.4,
@@ -43,7 +53,7 @@
    "label": "Batter pour"
   },
   {
-   "id": "05",
+   "id": "06",
    "part": "MAKING",
    "clip": "IMG_8110",
    "in": 7.15,
@@ -53,37 +63,67 @@
    "label": "Spiral spread + 'Gol gol ghoom raha hai... taste ka chakravyuh'"
   },
   {
-   "id": "06",
+   "id": "07",
    "part": "MAKING",
-   "clip": "IMG_8108",
+   "clip": "IMG_8112",
    "in": 0.0,
-   "out": 2.0,
+   "out": 1.38,
    "audio": "amb",
    "punch": 1.0,
-   "label": "Oil sizzle"
+   "label": "Dosa crisping - low angle"
   },
   {
-   "id": "07",
+   "id": "08",
+   "part": "MAKING",
+   "clip": "IMG_8114",
+   "in": 0.0,
+   "out": 0.7,
+   "audio": "amb",
+   "punch": 1.0,
+   "label": "Crisp texture close-up"
+  },
+  {
+   "id": "09",
+   "part": "MAKING",
+   "clip": "IMG_8115",
+   "in": 0.0,
+   "out": 0.7,
+   "audio": "amb",
+   "punch": 1.0,
+   "label": "Masala goes on"
+  },
+  {
+   "id": "10",
    "part": "MAKING",
    "clip": "IMG_8116",
    "in": 0.25,
    "out": 1.75,
    "audio": "mute",
-   "punch": 1.0,
+   "punch": 1.08,
    "label": "Red masala spread"
   },
   {
-   "id": "08",
+   "id": "11",
    "part": "MAKING",
    "clip": "IMG_8118",
    "in": 0.15,
    "out": 2.45,
    "audio": "sync",
-   "punch": 1.08,
+   "punch": 1.0,
    "label": "'Aur aa gaya Mysore masala'"
   },
   {
-   "id": "09",
+   "id": "12",
+   "part": "MAKING",
+   "clip": "IMG_8119",
+   "in": 1.9,
+   "out": 3.6,
+   "audio": "amb",
+   "punch": 1.0,
+   "label": "Cheese grated on"
+  },
+  {
+   "id": "13",
    "part": "MAKING",
    "clip": "IMG_8122",
    "in": 0.0,
@@ -93,7 +133,7 @@
    "label": "'Ab hogi paneer aur cheese ki baarish'"
   },
   {
-   "id": "10",
+   "id": "14",
    "part": "MAKING",
    "clip": "IMG_8121",
    "in": 0.0,
@@ -103,17 +143,37 @@
    "label": "Cheese falling"
   },
   {
-   "id": "11",
+   "id": "15",
+   "part": "MAKING",
+   "clip": "IMG_8123",
+   "in": 0.0,
+   "out": 1.3,
+   "audio": "mute",
+   "punch": 1.0,
+   "label": "Coriander"
+  },
+  {
+   "id": "16",
    "part": "MAKING",
    "clip": "IMG_8124",
    "in": 0.0,
    "out": 2.0,
    "audio": "amb",
    "punch": 1.0,
-   "label": "Chilli + coriander garnish"
+   "label": "Chilli + coriander sprinkle"
   },
   {
-   "id": "12",
+   "id": "17",
+   "part": "MAKING",
+   "clip": "IMG_8125",
+   "in": 0.0,
+   "out": 1.55,
+   "audio": "amb",
+   "punch": 1.0,
+   "label": "Low-angle topping"
+  },
+  {
+   "id": "18",
    "part": "MAKING",
    "clip": "IMG_8126",
    "in": 4.25,
@@ -123,7 +183,7 @@
    "label": "Fold by hand"
   },
   {
-   "id": "13",
+   "id": "19",
    "part": "MAKING",
    "clip": "IMG_8127",
    "in": 0.9,
@@ -133,7 +193,7 @@
    "label": "Fold with spatula"
   },
   {
-   "id": "14",
+   "id": "20",
    "part": "MAKING",
    "clip": "IMG_8128",
    "in": 0.0,
@@ -143,17 +203,27 @@
    "label": "Rolled: 'To ye hamara Bahubali dosa'"
   },
   {
-   "id": "15",
+   "id": "21",
    "part": "MAKING",
    "clip": "IMG_8130",
    "in": 0.3,
-   "out": 4.0,
+   "out": 6.35,
    "audio": "amb",
    "punch": 1.0,
-   "label": "Off the tawa onto the plate"
+   "label": "Off the tawa, carried onto the plate"
   },
   {
-   "id": "16",
+   "id": "22",
+   "part": "MAKING",
+   "clip": "IMG_8131",
+   "in": 0.0,
+   "out": 0.58,
+   "audio": "amb",
+   "punch": 1.0,
+   "label": "Dosa on the plate"
+  },
+  {
+   "id": "23",
    "part": "SAMBAR",
    "clip": "IMG_8139",
    "in": 0.65,
@@ -163,17 +233,37 @@
    "label": "Aunty: 'Ab baari hai garma garam sambhar ki'"
   },
   {
-   "id": "17",
+   "id": "24",
+   "part": "SAMBAR",
+   "clip": "IMG_8137",
+   "in": 0.6,
+   "out": 2.2,
+   "audio": "mute",
+   "punch": 1.0,
+   "label": "Sambar stir"
+  },
+  {
+   "id": "25",
    "part": "SAMBAR",
    "clip": "IMG_8136",
    "in": 0.0,
    "out": 1.8,
    "audio": "amb",
    "punch": 1.0,
-   "label": "Sambar stir, curry leaves"
+   "label": "Curry leaves stir"
   },
   {
-   "id": "18",
+   "id": "26",
+   "part": "SAMBAR",
+   "clip": "IMG_8141",
+   "in": 0.0,
+   "out": 1.5,
+   "audio": "amb",
+   "punch": 1.0,
+   "label": "Sambar bubbling"
+  },
+  {
+   "id": "27",
    "part": "SAMBAR",
    "clip": "IMG_8142",
    "in": 1.8,
@@ -183,7 +273,7 @@
    "label": "Sambar ladle pour"
   },
   {
-   "id": "19",
+   "id": "28",
    "part": "PLATING",
    "clip": "IMG_8132",
    "in": 0.6,
@@ -193,7 +283,7 @@
    "label": "Sambar into the cups"
   },
   {
-   "id": "20",
+   "id": "29",
    "part": "PLATING",
    "clip": "IMG_8134",
    "in": 1.3,
@@ -203,7 +293,7 @@
    "label": "Green chutney"
   },
   {
-   "id": "21",
+   "id": "30",
    "part": "PLATING",
    "clip": "IMG_8135",
    "in": 0.5,
@@ -213,7 +303,7 @@
    "label": "Onion cup - full plate"
   },
   {
-   "id": "22",
+   "id": "31",
    "part": "SERVE",
    "clip": "IMG_8363",
    "in": 2.8,
@@ -223,7 +313,7 @@
    "label": "Tray lifted + 'Aiyo anna, dosa ready'"
   },
   {
-   "id": "23",
+   "id": "32",
    "part": "SERVE",
    "clip": "IMG_8369",
    "in": 2.0,
@@ -233,7 +323,7 @@
    "label": "Push-in on the tray"
   },
   {
-   "id": "24",
+   "id": "33",
    "part": "CLOSE",
    "clip": "IMG_8374",
    "in": 1.0,
@@ -243,7 +333,7 @@
    "label": "'Dosa Mysore ho ya masala ho... aa jaiye Street Food Junction mein'"
   },
   {
-   "id": "25",
+   "id": "34",
    "part": "END",
    "clip": "BLACK",
    "in": 0,
