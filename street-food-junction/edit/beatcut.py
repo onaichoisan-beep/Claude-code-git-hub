@@ -12,6 +12,7 @@ SONG = os.path.join(HERE, "..", "media", "music", "lungi_dance.mp3")
 OUT = os.path.join(HERE, "..", "media", "renders")
 os.makedirs(OUT, exist_ok=True)
 NOMUSIC = "--nomusic" in sys.argv
+NOECHO = "--noecho" in sys.argv    # dry voice, no echo repeat
 W, H, FPS, SR = 1080, 1920, 30, 48000
 ORANGE = (32, 123, 244)  # BGR of #F47B20
 
@@ -331,7 +332,7 @@ def end_card(n):
     return [img] * n
 
 # ---------------- video ----------------
-name = "SFJ_dosa_beatcut_v6" + ("_nomusic" if NOMUSIC else "")
+name = "SFJ_dosa_beatcut_v6" + ("_noecho" if NOECHO else "") + ("_nomusic" if NOMUSIC else "")
 vtmp = os.path.join(OUT, "tmp_" + name + "_video.mp4")
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", vtmp], stdin=subprocess.PIPE)
@@ -409,7 +410,8 @@ for clip, a, b, si, on, off, gdb in LINES:
     st = int(round(tl[si][0] * SR))
     voice[st:st + len(x)] += x
     e = sosfilt(bp, x).astype(np.float32) * 10 ** (-14 / 20)         # ONE clean repeat, 350 ms, -14 dB, lows/highs cut
-    d = st + int(0.35 * SR); voice[d:d + len(e)] += e[:max(0, N - d)]
+    d = st + int(0.35 * SR)
+    if not NOECHO: voice[d:d + len(e)] += e[:max(0, N - d)]
     speech.append((tl[si][0] + on - a, tl[si][0] + off - a))
 for idx, s in enumerate(SHOTS):
     if s[4] != "amb": continue
