@@ -9,7 +9,7 @@ S = [
  (0.00, ai("fa5ff410"), 0.2, "ai"),                  # aerial Gaya city
  (2.70, ai("eb21d70b"), 1.2, "ai"),                  # local street
  (4.50, ai("514a89a1"), 0.0, "ai"),                  # gully cricket
- (6.90, R % "45", 2.9, "real"),                      # helmet batsman in nets
+ (6.90, R % "29", 8.3, "real"),                      # bowler delivery in green nets
  (9.20, ai("266f5cea"), 0.3, "ai"),                  # kids drill at sunset
  (11.44, ai("514a89a1"), 3.3, "ai"),                 # dreaming face
  (13.20, ai("e794b1c3"), 0.6, "ai"),                 # stadium walkout
@@ -24,7 +24,7 @@ S = [
  (27.40, ai("34b2ef51"), 0.9, "ai"),                 # fitness: agility cones
  (29.32, R % "43", 30.3, "real"),                    # coach guiding bowling arm
  (31.64, ai("a6c411bf"), 1.6, "ai"),                 # shot -> ball to sky (udaan)
- (34.78, R % "45", 7.9, "real"),                     # batting drive in nets
+ (34.78, ai("56a23140"), 0.3, "ai"),                 # team huddle - join us
  (37.30, R % "38", 40.0, "endbg"),                   # end card bg
 ]
 GR = ("hqdn3d=2:2:4:4,eq=contrast=1.12:saturation=1.3:gamma=0.94,"
