@@ -56,7 +56,6 @@ SHOTS = [   # lengths in BEATS (~0.73 s); the first shot is cut to the end of th
  ("IMG_8127", 1, (0.90,2.36), "food","amb"),      # fold spatula
  ("IMG_8128", 3, (0.00,0.00), "food","mute"),     # SPEED RAMP: fast along the roll, slow-mo on 'Bahubali' (line F)
  ("IMG_8130", 4, (0.40,6.25), "food","mute"),     # off tawa -> carried to plate
- ("IMG_8131", 1, (0.00,0.58), "food","amb"),      # on the plate
  ("IMG_8139", 3, (0.75,None), "person","mute"),   # aunty, line G  [whip in: into the sambar section]
  ("IMG_8136", 1, (0.00,1.46), "food","mute"),     # curry leaves stir
  ("IMG_8142", 2, (0.00,0.00), "food","mute"),      # SPEED RAMP: ladle dips fast, slow-mo pour on the beat
@@ -122,25 +121,90 @@ def face_track(clip, src_t):
     pts = np.array(FACES[clip])
     return float(np.interp(src_t, pts[:, 0], pts[:, 1])), float(np.interp(src_t, pts[:, 0], pts[:, 2]))
 
+def ease_cubic(x):
+    x = min(max(x, 0.0), 1.0)
+    return 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
+
+FACE_LEVELS = [1.00, 1.18, 1.05, 1.22, 1.02, 1.16, 1.06, 1.20]
+FACE_CENTRE = {"IMG_8381": (0.50, 0.47), "IMG_8107": (0.80, 0.30), "IMG_8139": (0.67, 0.30)}
+MOVE = 0.38   # seconds per zoom move: quick enough to feel alive, slow enough to never read as a cut
+
+def face_zoom(idx, tloc, dur):
+    """zoom keeps moving in and out on every 2nd beat, each move eased over MOVE s, slow creep in between."""
+    t0 = tl[idx][0]
+    keys = [b - t0 for b in beats_in(t0 + 0.25, t0 + dur - 0.2)][::2]
+    lv = FACE_LEVELS[idx % 2:] + FACE_LEVELS[:idx % 2]
+    z = lv[0]; last = 0.0
+    for i, k in enumerate(keys):
+        if tloc < k: break
+        a_, b_ = lv[i % len(lv)], lv[(i + 1) % len(lv)]
+        z = a_ + (b_ - a_) * ease_cubic((tloc - k) / MOVE); last = k + MOVE
+    return z * (1 + 0.012 * max(0.0, tloc - last))      # gentle creep so it never sits dead still
+
 def zoom_at(idx, tloc, dur, src_t):
-    """(zoom, (cx, cy) centre in source fractions, face_mode). Slow eased moves only."""
+    """(zoom, (cx, cy) centre in source fractions, face_mode)."""
     clip = SHOTS[idx][0]
-    if clip == "IMG_8381":   # hook: slow push in while he talks, ease back a touch as he turns
-        z = 1 + 0.16 * eio(tloc / 3.6) if tloc < 3.6 else lerp(1.16, 1.06, eio((tloc - 3.6) / (dur - 3.6)))
-        return z, (0.48, 0.50), True
-    if clip == "IMG_8107":   # cook reply: start close, smooth pull-out into the drop
-        return lerp(1.18, 1.0, eio(tloc / dur)), (0.80, 0.30), True
-    if clip == "IMG_8139":   # aunty: slow push in
-        return 1 + 0.14 * eio(tloc / dur), (0.67, 0.30), True
-    if clip == "IMG_8374":   # closing: push in, then ease out before he leans into camera, hold
-        if src_t < 4.6:   z = 1 + 0.15 * eio((src_t - 1.0) / 3.6)
-        elif src_t < 5.2: z = 1.15
-        else:             z = lerp(1.15, 1.0, eio((src_t - 5.2) / 1.2))
+    if clip in FACE_CENTRE:
+        return face_zoom(idx, tloc, dur), FACE_CENTRE[clip], True
+    if clip == "IMG_8374":   # closing: same beat zooms, kept wide once he leans into camera
+        z = face_zoom(idx, tloc, dur)
+        if src_t > 5.0: z = 1 + (z - 1) * (1 - 0.85 * eio((src_t - 5.0) / 0.6))
         return z, face_track(clip, src_t), True
     if clip in FRAMING:      # static crop that lines up a match cut
         z, x0, y0 = FRAMING[clip]
         return z, (x0 + 0.5 / z, y0 + 0.5 / z), False
     return 1.0, None, False
+
+# ---------------- hook text behind the host ----------------
+HOOK_TEXT = [("GARMA GARAM", (255, 255, 255), 0.115), ("DOSA", (32, 123, 244), 0.30)]   # (text, BGR, cap height / frame width)
+TEXT_TOP = 0.255          # top of the text block as a fraction of frame height
+TEXT_IN = 0.20            # seconds into the hook when the text lands
+_matte_sess = None; _text_layer = {}
+def person_matte(img):
+    global _matte_sess
+    if _matte_sess is None:
+        import onnxruntime as ort
+        _matte_sess = ort.InferenceSession(os.path.join(HERE, "..", "media", "models", "modnet.onnx"), providers=["CPUExecutionProvider"])
+    hh, ww = img.shape[:2]
+    x = cv2.resize(img, (288, 512), interpolation=cv2.INTER_AREA)[:, :, ::-1].astype(np.float32) / 127.5 - 1
+    m = _matte_sess.run(None, {"input": x.transpose(2, 0, 1)[None]})[0][0, 0]
+    m = cv2.GaussianBlur(cv2.resize(m, (ww, hh), interpolation=cv2.INTER_LINEAR), (0, 0), 2)
+    return np.clip(m, 0, 1)[..., None]
+
+def text_layer(ww, hh):
+    if (ww, hh) in _text_layer: return _text_layer[(ww, hh)]
+    from PIL import Image, ImageDraw, ImageFont
+    font_path = os.path.join(HERE, "..", "media", "brand", "Anton-Regular.ttf")
+    img = Image.new("RGBA", (ww, hh), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    y = TEXT_TOP * hh
+    for txt, bgr, cap in HOOK_TEXT:
+        size = int(cap * ww * 1.35); f = ImageFont.truetype(font_path, size)
+        while d.textlength(txt, font=f) > 0.74 * ww: size -= 4; f = ImageFont.truetype(font_path, size)
+        x0, y0, x1, y1 = d.textbbox((0, 0), txt, font=f)
+        x = (ww - (x1 - x0)) / 2 - x0
+        d.text((x + ww * 0.006, y - y0 + ww * 0.008), txt, font=f, fill=(0, 0, 0, 140))       # soft drop shadow
+        d.text((x, y - y0), txt, font=f, fill=(bgr[2], bgr[1], bgr[0], 255))
+        y += (y1 - y0) + 0.012 * hh
+    arr = np.array(img).astype(np.float32) / 255.0
+    lay = (arr[..., [2, 1, 0]], arr[..., 3:4])
+    _text_layer[(ww, hh)] = lay
+    return lay
+
+def text_behind(img, tloc):
+    """text sits on the background, the host is composited back on top of it."""
+    p = eio((tloc - TEXT_IN) / 0.35)
+    if p <= 0: return img
+    hh, ww = img.shape[:2]
+    rgb, al = text_layer(ww, hh)
+    s_ = 0.88 + 0.12 * p                                          # settles into place as it fades up
+    if s_ < 0.999:
+        M = cv2.getRotationMatrix2D((ww / 2, TEXT_TOP * hh + 0.15 * hh), 0, s_)
+        rgb = cv2.warpAffine(rgb, M, (ww, hh)); al = cv2.warpAffine(al, M, (ww, hh))[..., None]
+    al = al * p
+    f = img.astype(np.float32) / 255.0
+    m = person_matte(img)
+    bg = f * (1 - al) + rgb * al
+    return (np.clip(bg * (1 - m) + f * m, 0, 1) * 255).astype(np.uint8)
 
 def transform(img, z, c, face):
     hh, ww = img.shape[:2]
@@ -267,7 +331,7 @@ def end_card(n):
     return [img] * n
 
 # ---------------- video ----------------
-name = "SFJ_dosa_beatcut_v5" + ("_nomusic" if NOMUSIC else "")
+name = "SFJ_dosa_beatcut_v6" + ("_nomusic" if NOMUSIC else "")
 vtmp = os.path.join(OUT, "tmp_" + name + "_video.mp4")
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", vtmp], stdin=subprocess.PIPE)
@@ -303,6 +367,7 @@ for idx, s_ in enumerate(SHOTS):
             fr = transform(fr, lerp(1.10, 1.0, eio(tloc / 0.8)), None, False)
             fr = (fr.astype(np.float32) * q).astype(np.uint8)
         else:
+            if clip == "IMG_8381": fr = text_behind(fr, tloc)
             z, c, face = zoom_at(idx, tloc, t1 - t0, (rt[j] if clip in RAMPS else a + tloc * sp))
             fr = transform(fr, z, c, face)
             if tr == "zoomthru" and j < K: fr = apply_in(fr, j, tr)
