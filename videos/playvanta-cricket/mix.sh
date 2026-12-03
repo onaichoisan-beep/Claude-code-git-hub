@@ -9,4 +9,4 @@ ffmpeg -v error -y -i vo.mp3 -i bgm.mp3 -i sfx/whoosh1.mp3 -i sfx/whoosh2.mp3 -i
 [4:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.28,adelay=28390:all=1[w2];
 [5:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0,adelay=36350:all=1[w3];
 [vo][bg][w0][w1][w2][w3]amix=inputs=6:normalize=0:duration=first,atrim=0:43,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,apad=whole_dur=43,atrim=0:43[a]" -map "[a]" -c:a pcm_s16le mix.wav
-ffmpeg -v error -y -i playvanta_final.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart -t 43 playvanta_v1.mp4
+ffmpeg -v error -y -i playvanta_final.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart -t 43 playvanta_v2.mp4

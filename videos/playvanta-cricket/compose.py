@@ -246,6 +246,7 @@ def zoom_for(fi):
     for k, (a, b, kind) in enumerate(seg_frames):
         if a <= fi < b:
             if kind == "endbg": return 1.0 + 0.04 * (fi - a) / (b - a)
+            if kind.startswith("tri"): return 1.0
             p = (fi - a) / max(1, b - a)
             return 1.0 + 0.05 * p if k % 2 == 0 else 1.05 - 0.05 * p
     return 1.0

@@ -16,6 +16,11 @@
 
 Change the phone number: edit `PHONE` in `compose.py`, then rerun steps 2–3.
 
+## v2 (feedback: better-looking real clips, all vertical)
+- Re-picked the cleanest real shots: WA0029 bowling in green nets, WA0036 indoor batting swing, WA0045 helmet drive, WA0025 net cage, WA0043 coach with boy
+- Every landscape clip is a 3-panel vertical stack (three moments of the same clip): WA0021 nets, WA0019 trophy + clapping, WA0038 coach briefing, WA0027 catching drill
+- New grade on real footage: denoise, contrast, saturation, warm shift, sharpen, vignette
+
 ## Client notes covered
 - Locality names pop on screen as the VO says them (0–11.4 s)
 - Real batting / bowling / fielding / fitness / coaching clips through the middle
