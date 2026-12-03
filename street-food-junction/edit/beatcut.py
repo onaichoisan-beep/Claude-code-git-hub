@@ -43,8 +43,8 @@ SHOTS = [   # lengths in BEATS (~0.73 s); the first shot is cut to the end of th
  ("IMG_8108", 1, (0.00,1.10), "food","amb"),      # tawa sizzle
  ("IMG_8104", 1, (2.90,4.36), "food","amb"),      # batter pour
  ("IMG_8110", 4, (7.20,None), "food","mute"),     # spiral (line C, sync)
- ("IMG_8112", 1, (0.00,1.38), "food","mute"),     # crisping (line C ends)
- ("IMG_8114", 2, (0.00,1.78), "food","mute"),     # crisp texture - plain dosa, no masala yet
+ ("IMG_8114", 2, (0.00,1.78), "food","mute"),     # MATCH CUT: raw spiral -> cooked spiral (no masala yet)
+ ("IMG_8112", 1, (0.00,1.38), "food","mute"),     # crisping side view (line C ends)
  ("IMG_8118", 3, (0.25,None), "food","mute"),     # line D 'Aur aa gaya Mysore masala' - first time masala is seen
  ("IMG_8115", 1, (0.00,1.00), "food","mute"),     # masala spread
  ("IMG_8116", 1, (0.25,1.71), "food","mute"),     # masala spread top-down
@@ -104,42 +104,99 @@ def beats_in(a, b):   # full-beat times (timeline) inside [a,b)
     bt = beats - OFFSET
     return [t for t in bt if a + 0.05 <= t < b - 0.05]
 
-ZOOMS = False   # v2: client asked for no punch-ins for now
-def zoom_at(idx, tloc, dur, src_t):
-    if not ZOOMS: return 1.0, None
-    clip, h, _, kind, _ = SHOTS[idx]
-    a = tl[idx][0]
-    if kind == "food":
-        return 1.0 + 0.12 * (1 - ease(tloc / 0.3)), None
-    if kind == "walk":
-        return 1.0 + 0.06 * tloc / dur, None
-    if kind == "person":
-        bs = beats_in(a, a + dur)
-        z = 1.0
-        if bs:
-            p1 = bs[0] - a
-            z += 0.15 * ease((tloc - p1) / 0.08)
-            if dur > 3.0 and len(bs) >= 3:
-                p2 = bs[len(bs) // 2] - a          # second punch on a beat mid-line
-                z += 0.12 * ease((tloc - p2) / 0.08)
-        if clip == "IMG_8381" and src_t > 4.0:  # he walks away: ease back out
-            z = 1 + (z - 1) * (1 - ease((src_t - 4.0) / 1.0))
-        if clip == "IMG_8374" and src_t > 5.4:  # he leans into camera: ease out so the face stays whole
-            z = 1 + (z - 1) * (1 - 0.8 * ease((src_t - 5.4) / 0.9))
-        pts = np.array(FACES[clip])
-        cx = float(np.interp(src_t, pts[:, 0], pts[:, 1])); cy = float(np.interp(src_t, pts[:, 0], pts[:, 2]))
-        return z, (cx, cy)
-    return 1.0, None
+# ---------------- smooth zooms (no punch-ins) + transitions ----------------
+def ease_io(x): x = min(max(x, 0.0), 1.0); return x * x * (3 - 2 * x) if x < 1 else 1.0
+def eio(x):     x = min(max(x, 0.0), 1.0); return 0.5 - 0.5 * np.cos(np.pi * x)
+def lerp(a, b, x): return a + (b - a) * x
 
-def apply_zoom(img, z, c):
-    if z <= 1.0005: return img
-    h_, w_ = img.shape[:2]
-    cw, ch = w_ / z, h_ / z
-    if c is None: cx, cy = w_ / 2, h_ / 2; x0, y0 = cx - cw / 2, cy - ch / 2
-    else: x0, y0 = c[0] * w_ - cw / 2, c[1] * h_ - 0.38 * ch     # face at ~38% height
-    x0 = min(max(x0, 0), w_ - cw); y0 = min(max(y0, 0), h_ - ch)
-    M = np.float32([[z, 0, -x0 * z], [0, z, -y0 * z]])
-    return cv2.warpAffine(img, M, (w_, h_), flags=cv2.INTER_CUBIC)
+def face_track(clip, src_t):
+    pts = np.array(FACES[clip])
+    return float(np.interp(src_t, pts[:, 0], pts[:, 1])), float(np.interp(src_t, pts[:, 0], pts[:, 2]))
+
+def zoom_at(idx, tloc, dur, src_t):
+    """(zoom, (cx, cy) centre in source fractions, face_mode). Slow eased moves only."""
+    clip = SHOTS[idx][0]
+    if clip == "IMG_8381":   # hook: slow push in while he talks, ease back a touch as he turns
+        z = 1 + 0.16 * eio(tloc / 3.6) if tloc < 3.6 else lerp(1.16, 1.06, eio((tloc - 3.6) / (dur - 3.6)))
+        return z, (0.48, 0.50), True
+    if clip == "IMG_8107":   # cook reply: start close, smooth pull-out into the drop
+        return lerp(1.18, 1.0, eio(tloc / dur)), (0.80, 0.30), True
+    if clip == "IMG_8139":   # aunty: slow push in
+        return 1 + 0.14 * eio(tloc / dur), (0.67, 0.30), True
+    if clip == "IMG_8374":   # closing: push in, then ease out before he leans into camera, hold
+        if src_t < 4.6:   z = 1 + 0.15 * eio((src_t - 1.0) / 3.6)
+        elif src_t < 5.2: z = 1.15
+        else:             z = lerp(1.15, 1.0, eio((src_t - 5.2) / 1.2))
+        return z, face_track(clip, src_t), True
+    if clip == "IMG_8110":   # match-cut out: push into the centre of the spiral on the last 0.45 s
+        return 1 + 0.35 * eio((tloc - (dur - 0.45)) / 0.45) ** 1.5, (0.48, 0.60), False
+    if clip == "IMG_8114":   # match-cut in: start on the same scale/centre, settle out
+        return lerp(1.30, 1.0, ease_io(tloc / 0.55)), (0.45, 0.47), False
+    if clip == "IMG_8142":   # match on action out: follow the ladle pour
+        return 1 + 0.15 * eio((tloc - (dur - 0.35)) / 0.35), (0.37, 0.35), False
+    if clip == "IMG_8132":   # match on action in: pour continues into the cups
+        return lerp(1.30, 1.0, ease_io(tloc / 0.55)), (0.72, 0.20), False
+    return 1.0, None, False
+
+def transform(img, z, c, face):
+    hh, ww = img.shape[:2]
+    if c is None: c = (0.5, 0.5)
+    cw, ch = 1 / z, 1 / z
+    x0 = c[0] - cw / 2
+    y0 = c[1] - (0.38 if face else 0.5) * ch          # faces sit at ~38 % height
+    x0 = min(max(x0, 0), 1 - cw); y0 = min(max(y0, 0), 1 - ch)
+    sx, sy = z * W / ww, z * H / hh
+    M = np.float32([[sx, 0, -x0 * ww * sx], [0, sy, -y0 * hh * sy]])
+    return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+
+# transitions, keyed by the index of the INCOMING shot. Cut point stays exactly on the beat.
+TRANS = {}
+def set_trans():
+    names = [s[0] for s in SHOTS]
+    TRANS[names.index("IMG_8107")] = "whip"     # outside -> kitchen
+    TRANS[names.index("IMG_8139")] = "whip"     # into the sambar section
+    TRANS[names.index("IMG_8374")] = "zoomthru" # into the closing line
+set_trans()
+K = 4   # frames each side of a whip / zoom-through
+
+def whip(fr, p, direction):
+    """p 0..1 strength; direction -1 = moving left (outgoing), +1 = arriving from right (incoming)."""
+    shift = direction * (p ** 2) * 0.55 * W
+    M = np.float32([[1, 0, shift], [0, 1, 0]])
+    out = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT_101)
+    k = int(6 + 150 * p)
+    return cv2.blur(out, (k, 1))
+
+def zoomblur(fr, p, sign):
+    """sign +1 = outgoing (zooming into it), -1 = incoming (settling from zoomed)."""
+    z0 = 1 + 0.7 * p
+    acc = np.zeros(fr.shape, np.float32)
+    zs = [z0 * (1 + 0.05 * i * p) for i in range(5)]
+    for z in zs: acc += transform(fr, z, None, False).astype(np.float32)
+    return (acc / len(zs)).astype(np.uint8)
+
+def whip_pair(outs, ins):
+    """real whip pan: outgoing slides out left while incoming slides in from the right, motion-blurred by speed."""
+    n = len(outs) + len(ins); res = []
+    for i in range(n):
+        P = (i + 0.5) / n
+        off = int(round(W * eio(P)))
+        o = outs[min(i, len(outs) - 1)]; c = ins[max(i - len(outs), 0)]
+        fr = np.empty_like(o)
+        fr[:, :W - off] = o[:, off:]; fr[:, W - off:] = c[:, :off]
+        k = 1 + int(160 * np.sin(np.pi * P))
+        res.append(cv2.blur(fr, (k, 1)))
+    return res
+
+def apply_out(frames, kind):
+    n = len(frames)
+    for j in range(n):
+        p = (j + 1) / (n + 1)
+        frames[j] = whip(frames[j], p, -1) if kind == "whip" else zoomblur(frames[j], p, 1)
+    return frames
+def apply_in(fr, j, kind):
+    p = 1 - (j + 1) / (K + 1)
+    return whip(fr, p, 1) if kind == "whip" else zoomblur(fr, p, -1)
 
 def src_range(idx):
     clip, h, (a, b), kind, _ = SHOTS[idx]
@@ -148,15 +205,20 @@ def src_range(idx):
     return a, b, dur
 
 def read_frames(clip, a, b, n, big):
+    """generator: n frames, speed-fitted, at 1350x2400 (headroom for zooms) or 1080x1920."""
     sp = (b - a) / (n / FPS)
     ww, hh = (1350, 2400) if big else (W, H)
-    cmd = ["ffmpeg", "-v", "error", "-ss", f"{a:.3f}", "-t", f"{b - a + 0.3:.3f}", "-i", os.path.join(RAW, clip + ".MOV"),
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{a:.3f}", "-t", f"{b - a + 0.3:.3f}", "-i", os.path.join(RAW, clip + ".MOV"),
            "-vf", f"setpts=(PTS-STARTPTS)/{sp:.5f},fps={FPS},scale={ww}:{hh}:flags=lanczos", "-frames:v", str(n),
-           "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
-    raw = subprocess.run(cmd, capture_output=True, check=True).stdout
-    fr = np.frombuffer(raw, np.uint8).reshape(-1, hh, ww, 3)
-    if len(fr) < n: fr = np.concatenate([fr, np.repeat(fr[-1:], n - len(fr), 0)])
-    return fr, sp
+           "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
+    last = None; got = 0; sz = ww * hh * 3
+    while got < n:
+        buf = p.stdout.read(sz)
+        if len(buf) < sz: break
+        last = np.frombuffer(buf, np.uint8).reshape(hh, ww, 3); got += 1
+        yield last, sp
+    while got < n: got += 1; yield last, sp
+    p.wait()
 
 def end_card(n):
     logo = os.path.join(HERE, "..", "media", "brand", "sfj_endcard.png")
@@ -170,36 +232,50 @@ def end_card(n):
     return [img] * n
 
 # ---------------- video ----------------
-name = "SFJ_dosa_beatcut_v3" + ("_nomusic" if NOMUSIC else "")
+name = "SFJ_dosa_beatcut_v4" + ("_nomusic" if NOMUSIC else "")
 vtmp = os.path.join(OUT, "tmp_" + name + "_video.mp4")
-grade = "eq=contrast=1.05:saturation=1.15:gamma=1.02,colorbalance=rs=0.035:gs=0.005:bs=-0.035:rm=0.03:bm=-0.03:rh=0.01:bh=-0.02"
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", vtmp], stdin=subprocess.PIPE)
-frame_no = 0
-FLASH = False   # v2: no flash
+def put(fr): enc.stdin.write(np.ascontiguousarray(fr).tobytes())
+held = []          # last K frames of the previous shot, held back in case the next cut has a transition
 report = []
-for idx, s in enumerate(SHOTS):
-    clip, h, _, kind, _ = s
+for idx, s_ in enumerate(SHOTS):
+    clip, h, _, kind, _ = s_
     t0, t1 = tl[idx]
     f0, f1 = round(t0 * FPS), round(t1 * FPS); n = f1 - f0
+    tr = TRANS.get(idx)
+    if tr == "zoomthru": held = apply_out(held, tr)
+    whip_outs = held if tr == "whip" else None
+    if tr != "whip":
+        for fr in held: put(fr)
+    held = []; whip_ins = []
     if clip == "END":
-        frames = end_card(n); sp = 0; a = b = 0
+        logo = end_card(1)[0]; a = b = sp = 0
+        gen = ((logo, 0) for _ in range(n))
     else:
         a, b, dur = src_range(idx)
         big = clip.startswith("IMG_81") or clip in FACES
-        frames, sp = read_frames(clip, a, b, n, big)
-    report.append(f"{idx:02d} {t0:6.2f}-{t1:6.2f} ({h}h) {clip} src {a:.2f}-{b:.2f} speed {sp:.2f}x {kind}")
-    for j, fr in enumerate(frames):
-        tloc = j / FPS; tg = (f0 + j) / FPS
-        if clip != "END":
-            z, c = zoom_at(idx, tloc, t1 - t0, a + tloc * sp)
-            fr = apply_zoom(fr, z, c)
-            if fr.shape[1] != W: fr = cv2.resize(fr, (W, H), interpolation=cv2.INTER_AREA)
-        fd = round(D * FPS) / FPS
-        if FLASH and 0 <= tg - fd < 0.25:                     # white flash on the drop frame
-            al = 0.9 * (1 - (tg - fd) / 0.25)
-            fr = cv2.addWeighted(fr, 1 - al, np.full_like(fr, 255), al, 0)
-        enc.stdin.write(np.ascontiguousarray(fr).tobytes()); frame_no += 1
+        gen = read_frames(clip, a, b, n, big)
+    out = []
+    for j, (fr, sp) in enumerate(gen):
+        tloc = j / FPS
+        if clip == "END":                                 # soft logo reveal: fade up from black + gentle settle
+            q = eio(tloc / 0.45)
+            fr = transform(fr, lerp(1.10, 1.0, eio(tloc / 0.8)), None, False)
+            fr = (fr.astype(np.float32) * q).astype(np.uint8)
+        else:
+            z, c, face = zoom_at(idx, tloc, t1 - t0, a + tloc * sp)
+            fr = transform(fr, z, c, face)
+            if tr == "zoomthru" and j < K: fr = apply_in(fr, j, tr)
+            if tr == "whip" and j < K:
+                whip_ins.append(fr)
+                if j == K - 1:
+                    for g in whip_pair(whip_outs, whip_ins): put(g)
+                continue
+        if j >= n - K and idx + 1 < len(SHOTS): held.append(fr)
+        else: put(fr)
+    report.append(f"{idx:02d} {t0:6.2f}-{t1:6.2f} ({h}b) {clip} src {a:.2f}-{b:.2f} speed {sp:.2f}x {kind} {tr or ''}")
+for fr in held: put(fr)
 enc.stdin.close(); enc.wait()
 print("\n".join(report))
 
