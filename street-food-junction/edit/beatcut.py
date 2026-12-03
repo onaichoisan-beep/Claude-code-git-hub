@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SFJ dosa reel - beat cut. Every cut lands on a half-beat of Lungi Dance (~164 bpm feel).
+"""SFJ dosa reel - beat cut. Every cut lands on a beat of Lungi Dance.
 Usage: python3 beatcut.py [--nomusic]
 Needs: ffmpeg, numpy, scipy, opencv-python-headless(<5), librosa (beat grid, cached in beats.json)."""
 import json, os, subprocess, sys
@@ -26,28 +26,28 @@ beats = np.array(json.load(open(BEATS)))
 half = beats   # v2: cuts on FULL beats only (half-beat cuts put later shots on the off-beat)
 DROP_SONG = 104.977                       # bass returns after the breakdown: chorus drop
 i0 = int(np.argmin(abs(half - DROP_SONG)))
-HOOK_H = 14                               # beats before the drop
-OFFSET = half[i0 - HOOK_H]                # song time at timeline 0
-def T(k):                                 # timeline time of half-beat k (k=0 -> timeline 0)
+HOOK_H = 4                                # beats of the cook's reply before the drop
+PRE = 4.76                                # hook shot length (s): ends right after the line, cut on a beat
+OFFSET = half[i0 - HOOK_H] - PRE          # song time at timeline 0
+def T(k):                                 # timeline time of beat k (k=0 -> end of hook = first cut)
     return half[i0 - HOOK_H + k] - OFFSET
 D = T(HOOK_H)
 
 # ---------------- edit ----------------
 # (clip, h, src_in, kind, audio) ; sync shots play 1x, others are speed-fitted to src_out
 # kind: person | food | walk | still ; audio: amb | mute | (sync handled by LINES)
-SHOTS = [   # lengths in BEATS (~0.73 s)
- ("IMG_8381", 7, (0.00,None), "person","mute"),   # hook (line A)
- ("IMG_8382", 1, (0.00,1.10), "walk",  "amb"),
- ("IMG_8107", 6, (0.50,None), "person","mute"),   # cook reply (line B)
+SHOTS = [   # lengths in BEATS (~0.73 s); the first shot is cut to the end of the hook line (PRE s), not to a beat count
+ ("IMG_8381", 0, (0.00,None), "person","mute"),   # hook (line A), cut as he finishes 'khavdavu'
+ ("IMG_8107", 4, (0.76,None), "person","mute"),   # cook reply (line B) -> straight into the drop
  # ---- DROP ----
  ("IMG_8108", 1, (0.00,1.10), "food","amb"),      # tawa sizzle
  ("IMG_8104", 1, (2.90,4.36), "food","amb"),      # batter pour
- ("IMG_8110", 3, (7.15,None), "food","mute"),     # spiral (line C starts)
- ("IMG_8112", 1, (0.00,1.38), "food","mute"),     # crisping
- ("IMG_8114", 1, (0.00,0.73), "food","mute"),
- ("IMG_8115", 1, (0.00,0.73), "food","mute"),     # masala on
- ("IMG_8116", 1, (0.25,1.71), "food","mute"),     # masala spread (line C ends)
- ("IMG_8118", 3, (0.15,None), "food","mute"),     # line D Mysore masala
+ ("IMG_8110", 4, (7.20,None), "food","mute"),     # spiral (line C, sync)
+ ("IMG_8112", 1, (0.00,1.38), "food","mute"),     # crisping (line C ends)
+ ("IMG_8114", 2, (0.00,1.78), "food","mute"),     # crisp texture - plain dosa, no masala yet
+ ("IMG_8118", 3, (0.25,None), "food","mute"),     # line D 'Aur aa gaya Mysore masala' - first time masala is seen
+ ("IMG_8115", 1, (0.00,1.00), "food","mute"),     # masala spread
+ ("IMG_8116", 1, (0.25,1.71), "food","mute"),     # masala spread top-down
  ("IMG_8119", 1, (1.90,3.36), "food","mute"),     # cheese grate (line E starts)
  ("IMG_8122", 2, (0.731,None),"food","mute"),     # cheese falling, line E in sync
  ("IMG_8121", 1, (0.00,1.46), "food","amb"),
@@ -72,15 +72,15 @@ SHOTS = [   # lengths in BEATS (~0.73 s)
 ]
 # spoken lines: (clip, src_in, src_out, anchor_shot_index, speech_on, speech_off, gain_db)
 LINES = [
- ("IMG_8381", 0.00, 5.12,  0, 0.00, 4.85, 0),
- ("IMG_8107", 0.50, 4.89,  2, 0.80, 3.95, 0),
- ("IMG_8110", 7.15, 11.90, 5, 7.28, 11.65, 0),
- ("IMG_8118", 0.15, 2.344,10, 0.34, 2.20, 0),
- ("IMG_8122", 0.00, 2.194,11, 0.00, 1.86, 0),
- ("IMG_8128", 0.00, 2.926,18, 0.00, 2.75, 0),
- ("IMG_8139", 0.75, 4.407,21, 0.90, 4.10, 0),
- ("IMG_8363", 5.094,7.288,28, 5.12, 7.08, 0),
- ("IMG_8374", 1.00, 8.314,30, 1.20, 8.08, 3),   # final line +3 dB
+ ("IMG_8381", 0.00, 4.76,  0, 0.00, 4.72, 0),
+ ("IMG_8107", 0.76, 3.72,  1, 0.80, 3.65, 0),
+ ("IMG_8110", 7.20, 11.90, 4, 7.28, 11.65, 0),
+ ("IMG_8118", 0.25, 2.44,  7, 0.34, 2.20, 0),
+ ("IMG_8122", 0.00, 2.194,10, 0.00, 1.86, 0),
+ ("IMG_8128", 0.00, 2.926,17, 0.00, 2.75, 0),
+ ("IMG_8139", 0.75, 4.407,20, 0.90, 4.10, 0),
+ ("IMG_8363", 5.094,7.288,27, 5.12, 7.08, 0),
+ ("IMG_8374", 1.00, 8.314,29, 1.20, 8.08, 3),   # final line +3 dB
 ]
 FACES = {  # src time -> face centre (x,y) as fraction of frame, read off gridded frames
  "IMG_8381": [(0,.56,.55),(1,.48,.51),(2,.46,.50),(3,.52,.50),(4,.45,.50),(5.2,.45,.50)],
@@ -95,6 +95,7 @@ for s in SHOTS:
     starts.append(k); k += s[1]
 TOTAL_H = k
 tl = [(T(a), T(a + s[1])) for a, s in zip(starts, SHOTS)]
+tl[0] = (0.0, T(0))
 TOTAL = tl[-1][1]
 print(f"drop at {D:.3f}s  total {TOTAL:.2f}s  song {OFFSET:.3f}-{OFFSET+TOTAL:.3f}")
 
@@ -169,7 +170,7 @@ def end_card(n):
     return [img] * n
 
 # ---------------- video ----------------
-name = "SFJ_dosa_beatcut_v2" + ("_nomusic" if NOMUSIC else "")
+name = "SFJ_dosa_beatcut_v3" + ("_nomusic" if NOMUSIC else "")
 vtmp = os.path.join(OUT, "tmp_" + name + "_video.mp4")
 grade = "eq=contrast=1.05:saturation=1.15:gamma=1.02,colorbalance=rs=0.035:gs=0.005:bs=-0.035:rm=0.03:bm=-0.03:rh=0.01:bh=-0.02"
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
@@ -239,18 +240,19 @@ for idx, s in enumerate(SHOTS):
 
 # music gain envelope: duck under every line, fast back up, gradual 1 s fade before the final line
 t = np.arange(N) / SR
-duck, base = 10 ** (-20 / 20), 1.0
+duck, base = 10 ** (-14 / 20), 1.0
 pts = [(0, duck * 0.0), (0.35, duck)]   # start under the hook line, fade-in
 env_t, env_v = [], []
 g = np.full(N, base, np.float32)
+def ramp(x): x = np.clip(x, 0, 1); return 0.5 - 0.5 * np.cos(np.pi * x)   # smooth S-curve
 for i, (s0, s1) in enumerate(speech):
-    att = 1.0 if i == len(speech) - 1 else 0.15
-    rel = 0.25
-    s1e = s1 + 0.35 + 0.05                                            # let the echo finish
+    att = 1.0 if i == len(speech) - 1 else 0.5                        # music fades down over 0.5 s before each line
+    rel = 0.6                                                         # and fades back up over 0.6 s after it
+    s1e = s1                                                          # music starts rising the moment the line ends
     m = np.ones(N, np.float32)
-    r1 = (t >= s0 - att) & (t < s0); m[r1] = 1 - (1 - duck) * ((t[r1] - (s0 - att)) / att)
+    r1 = (t >= s0 - att) & (t < s0); m[r1] = 1 - (1 - duck) * ramp((t[r1] - (s0 - att)) / att)
     m[(t >= s0) & (t < s1e)] = duck
-    r2 = (t >= s1e) & (t < s1e + rel); m[r2] = duck + (1 - duck) * ((t[r2] - s1e) / rel)
+    r2 = (t >= s1e) & (t < s1e + rel); m[r2] = duck + (1 - duck) * ramp((t[r2] - s1e) / rel)
     g = np.minimum(g, m)
 g[t < 0.4] *= t[t < 0.4] / 0.4
 fo = (t > TOTAL - 1.4); g[fo] *= np.clip((TOTAL - t[fo]) / 1.4, 0, 1)   # smooth fade-out over the end card
