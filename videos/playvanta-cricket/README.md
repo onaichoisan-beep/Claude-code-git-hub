@@ -27,6 +27,10 @@ Change the phone number: edit `PHONE` in `compose.py`, then rerun steps 2–3.
 - Fielding and fitness now use the AI catch (9ab5bad2) and agility (34b2ef51) clips; AI sunset drill (266f5cea) in the hook
 - Phone: +91 62009 85144
 
+## v5/v6: सीकरिया मोड़ fix
+- On-screen tag corrected (v5)
+- VO patched (v6): the word from a new ElevenLabs Raju take (Sikaria_*.mp3, 0.88–1.94s) is spliced over the original 2.575–3.545s, atempo 1.093, +1.7 dB -> `vo_fixed.wav`. Timing is unchanged.
+
 ## Client notes covered
 - Locality names pop on screen as the VO says them (0–11.4 s)
 - Real batting / bowling / fielding / fitness / coaching clips through the middle
