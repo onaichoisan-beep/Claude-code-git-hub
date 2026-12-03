@@ -37,51 +37,60 @@ D = T(HOOK_H)
 # (clip, h, src_in, kind, audio) ; sync shots play 1x, others are speed-fitted to src_out
 # kind: person | food | walk | still ; audio: amb | mute | (sync handled by LINES)
 SHOTS = [   # lengths in BEATS (~0.73 s); the first shot is cut to the end of the hook line (PRE s), not to a beat count
- ("IMG_8381", 0, (0.00,None), "person","mute"),   # hook (line A), cut as he finishes 'khavdavu'
- ("IMG_8107", 4, (0.76,None), "person","mute"),   # cook reply (line B) -> straight into the drop
+ ("IMG_8381", 0, (0.00,None), "person","mute"),   # hook (line A)
+ ("IMG_8107", 4, (0.76,None), "person","mute"),   # cook reply (line B)  [whip in: outside -> kitchen]
  # ---- DROP ----
  ("IMG_8108", 1, (0.00,1.10), "food","amb"),      # tawa sizzle
- ("IMG_8104", 1, (2.90,4.36), "food","amb"),      # batter pour
- ("IMG_8110", 4, (7.20,None), "food","mute"),     # spiral (line C, sync)
- ("IMG_8114", 2, (0.00,1.78), "food","mute"),     # MATCH CUT: raw spiral -> cooked spiral (no masala yet)
- ("IMG_8112", 1, (0.00,1.38), "food","mute"),     # crisping side view (line C ends)
+ ("IMG_8104", 1, (3.34,4.80), "food","amb"),      # batter pour, framed so the round puddle sits where the dosa will be
+ ("IMG_8110", 4, (7.25,None), "food","mute"),     # MATCH CUT: puddle -> spiral dosa (line C, sync)
+ ("IMG_8114", 2, (0.00,1.78), "food","mute"),     # cooked spiral, no masala yet
+ ("IMG_8112", 1, (0.00,1.38), "food","mute"),     # crisping side view
  ("IMG_8118", 3, (0.25,None), "food","mute"),     # line D 'Aur aa gaya Mysore masala' - first time masala is seen
- ("IMG_8115", 1, (0.00,1.00), "food","mute"),     # masala spread
  ("IMG_8116", 1, (0.25,1.71), "food","mute"),     # masala spread top-down
- ("IMG_8119", 1, (1.90,3.36), "food","mute"),     # cheese grate (line E starts)
- ("IMG_8122", 2, (0.731,None),"food","mute"),     # cheese falling, line E in sync
- ("IMG_8121", 1, (0.00,1.46), "food","amb"),
+ ("IMG_8115", 1, (0.00,1.00), "food","mute"),     # masala spread - ends on the glove filling frame
+ ("IMG_8119", 1, (1.50,2.96), "food","mute"),     # HIDDEN CUT: starts on the glove, reveals cheese grating (line E starts)
+ ("IMG_8122", 2, (0.00,0.00), "food","mute"),     # SPEED RAMP: cheese rain in slow-mo, snaps fast on the beat
  ("IMG_8123", 1, (0.00,1.10), "food","mute"),     # coriander
  ("IMG_8124", 1, (0.00,1.46), "food","amb"),      # chilli
- ("IMG_8126", 1, (4.25,5.71), "food","mute"),     # fold hand
+ ("IMG_8126", 1, (4.00,5.46), "food","mute"),     # HIDDEN CUT: starts behind the glove, reveals the fold
  ("IMG_8127", 1, (0.90,2.36), "food","amb"),      # fold spatula
- ("IMG_8128", 3, (0.00,None), "food","mute"),     # roll, line F Bahubali
+ ("IMG_8128", 3, (0.00,0.00), "food","mute"),     # SPEED RAMP: fast along the roll, slow-mo on 'Bahubali' (line F)
  ("IMG_8130", 4, (0.40,6.25), "food","mute"),     # off tawa -> carried to plate
  ("IMG_8131", 1, (0.00,0.58), "food","amb"),      # on the plate
- ("IMG_8139", 3, (0.75,None), "person","mute"),   # aunty, line G
- ("IMG_8137", 1, (0.60,2.06), "food","mute"),
- ("IMG_8136", 1, (0.00,1.46), "food","mute"),
- ("IMG_8142", 1, (1.80,3.07), "food","amb"),      # ladle pour
- ("IMG_8132", 1, (0.60,2.06), "food","mute"),     # sambar into cups
+ ("IMG_8139", 3, (0.75,None), "person","mute"),   # aunty, line G  [whip in: into the sambar section]
+ ("IMG_8136", 1, (0.00,1.46), "food","mute"),     # curry leaves stir
+ ("IMG_8142", 2, (0.00,0.00), "food","mute"),      # SPEED RAMP: ladle dips fast, slow-mo pour on the beat
+ ("IMG_8137", 1, (1.00,2.10), "food","mute"),     # stir - ends on the round ladle
+ ("IMG_8132", 1, (0.60,2.06), "food","mute"),     # MATCH CUT: round ladle -> round sambar cup in the same spot
  ("IMG_8134", 1, (1.30,2.76), "food","amb"),      # chutney
- ("IMG_8135", 1, (0.90,2.36), "food","mute"),     # onion, full plate
+ ("IMG_8135", 2, (0.00,2.60), "food","mute"),     # HIDDEN CUT: starts behind the glove, reveals the full plate
  ("IMG_8363", 3, (5.094,None),"food","mute"),     # line H 'Aiyo anna, dosa ready' (1x)
  ("IMG_8369", 1, (2.00,3.46), "food","mute"),     # push-in on tray
  ("IMG_8374",10, (1.00,None), "person","mute"),   # closing line I
  ("END",      3, (0,0),       "end","mute"),      # SFJ logo end card
 ]
-# spoken lines: (clip, src_in, src_out, anchor_shot_index, speech_on, speech_off, gain_db)
+# speed ramps: clip -> (beat inside the shot where the speed changes, source time at that beat, speed before, speed after)
+RAMPS = {
+ "IMG_8122": (1, 0.90, 0.5, 2.4),   # slow-mo cheese rain -> fast
+ "IMG_8128": (1, 2.00, 2.4, 0.55),  # fast pan along the roll -> slow-mo
+ "IMG_8142": (1, 2.00, 2.4, 0.5),   # fast dip -> slow-mo pour
+}
+# static framing (zoom, x0, y0 of the crop, as fractions) used to line up the match cuts - no zoom moves
+FRAMING = {"IMG_8104": (1.30, 0.07, 0.0), "IMG_8132": (1.30, 0.063, 0.154)}
+# spoken lines: (clip, src_in, src_out, anchor clip, speech_on, speech_off, gain_db)
 LINES = [
- ("IMG_8381", 0.00, 4.76,  0, 0.00, 4.72, 0),
- ("IMG_8107", 0.76, 3.72,  1, 0.80, 3.65, 0),
- ("IMG_8110", 7.20, 11.90, 4, 7.28, 11.65, 0),
- ("IMG_8118", 0.25, 2.44,  7, 0.34, 2.20, 0),
- ("IMG_8122", 0.00, 2.194,10, 0.00, 1.86, 0),
- ("IMG_8128", 0.00, 2.926,17, 0.00, 2.75, 0),
- ("IMG_8139", 0.75, 4.407,20, 0.90, 4.10, 0),
- ("IMG_8363", 5.094,7.288,27, 5.12, 7.08, 0),
- ("IMG_8374", 1.00, 8.314,29, 1.20, 8.08, 3),   # final line +3 dB
+ ("IMG_8381", 0.00, 4.76,  "IMG_8381", 0.00, 4.72, 0),
+ ("IMG_8107", 0.76, 3.72,  "IMG_8107", 0.80, 3.65, 0),
+ ("IMG_8110", 7.25, 11.90, "IMG_8110", 7.28, 11.65, 0),
+ ("IMG_8118", 0.25, 2.44,  "IMG_8118", 0.34, 2.20, 0),
+ ("IMG_8122", 0.00, 2.194, "IMG_8119", 0.00, 1.86, 0),
+ ("IMG_8128", 0.00, 2.926, "IMG_8128", 0.00, 2.75, 0),
+ ("IMG_8139", 0.75, 4.407, "IMG_8139", 0.90, 4.10, 0),
+ ("IMG_8363", 5.094,7.288, "IMG_8363", 5.12, 7.08, 0),
+ ("IMG_8374", 1.00, 8.314, "IMG_8374", 1.20, 8.08, 3),   # final line +3 dB
 ]
+_names = [x[0] for x in SHOTS]
+LINES = [(c, a_, b_, _names.index(an), on, off, g) for c, a_, b_, an, on, off, g in LINES]
 FACES = {  # src time -> face centre (x,y) as fraction of frame, read off gridded frames
  "IMG_8381": [(0,.56,.55),(1,.48,.51),(2,.46,.50),(3,.52,.50),(4,.45,.50),(5.2,.45,.50)],
  "IMG_8107": [(0.5,.76,.26),(1.5,.62,.30),(2.5,.73,.30),(3.5,.84,.30),(5.0,.84,.30)],
@@ -128,14 +137,9 @@ def zoom_at(idx, tloc, dur, src_t):
         elif src_t < 5.2: z = 1.15
         else:             z = lerp(1.15, 1.0, eio((src_t - 5.2) / 1.2))
         return z, face_track(clip, src_t), True
-    if clip == "IMG_8110":   # match-cut out: push into the centre of the spiral on the last 0.45 s
-        return 1 + 0.35 * eio((tloc - (dur - 0.45)) / 0.45) ** 1.5, (0.48, 0.60), False
-    if clip == "IMG_8114":   # match-cut in: start on the same scale/centre, settle out
-        return lerp(1.30, 1.0, ease_io(tloc / 0.55)), (0.45, 0.47), False
-    if clip == "IMG_8142":   # match on action out: follow the ladle pour
-        return 1 + 0.15 * eio((tloc - (dur - 0.35)) / 0.35), (0.37, 0.35), False
-    if clip == "IMG_8132":   # match on action in: pour continues into the cups
-        return lerp(1.30, 1.0, ease_io(tloc / 0.55)), (0.72, 0.20), False
+    if clip in FRAMING:      # static crop that lines up a match cut
+        z, x0, y0 = FRAMING[clip]
+        return z, (x0 + 0.5 / z, y0 + 0.5 / z), False
     return 1.0, None, False
 
 def transform(img, z, c, face):
@@ -155,7 +159,6 @@ def set_trans():
     names = [s[0] for s in SHOTS]
     TRANS[names.index("IMG_8107")] = "whip"     # outside -> kitchen
     TRANS[names.index("IMG_8139")] = "whip"     # into the sambar section
-    TRANS[names.index("IMG_8374")] = "zoomthru" # into the closing line
 set_trans()
 K = 4   # frames each side of a whip / zoom-through
 
@@ -204,6 +207,38 @@ def src_range(idx):
     if b is None: b = a + dur
     return a, b, dur
 
+def ramp_times(idx):
+    """source time for every output frame of a speed-ramped shot (smooth 0.2 s speed change on the beat)."""
+    clip = SHOTS[idx][0]; k, hero, v0, v1 = RAMPS[clip]
+    t0, t1 = tl[idx]; tr = T(starts[idx] + k) - t0
+    n = round(t1 * FPS) - round(t0 * FPS)
+    tt = np.arange(n) / FPS
+    fine = np.linspace(0, n / FPS, 4000)
+    v = v1 + (v0 - v1) * (1 - np.array([ease_io((x - (tr - 0.1)) / 0.2) for x in fine]))
+    src = np.concatenate([[0], np.cumsum((v[1:] + v[:-1]) / 2 * np.diff(fine))])
+    src += hero - np.interp(tr, fine, src)
+    return np.interp(tt, fine, src)
+
+def read_remap(clip, times, big):
+    """generator: one frame per requested source time, from the native 60 fps source (real slow-mo)."""
+    ww, hh = (1350, 2400) if big else (W, H)
+    rate = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0",
+                           os.path.join(RAW, clip + ".MOV")], capture_output=True, text=True).stdout.strip().split("\n")[0].strip(",")
+    num, den = rate.split("/"); fps = float(num) / float(den)
+    a = max(0.0, float(times[0]) - 0.02)
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{a:.3f}", "-t", f"{times[-1] - a + 0.1:.3f}", "-i", os.path.join(RAW, clip + ".MOV"),
+                          "-vf", f"setpts=PTS-STARTPTS,scale={ww}:{hh}:flags=lanczos", "-fps_mode", "passthrough",
+                          "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
+    sz = ww * hh * 3; cur = None; ci = -1
+    for t in times:
+        want = int(round((t - a) * fps))
+        while ci < want:
+            buf = p.stdout.read(sz)
+            if len(buf) < sz: break
+            cur = np.frombuffer(buf, np.uint8).reshape(hh, ww, 3); ci += 1
+        yield cur, 0
+    p.stdout.close(); p.wait()
+
 def read_frames(clip, a, b, n, big):
     """generator: n frames, speed-fitted, at 1350x2400 (headroom for zooms) or 1080x1920."""
     sp = (b - a) / (n / FPS)
@@ -232,7 +267,7 @@ def end_card(n):
     return [img] * n
 
 # ---------------- video ----------------
-name = "SFJ_dosa_beatcut_v4" + ("_nomusic" if NOMUSIC else "")
+name = "SFJ_dosa_beatcut_v5" + ("_nomusic" if NOMUSIC else "")
 vtmp = os.path.join(OUT, "tmp_" + name + "_video.mp4")
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", vtmp], stdin=subprocess.PIPE)
@@ -253,9 +288,13 @@ for idx, s_ in enumerate(SHOTS):
         logo = end_card(1)[0]; a = b = sp = 0
         gen = ((logo, 0) for _ in range(n))
     else:
-        a, b, dur = src_range(idx)
         big = clip.startswith("IMG_81") or clip in FACES
-        gen = read_frames(clip, a, b, n, big)
+        if clip in RAMPS:
+            rt = ramp_times(idx); a, b = float(rt[0]), float(rt[-1]); dur = t1 - t0
+            gen = read_remap(clip, rt, big)
+        else:
+            a, b, dur = src_range(idx)
+            gen = read_frames(clip, a, b, n, big)
     out = []
     for j, (fr, sp) in enumerate(gen):
         tloc = j / FPS
@@ -264,7 +303,7 @@ for idx, s_ in enumerate(SHOTS):
             fr = transform(fr, lerp(1.10, 1.0, eio(tloc / 0.8)), None, False)
             fr = (fr.astype(np.float32) * q).astype(np.uint8)
         else:
-            z, c, face = zoom_at(idx, tloc, t1 - t0, a + tloc * sp)
+            z, c, face = zoom_at(idx, tloc, t1 - t0, (rt[j] if clip in RAMPS else a + tloc * sp))
             fr = transform(fr, z, c, face)
             if tr == "zoomthru" and j < K: fr = apply_in(fr, j, tr)
             if tr == "whip" and j < K:
