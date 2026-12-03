@@ -21,6 +21,12 @@ Change the phone number: edit `PHONE` in `compose.py`, then rerun steps 2–3.
 - Every landscape clip is a 3-panel vertical stack (three moments of the same clip): WA0021 nets, WA0019 trophy + clapping, WA0038 coach briefing, WA0027 catching drill
 - New grade on real footage: denoise, contrast, saturation, warm shift, sharpen, vignette
 
+## v3 (feedback: still some unaesthetic clips; number given)
+- Dropped weak real clips (WA0024, WA0021, WA0038 panels, WA0027, WA0033, WA0028)
+- Kept the cleanest real shots: WA0045, WA0019 trophy (3-panel, punched in), WA0025, WA0015, WA0043, WA0036, WA0029
+- Fielding and fitness now use the AI catch (9ab5bad2) and agility (34b2ef51) clips; AI sunset drill (266f5cea) in the hook
+- Phone: +91 62009 85144
+
 ## Client notes covered
 - Locality names pop on screen as the VO says them (0–11.4 s)
 - Real batting / bowling / fielding / fitness / coaching clips through the middle

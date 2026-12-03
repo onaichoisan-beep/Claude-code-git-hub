@@ -9,20 +9,19 @@ S = [
  (0.00, ai("fa5ff410"), 0.2, "ai"),                  # aerial Gaya city
  (2.70, ai("eb21d70b"), 1.2, "ai"),                  # local street
  (4.50, ai("514a89a1"), 0.0, "ai"),                  # gully cricket
- (6.90, R % "24", 5.0, "real"),                      # kid AMAN practising
- (9.20, R % "21", (24.0, 40.0, 50.5), "tri"),        # nets – kids training
+ (6.90, R % "45", 2.9, "real"),                      # helmet batsman in nets
+ (9.20, ai("266f5cea"), 0.3, "ai"),                  # kids drill at sunset
  (11.44, ai("514a89a1"), 3.3, "ai"),                 # dreaming face
  (13.20, ai("e794b1c3"), 0.6, "ai"),                 # stadium walkout
  (14.56, ai("b2f2db21"), 1.5, "ai"),                 # stadium reveal - brand
- (17.72, R % "19", (28.0, 31.5, 61.0), "tri"),       # trophy + clapping kids = shaandaar avsar
- (19.62, R % "38", (20.5, 30.0, 44.5), "tri"),       # Deep Field: coach briefing group
- (21.44, R % "25", 3.5, "real"),                     # pro net cage batting
+ (17.72, R % "19", (28.0, 31.5, 61.0), "tri:1.25:0.5:0.55"),  # trophy + clapping kids
+ (19.62, R % "25", 3.5, "real"),                     # Deep Field: pro net cage
+ (21.44, R % "15", 0.45, "real"),                    # bowler run-up + delivery on main pitch
  (23.02, R % "43", 12.6, "real"),                    # coach correcting action
  (25.20, R % "36", 26.35, "real"),                   # batting swing
  (26.06, R % "29", 15.25, "real"),                   # bowling delivery
- (26.62, R % "27", (21.0, 74.5, 139.5), "tri:1.35:0.35:0.7"),      # fielding / catching drill
- (27.40, R % "33", 0.0, "real"),                     # fitness: resistance-band drill
- (28.40, R % "28", 20.9, "real"),                    # stretching
+ (26.62, ai("9ab5bad2"), 2.8, "ai"),                 # fielding: catch
+ (27.40, ai("34b2ef51"), 0.9, "ai"),                 # fitness: agility cones
  (29.32, R % "43", 30.3, "real"),                    # coach guiding bowling arm
  (31.64, ai("a6c411bf"), 1.6, "ai"),                 # shot -> ball to sky (udaan)
  (34.78, R % "45", 7.9, "real"),                     # batting drive in nets

@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 # ---------------------------------------------------------------- config
-PHONE = "+91 XXXXX XXXXX"          # <-- client number goes here
+PHONE = "+91 62009 85144"          # <-- client number goes here
 W, H, FPS, DUR = 1080, 1920, 30, 43.0
 N = int(DUR * FPS)
 NAVY = (11, 31, 92); NAVY2 = (6, 18, 60); ORANGE = (255, 106, 19); WHITE = (255, 255, 255)
