@@ -66,7 +66,7 @@ def boom(t):
 def pop(t):
     return 0.6*math.sin(2*math.pi*(900-3000*t)*t)*math.exp(-t*45)
 def ding(t):
-    return 0.35*(math.sin(2*math.pi*1568*t)+0.6*math.sin(2*math.pi*2093*t)+0.3*math.sin(2*math.pi*3136*t))*math.exp(-t*5)
+    return 0.18*(math.sin(2*math.pi*1568*t)+0.6*math.sin(2*math.pi*2093*t)+0.3*math.sin(2*math.pi*3136*t))*math.exp(-t*5)
 add(tp(13.56), boom, int(0.9*SR)); add(tp(18.96), pop, int(0.15*SR)); add(tp(20.54), ding, int(0.9*SR))
 add(tp(27.00), pop, int(0.15*SR))
 with wave.open(f"{WD}/sfx.wav","w") as w:
@@ -85,10 +85,15 @@ for i,(a,b,z,yb) in enumerate(segs):
     v+=f",setsar=1,fps={FPS},trim=end_frame={n},setpts=PTS-STARTPTS[v{i}]"
     fc.append(v); labels.append(f"[v{i}]")
 fc.append("".join(labels)+f"concat=n={len(segs)}:v=1:a=0,setsar=1,eq=saturation=1.12:contrast=1.04,ass={WD}/caps.ass[vout]")
-fc.append(f"[0:a]atrim={T0}:{T1},asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.03,loudnorm=I=-15:TP=-1.5:LRA=11[voice]")
+# the creator's mic drops ~11-13 dB on two two-shots (measured per shot); lift them to match the rest
+QUIET = [(19.7667,23.7333,11.5),(28.2667,T1,12.5)]   # (src start, src end, dB)
+gain="+".join(f"between(t,{tp(a):.4f},{tp(b):.4f})*{10**(db/20)-1:.3f}" for a,b,db in QUIET)
+fc.append(f"[0:a]atrim={T0}:{T1},asetpts=PTS-STARTPTS,aresample=48000,volume='1+{gain}':eval=frame,"
+          "acompressor=threshold=-18dB:ratio=3:attack=5:release=120:makeup=2,"
+          "afade=t=in:d=0.03,loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000[voice]")
 fc.append("[1:a]volume=0.55,aresample=48000[sfx]")
 fc.append(f"[voice][sfx]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89,afade=t=out:st={dur-0.25}:d=0.25[aout]")
 cmd=["ffmpeg","-v","error","-y","-i",SRC,"-i",f"{WD}/sfx.wav","-filter_complex",";".join(fc),
      "-map","[vout]","-map","[aout]","-c:v","libx264","-preset","slow","-crf","18","-pix_fmt","yuv420p",
-     "-r","30","-c:a","aac","-b:a","192k","-movflags","+faststart",OUT]
+     "-r","30","-c:a","aac","-ar","48000","-b:a","192k","-movflags","+faststart",OUT]
 subprocess.run(cmd,check=True); print("wrote",OUT)
