@@ -23,10 +23,10 @@ if not os.path.exists(BEATS):
     _, b = librosa.beat.beat_track(y=y, sr=sr, units="time", tightness=200)
     json.dump([float(x) for x in b], open(BEATS, "w"))
 beats = np.array(json.load(open(BEATS)))
-half = np.sort(np.concatenate([beats, (beats[:-1] + beats[1:]) / 2]))
+half = beats   # v2: cuts on FULL beats only (half-beat cuts put later shots on the off-beat)
 DROP_SONG = 104.977                       # bass returns after the breakdown: chorus drop
 i0 = int(np.argmin(abs(half - DROP_SONG)))
-HOOK_H = 28                               # half-beats before the drop
+HOOK_H = 14                               # beats before the drop
 OFFSET = half[i0 - HOOK_H]                # song time at timeline 0
 def T(k):                                 # timeline time of half-beat k (k=0 -> timeline 0)
     return half[i0 - HOOK_H + k] - OFFSET
@@ -35,53 +35,52 @@ D = T(HOOK_H)
 # ---------------- edit ----------------
 # (clip, h, src_in, kind, audio) ; sync shots play 1x, others are speed-fitted to src_out
 # kind: person | food | walk | still ; audio: amb | mute | (sync handled by LINES)
-SHOTS = [
- ("IMG_8381",14, (0.00,None), "person","mute"),   # hook (line A)
- ("IMG_8382", 2, (0.00,1.10), "walk",  "amb"),
- ("IMG_8107",12, (0.50,None), "person","mute"),   # cook reply (line B)
- # ---- DROP + white flash ----
- ("IMG_8108", 2, (0.00,1.10), "food","amb"),      # tawa sizzle
- ("IMG_8104", 2, (2.90,4.36), "food","amb"),      # batter pour
- ("IMG_8110", 6, (7.15,None), "food","mute"),     # spiral (line C starts)
- ("IMG_8112", 2, (0.00,1.38), "food","mute"),     # crisping
- ("IMG_8114", 2, (0.00,0.73), "food","mute"),
- ("IMG_8115", 2, (0.00,0.73), "food","mute"),     # masala on (line C ends)
- ("IMG_8116", 2, (0.25,1.71), "food","amb"),      # masala spread
- ("IMG_8118", 6, (0.15,None), "food","mute"),     # line D Mysore masala
- ("IMG_8119", 2, (1.90,3.36), "food","mute"),     # cheese grate (line E starts)
- ("IMG_8122", 4, (0.731,None),"food","mute"),     # cheese falling, line E in sync
- ("IMG_8121", 2, (0.00,1.46), "food","amb"),
- ("IMG_8123", 2, (0.00,1.10), "food","mute"),     # coriander
- ("IMG_8124", 2, (0.00,1.46), "food","amb"),      # chilli
- ("IMG_8125", 2, (0.00,1.10), "food","amb"),      # low angle
- ("IMG_8126", 2, (4.25,5.71), "food","mute"),     # fold hand
- ("IMG_8127", 2, (0.90,2.36), "food","amb"),      # fold spatula
- ("IMG_8128", 6, (0.00,None), "food","mute"),     # roll, line F Bahubali
- ("IMG_8130", 8, (0.40,6.25), "food","amb"),      # off tawa -> carried to plate
+SHOTS = [   # lengths in BEATS (~0.73 s)
+ ("IMG_8381", 7, (0.00,None), "person","mute"),   # hook (line A)
+ ("IMG_8382", 1, (0.00,1.10), "walk",  "amb"),
+ ("IMG_8107", 6, (0.50,None), "person","mute"),   # cook reply (line B)
+ # ---- DROP ----
+ ("IMG_8108", 1, (0.00,1.10), "food","amb"),      # tawa sizzle
+ ("IMG_8104", 1, (2.90,4.36), "food","amb"),      # batter pour
+ ("IMG_8110", 3, (7.15,None), "food","mute"),     # spiral (line C starts)
+ ("IMG_8112", 1, (0.00,1.38), "food","mute"),     # crisping
+ ("IMG_8114", 1, (0.00,0.73), "food","mute"),
+ ("IMG_8115", 1, (0.00,0.73), "food","mute"),     # masala on
+ ("IMG_8116", 1, (0.25,1.71), "food","mute"),     # masala spread (line C ends)
+ ("IMG_8118", 3, (0.15,None), "food","mute"),     # line D Mysore masala
+ ("IMG_8119", 1, (1.90,3.36), "food","mute"),     # cheese grate (line E starts)
+ ("IMG_8122", 2, (0.731,None),"food","mute"),     # cheese falling, line E in sync
+ ("IMG_8121", 1, (0.00,1.46), "food","amb"),
+ ("IMG_8123", 1, (0.00,1.10), "food","mute"),     # coriander
+ ("IMG_8124", 1, (0.00,1.46), "food","amb"),      # chilli
+ ("IMG_8126", 1, (4.25,5.71), "food","mute"),     # fold hand
+ ("IMG_8127", 1, (0.90,2.36), "food","amb"),      # fold spatula
+ ("IMG_8128", 3, (0.00,None), "food","mute"),     # roll, line F Bahubali
+ ("IMG_8130", 4, (0.40,6.25), "food","mute"),     # off tawa -> carried to plate
  ("IMG_8131", 1, (0.00,0.58), "food","amb"),      # on the plate
- ("IMG_8139", 6, (0.75,None), "person","mute"),   # aunty, line G
- ("IMG_8137", 2, (0.60,2.06), "food","mute"),
- ("IMG_8136", 2, (0.00,1.46), "food","mute"),
- ("IMG_8142", 2, (1.80,3.07), "food","amb"),      # ladle pour
- ("IMG_8132", 2, (0.60,2.06), "food","mute"),     # sambar into cups
- ("IMG_8134", 2, (1.30,2.76), "food","amb"),      # chutney
- ("IMG_8135", 2, (0.90,2.36), "food","mute"),     # onion, full plate
- ("IMG_8363", 6, (5.094,None),"food","mute"),     # line H 'Aiyo anna, dosa ready' (1x)
- ("IMG_8369", 2, (2.00,3.46), "food","mute"),     # push-in on tray
- ("IMG_8374",20, (1.00,None), "person","mute"),   # closing line I
- ("END",      5, (0,0),       "end","mute"),
+ ("IMG_8139", 3, (0.75,None), "person","mute"),   # aunty, line G
+ ("IMG_8137", 1, (0.60,2.06), "food","mute"),
+ ("IMG_8136", 1, (0.00,1.46), "food","mute"),
+ ("IMG_8142", 1, (1.80,3.07), "food","amb"),      # ladle pour
+ ("IMG_8132", 1, (0.60,2.06), "food","mute"),     # sambar into cups
+ ("IMG_8134", 1, (1.30,2.76), "food","amb"),      # chutney
+ ("IMG_8135", 1, (0.90,2.36), "food","mute"),     # onion, full plate
+ ("IMG_8363", 3, (5.094,None),"food","mute"),     # line H 'Aiyo anna, dosa ready' (1x)
+ ("IMG_8369", 1, (2.00,3.46), "food","mute"),     # push-in on tray
+ ("IMG_8374",10, (1.00,None), "person","mute"),   # closing line I
+ ("END",      3, (0,0),       "end","mute"),      # SFJ logo end card
 ]
 # spoken lines: (clip, src_in, src_out, anchor_shot_index, speech_on, speech_off, gain_db)
 LINES = [
  ("IMG_8381", 0.00, 5.12,  0, 0.00, 4.85, 0),
- ("IMG_8107", 0.50, 4.89, 2, 0.80, 3.95, 0),
+ ("IMG_8107", 0.50, 4.89,  2, 0.80, 3.95, 0),
  ("IMG_8110", 7.15, 11.90, 5, 7.28, 11.65, 0),
  ("IMG_8118", 0.15, 2.344,10, 0.34, 2.20, 0),
  ("IMG_8122", 0.00, 2.194,11, 0.00, 1.86, 0),
- ("IMG_8128", 0.00, 2.926,19, 0.00, 2.75, 0),
- ("IMG_8139", 0.75, 4.407,22, 0.90, 4.10, 0),
- ("IMG_8363", 5.094,7.288,29, 5.12, 7.08, 0),
- ("IMG_8374", 1.00, 8.314,31, 1.20, 8.08, 3),   # final line +3 dB
+ ("IMG_8128", 0.00, 2.926,18, 0.00, 2.75, 0),
+ ("IMG_8139", 0.75, 4.407,21, 0.90, 4.10, 0),
+ ("IMG_8363", 5.094,7.288,28, 5.12, 7.08, 0),
+ ("IMG_8374", 1.00, 8.314,30, 1.20, 8.08, 3),   # final line +3 dB
 ]
 FACES = {  # src time -> face centre (x,y) as fraction of frame, read off gridded frames
  "IMG_8381": [(0,.56,.55),(1,.48,.51),(2,.46,.50),(3,.52,.50),(4,.45,.50),(5.2,.45,.50)],
@@ -104,7 +103,9 @@ def beats_in(a, b):   # full-beat times (timeline) inside [a,b)
     bt = beats - OFFSET
     return [t for t in bt if a + 0.05 <= t < b - 0.05]
 
+ZOOMS = False   # v2: client asked for no punch-ins for now
 def zoom_at(idx, tloc, dur, src_t):
+    if not ZOOMS: return 1.0, None
     clip, h, _, kind, _ = SHOTS[idx]
     a = tl[idx][0]
     if kind == "food":
@@ -157,6 +158,8 @@ def read_frames(clip, a, b, n, big):
     return fr, sp
 
 def end_card(n):
+    logo = os.path.join(HERE, "..", "media", "brand", "sfj_endcard.png")
+    if os.path.exists(logo): return [cv2.resize(cv2.imread(logo), (W, H))] * n
     img = np.zeros((H, W, 3), np.uint8)
     f = cv2.FONT_HERSHEY_DUPLEX
     for txt, y, col in [("STREET FOOD", 900, (255, 255, 255)), ("JUNCTION", 1040, ORANGE)]:
@@ -166,12 +169,13 @@ def end_card(n):
     return [img] * n
 
 # ---------------- video ----------------
-name = "SFJ_dosa_beatcut_v1" + ("_nomusic" if NOMUSIC else "")
+name = "SFJ_dosa_beatcut_v2" + ("_nomusic" if NOMUSIC else "")
 vtmp = os.path.join(OUT, "tmp_" + name + "_video.mp4")
 grade = "eq=contrast=1.05:saturation=1.15:gamma=1.02,colorbalance=rs=0.035:gs=0.005:bs=-0.035:rm=0.03:bm=-0.03:rh=0.01:bh=-0.02"
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                        "-vf", grade + ",format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", vtmp], stdin=subprocess.PIPE)
+                        "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", vtmp], stdin=subprocess.PIPE)
 frame_no = 0
+FLASH = False   # v2: no flash
 report = []
 for idx, s in enumerate(SHOTS):
     clip, h, _, kind, _ = s
@@ -191,7 +195,7 @@ for idx, s in enumerate(SHOTS):
             fr = apply_zoom(fr, z, c)
             if fr.shape[1] != W: fr = cv2.resize(fr, (W, H), interpolation=cv2.INTER_AREA)
         fd = round(D * FPS) / FPS
-        if 0 <= tg - fd < 0.25:                     # white flash on the drop frame
+        if FLASH and 0 <= tg - fd < 0.25:                     # white flash on the drop frame
             al = 0.9 * (1 - (tg - fd) / 0.25)
             fr = cv2.addWeighted(fr, 1 - al, np.full_like(fr, 255), al, 0)
         enc.stdin.write(np.ascontiguousarray(fr).tobytes()); frame_no += 1
@@ -219,7 +223,7 @@ bp = butter(2, [300, 3000], "bandpass", fs=SR, output="sos")
 speech = []
 for clip, a, b, si, on, off, gdb in LINES:
     x = sosfilt(hp, load(clip, a, b)).astype(np.float32)
-    x *= 10 ** ((-18 - rms_db(x) + gdb) / 20)                       # level-match every line, final +3 dB
+    x *= 10 ** ((-14 - rms_db(x) + gdb) / 20)                       # level-match every line, final +3 dB
     x = fade(x, 8 if a > 0 else 2)
     st = int(round(tl[si][0] * SR))
     voice[st:st + len(x)] += x
@@ -235,7 +239,7 @@ for idx, s in enumerate(SHOTS):
 
 # music gain envelope: duck under every line, fast back up, gradual 1 s fade before the final line
 t = np.arange(N) / SR
-duck, base = 10 ** (-15 / 20), 1.0
+duck, base = 10 ** (-20 / 20), 1.0
 pts = [(0, duck * 0.0), (0.35, duck)]   # start under the hook line, fade-in
 env_t, env_v = [], []
 g = np.full(N, base, np.float32)
@@ -254,7 +258,7 @@ raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{OFFSET:.4f}", "-t", f"{
                       "-f", "f32le", "-"], capture_output=True, check=True).stdout
 mus = np.frombuffer(raw, np.float32).reshape(-1, 2)[:N].copy()
 mus = np.pad(mus, ((0, N - len(mus)), (0, 0)))
-mus *= (10 ** (-5 / 20)) * g[:, None]
+mus *= (10 ** (-7 / 20)) * g[:, None]
 mix = np.stack([voice + amb] * 2, 1)
 if not NOMUSIC: mix = mix + mus
 mix = mix[:int(TOTAL * SR)]
