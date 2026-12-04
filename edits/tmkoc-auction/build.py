@@ -46,7 +46,7 @@ CHARS = {  # key: (display name, badge colours)
 }
 # face crop boxes (left, top, right, bottom) in each photo's own pixels
 FACE_CROP = {"jethalal": (225, 40, 805, 620), "hathi": (85, 30, 615, 560),
-             "bagha": (100, 10, 640, 550), "abdul": (110, 50, 680, 620)}
+             "bagha": (100, 10, 640, 550), "abdul": (110, 50, 680, 620), "nattu": (90, 0, 590, 500)}
 PLAYERS = {"ayush": {"name": "AYUSH", "x": 265, "slots": [110, 265, 420]},
            "vishal": {"name": "VISHAL", "x": 815, "slots": [660, 815, 970]}}
 PURSE = 12
