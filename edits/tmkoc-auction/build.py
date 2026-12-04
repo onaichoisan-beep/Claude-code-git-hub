@@ -33,10 +33,14 @@ PROTECT = [(19.3, 25.6), (32.4, 35.0), (43.9, 47.9), (64.5, 67.6), (85.0, 88.6),
            (103.2, 106.0), (113.6, 116.4), (124.9, 129.9),
            (139.6, 144.3)]
 # punch-ins: (src_in, src_out, zoom, centre_x, centre_y) in 1080x1920 frame coords
-ZOOMS = [(32.55, 34.9, 1.75, 735, 760, "color"),     # Vishal hands-on-head after "Bagha?"
-         (46.35, 47.75, 1.75, 735, 760, "color"),     # Vishal laughing "I want it bro"
-         (114.75, 116.35, 1.6, 735, 790, "color"),    # "Maintain the purse" -> on Vishal
-         (125.0, 126.85, 1.75, 735, 760, "bw")]       # Vishal out of money (B&W sad beat)
+# punch-ins: (src_in, src_out, zoom, cx, cy, look, caption, sfx)
+ZOOMS = [(32.55, 34.9, 1.75, 735, 760, "color", "BAGHA?! \U0001F62D", "scratch"),        # Vishal hands on head
+         (46.35, 47.75, 1.75, 735, 760, "color", "BAGHA TOH MERA HAI \U0001F624", "laugh"),
+         (58.55, 60.45, 1.7, 790, 740, "color", "HATHI BHAI? NA BHAI NA \U0001F645", "scratch"),
+         (65.95, 67.55, 1.6, 250, 720, "color", "$1 MEIN DR. HATHI \U0001F60E", "laugh"),
+         (114.75, 116.35, 1.6, 735, 790, "color", None, "crowd_wow"),                        # maintain the purse
+         (125.0, 126.85, 1.75, 735, 760, "bw", "PURSE KHATAM \U0001F480", "sad_trombone"),
+         (129.2, 131.2, 1.55, 250, 720, "color", "MERI TEAM LOADED HAI \U0001F525", "airhorn_short")]
 
 CHARS = {  # key: (display name, badge colours)
     "jethalal": ("JETHALAL", ((255, 176, 32), (214, 92, 0))),
@@ -154,7 +158,7 @@ def in_zoom(t_out):
 def vf_for(z):
     if not z:
         return f"scale={W}:{H}:flags=lanczos"
-    _, _, zf, cx, cy, look = z
+    zf, cx, cy, look = z[2:6]
     sw, sh_ = 2160, 3840                       # rotated source size
     cw, ch = sw / zf, sh_ / zf
     x = min(max(cx * 2 - cw / 2, 0), sw - cw); y = min(max(cy * 2 - ch * 0.42, 0), sh_ - ch)
@@ -268,6 +272,50 @@ def char_badge(key, d=400):
     return shadowed(out, blur=10, off=(0, 8), alpha=170)
 
 
+EMOJI_FONT = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
+
+
+def caption_img(text, size=72):
+    """TikTok-style caption: white heavy caps, black stroke, colour emoji at the end."""
+    words, emo = [], ""
+    for ch in text:
+        if ord(ch) > 0x2FFF: emo += ch
+        else: words.append(ch)
+    txt = "".join(words).rstrip()
+    f = font(size); st = 7
+    tw = int(f.getlength(txt)); asc, desc = f.getmetrics()
+    eimg = None
+    if emo and os.path.exists(EMOJI_FONT):
+        ef = ImageFont.truetype(EMOJI_FONT, 109)
+        e = Image.new("RGBA", (140 * len(emo), 140), (0, 0, 0, 0))
+        ImageDraw.Draw(e).text((0, 0), emo, font=ef, embedded_color=True)
+        e = e.crop(e.getbbox()); k = (asc + desc) * 0.95 / e.height
+        eimg = e.resize((int(e.width * k), int(e.height * k)), Image.LANCZOS)
+    ew = eimg.width + 16 if eimg else 0
+    im = Image.new("RGBA", (tw + ew + 2 * st + 40, asc + desc + 2 * st + 40), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((20 + st, 20 + st), txt, font=f, fill=WHITE, stroke_width=st, stroke_fill=(0, 0, 0))
+    if eimg: im.paste(eimg, (20 + st + tw + 16, 20 + st + (asc + desc - eimg.height) // 2), eimg)
+    out = shadowed(im, blur=6, off=(0, 5), alpha=160)
+    if out.width > 1010:
+        out = out.resize((1010, int(out.height * 1010 / out.width)), Image.LANCZOS)
+    return out
+
+
+def speed_lines(t, t0, dur=0.45, seed=0):
+    """anime speed lines from the frame edges toward a centre (reveal hype)."""
+    u = (t - t0) / dur
+    if not 0 <= u < 1: return None
+    rng = np.random.default_rng(seed)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    cx, cy = W / 2, 1180; a = int(200 * (1 - u))
+    for _ in range(70):
+        ang = rng.uniform(0, 2 * math.pi); r0 = rng.uniform(520, 700) - 120 * u; r1 = 1500
+        w = rng.uniform(3, 10)
+        p0 = (cx + r0 * math.cos(ang), cy + r0 * math.sin(ang)); p1 = (cx + r1 * math.cos(ang), cy + r1 * math.sin(ang))
+        d.line([p0, p1], fill=(255, 255, 255, a), width=int(w))
+    return im
+
+
 def scale_img(im, s):
     if s <= 0.01: return None
     if abs(s - 1) < 1e-3: return im
@@ -356,6 +404,9 @@ def draw(t):
     z = in_zoom(t)
     c.put(A["title"], W / 2, 108)
     if z:   # punch-ins stay clean: title + context caption only
+        if len(z) > 6 and z[6]:
+            cap = cached(("cap", z[6]), lambda: caption_img(z[6]))
+            c.put(cap, W / 2, 1450, pop(t, o(z[0]) + 0.08, 0.18))
         if WARN[0] <= t < WARN[1]:
             c.put(A["warn1"], W / 2, 1420, pop(t, WARN[0] + 0.05))
             c.put(A["warn2"], W / 2, 1535, pop(t, WARN[0] + 0.35))
@@ -378,6 +429,13 @@ def draw(t):
         changed = [r["sold"] + FLY_DELAY + FLY_DUR for r in R if r["buyer"] == k]
         tp = max([x for x in changed if x <= t] or [-9])
         c.put(tag, p["x"], 272, 1.0 if t - tp > 0.25 else max(1.0, pop(t, tp)))
+    for r in R:   # hype layers
+        sl = speed_lines(t, r["reveal"] - 0.05, seed=r["n"])
+        if sl: c.im.alpha_composite(sl)
+        if r["sold"] <= t < r["sold"] + 0.12:
+            c.im.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * (1 - (t - r["sold"]) / 0.12)))))
+    if WIN <= t < WIN + 0.15:
+        c.im.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(170 * (1 - (t - WIN) / 0.15)))))
     # team grids
     for r in R:
         land = r["sold"] + FLY_DELAY
@@ -490,21 +548,48 @@ def sfx_tada():
     return s * env(n, 0.01, 0.6) * 0.5
 
 
+# sample SFX: name -> (file in assets/sfx, start, duration, peak level)
+SAMPLES = {"boom": ("boom.mp3", 0.0, 2.2, 0.75), "scratch": ("scratch.mp3", 0, 0.4, 0.6),
+           "laugh": ("laugh.mp3", 0.35, 2.3, 0.45), "drumroll": ("drumroll.mp3", 0, 1.0, 0.45),
+           "boing": ("boing.mp3", 0, 0.8, 0.6), "airhorn": ("airhorn.mp3", 0.4, 1.3, 0.5),
+           "airhorn_short": ("airhorn.mp3", 0.4, 0.55, 0.45), "sad_trombone": ("sad_trombone.mp3", 0.15, 2.0, 0.6),
+           "whoosh": ("whoosh.mp3", 0, 0.6, 0.55), "ding": ("ding.mp3", 0, 0.3, 0.55),
+           "buzzer": ("buzzer.mp3", 0, 0.7, 0.4), "pop": ("pop.mp3", 0, 0.2, 0.55),
+           "kaching": ("kaching.mp3", 0.0, 1.3, 0.6), "coins": ("coins.mp3", 0.3, 0.5, 0.35),
+           "applause": ("applause.mp3", 0.0, 4.5, 0.4), "crowd_wow": ("crowd_wow.mp3", 0.1, 1.7, 0.5),
+           "gavel": ("gavel.mp3", 0.15, 0.45, 0.8)}
+
+
+def load_sample(name):
+    f, st, du, lvl = SAMPLES[name]
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(st), "-t", str(du), "-i",
+                          os.path.join(HERE, "assets", "sfx", f), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.float32).copy()
+    n = min(len(a), int(0.02 * SR)); a[-n:] *= np.linspace(1, 0, n)
+    return a / (np.abs(a).max() + 1e-9) * lvl
+
+
 def build_sfx(path):
-    track = np.zeros(int((DUR + 2) * SR))
-    def add(snd, at, g=1.0):
-        i = int(at * SR); track[i:i + len(snd)] += snd[:len(track) - i] * g
-    pop_, ding, tick, gavel, whoosh, buzz, tada = (sfx_pop(), sfx_ding(), sfx_tick(), sfx_gavel(),
-                                                   sfx_whoosh(), sfx_buzz(), sfx_tada())
+    track = np.zeros(int((DUR + 3) * SR))
+    S = {k: load_sample(k) for k in SAMPLES}
+    def add(name, at, g=1.0):
+        snd = S[name] if isinstance(name, str) else name
+        i = max(0, int(at * SR)); track[i:i + len(snd)] += snd[:len(track) - i] * g
     for r in R:
-        add(ding, r["ann"]); add(pop_, r["reveal"]); add(whoosh, r["reveal"] - 0.12, 0.6)
-        for bt, _, _ in r["bids"]: add(tick, bt)
-        if r["out"] and r["out"] < r["sold"]: add(buzz, r["out"])
-        add(gavel, r["sold"]); add(whoosh, r["sold"] + FLY_DELAY - 0.05, 0.8)
-        add(pop_, r["sold"] + FLY_DELAY + FLY_DUR, 0.8)
-    add(buzz, WARN[0] + 0.05, 1.2); add(pop_, WARN[0] + 0.35)
-    for z in ZOOMS: add(whoosh, o(z[0]) - 0.05, 0.5)
-    add(ding, FINAL, 0.8); add(tada, WIN); add(gavel, WIN, 0.7); add(pop_, WIN + 0.35)
+        add("ding", r["ann"]); add("whoosh", r["ann"] + 0.05, 0.7)
+        if r["reveal"] - r["ann"] > 1.3: add("drumroll", r["reveal"] - 1.0)
+        add("boom", r["reveal"])
+        for bt, _, _ in r["bids"]: add("pop", bt); add("coins", bt + 0.03)
+        if r["out"] and r["out"] < r["sold"]: add("boing", r["out"]); add("buzzer", r["out"] + 0.05, 0.6)
+        add("gavel", r["sold"]); add("gavel", r["sold"] + 0.2, 0.8); add("kaching", r["sold"] + 0.25)
+        add("whoosh", r["sold"] + FLY_DELAY - 0.05, 0.8); add("pop", r["sold"] + FLY_DELAY + FLY_DUR, 0.8)
+    for z in ZOOMS:
+        add("whoosh", o(z[0]) - 0.08, 0.6)
+        if len(z) > 7 and z[7]: add(z[7], o(z[0]) + 0.05)
+    add("buzzer", WARN[0] + 0.1, 0.8)
+    add("ding", FINAL); add("drumroll", WIN - 1.0, 0.8)
+    add("airhorn", WIN); add("boom", WIN, 0.8); add("applause", WIN + 0.2); add("kaching", WIN + 0.4, 0.7)
     st = np.clip(np.stack([track, track], 1), -1, 1)
     with wave.open(path, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)

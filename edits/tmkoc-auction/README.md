@@ -17,7 +17,9 @@ Drop square-ish photos into `assets/chars/` named `jethalal`, `bagha`, `hathi`, 
 - Top of frame: `TMKOC AUCTION` title, a green round line (`CHARACTER n OF 5` → `FINAL TEAMS`), and name tags with a live purse ($12 each).
 - Each round: the character circle pops in over the table, then a live bid ticker, a gold `SOLD TO …` banner and a gavel sound; the circle flies into the buyer's team grid with its price, and the purse drops.
 - Zoom-ins on Vishal's reactions (Bagha?, "I want it bro", "maintain the purse", plus a B&W out-of-money beat).
-- Synthesized sound effects (ding, pop, bid tick, gavel, whoosh, buzzer, ta-da). Mixed to −11 LUFS, true peak −1 dB.
-- End card: final teams and "WHO WON THE AUCTION? / COMMENT BELOW".
+- Sample sound effects in `assets/sfx/`: vine-boom on reveals (with a drumroll before), pop and coins on each bid, boing and buzzer on "I'm out", double gavel and ka-ching on SOLD, record scratch, laugh track, crowd wow, sad trombone, and airhorn plus applause for the winner. Credits are in `assets/sfx/CREDITS.md`; put the CC BY credits in the video description.
+- Hype visuals: speed lines on every character reveal, a white flash on SOLD and on the win, and TikTok-style captions with emoji on each zoom-in.
+- Bids pop up on the player who made them (green = leading). I'M OUT appears under whoever drops out.
+- End: final teams, then AYUSH WINS! with confetti, timed to the line where it's said.
 
 Edit decisions (times, bids, zooms) are at the top of `build.py`. Fonts: Montserrat (SIL OFL) in `fonts/`.
