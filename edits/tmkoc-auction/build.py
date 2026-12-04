@@ -616,7 +616,7 @@ def main():
            "-i", sfx, "-filter_complex",
            "[0:v][1:v]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[v];"
            "[0:a][2:a]amix=inputs=2:normalize=0:duration=first,"
-           "loudnorm=I=-10:TP=-1.0:LRA=9,aresample=44100[a]",
+           "loudnorm=I=-10:TP=-1.0:LRA=9,volume=2.5dB,alimiter=limit=0.89:level=false,aresample=44100[a]",
            "-map", "[v]", "-map", "[a]", "-r", "60",
            "-c:v", "libx264", "-preset", "veryfast" if PREVIEW else "medium", "-crf", "18",
            "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", OUT]
