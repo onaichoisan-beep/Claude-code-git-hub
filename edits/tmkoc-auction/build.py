@@ -30,7 +30,7 @@ START, END = 2.85, 142.15
 MIN_SIL, KEEP_PRE, KEEP_POST = 0.55, 0.16, 0.14   # silence compression
 # protect these ranges from silence cuts (tension beats / reactions)
 PROTECT = [(19.3, 25.6), (32.4, 35.0), (43.9, 47.9), (64.5, 67.6), (85.0, 88.6),
-           (103.2, 106.0), (113.6, 116.4), (126.8, 129.9)]
+           (103.2, 106.0), (113.6, 116.4), (124.9, 129.9)]
 # punch-ins: (src_in, src_out, zoom, centre_x, centre_y) in 1080x1920 frame coords
 ZOOMS = [(32.55, 34.9, 1.75, 735, 760, "color"),     # Vishal hands-on-head after "Bagha?"
          (46.35, 47.75, 1.75, 735, 760, "color"),     # Vishal laughing "I want it bro"
@@ -159,7 +159,8 @@ def render_base():
     lst = os.path.join(WORK, "segs.txt")
     with open(lst, "w") as L:
         for i, s in enumerate(SEGS):
-            p = os.path.join(WORK, f"seg{i:03d}.mkv")
+            zk = s["zoom"][5] + str(s["zoom"][2]) if s["zoom"] else "w"
+            p = os.path.join(WORK, f"seg_{s['a']:.4f}_{s['b']:.4f}_{zk}.mkv")
             L.write(f"file '{p}'\n")
             if os.path.exists(p) and not os.environ.get("FORCE"): continue
             d = s["b"] - s["a"]
@@ -485,7 +486,7 @@ def main():
            "-i", sfx, "-filter_complex",
            "[0:v][1:v]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[v];"
            "[0:a][2:a]amix=inputs=2:normalize=0:duration=first,"
-           "loudnorm=I=-11:TP=-1.0:LRA=9,aresample=44100[a]",
+           "loudnorm=I=-10:TP=-1.0:LRA=9,aresample=44100[a]",
            "-map", "[v]", "-map", "[a]", "-r", "60",
            "-c:v", "libx264", "-preset", "veryfast" if PREVIEW else "medium", "-crf", "18",
            "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", OUT]
