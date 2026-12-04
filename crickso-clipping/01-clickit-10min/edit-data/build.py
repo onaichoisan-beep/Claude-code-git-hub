@@ -5,7 +5,15 @@ import sys, subprocess, math, wave, struct, random, os
 SRC, OUT, WD = sys.argv[1:4]
 T0, T1 = 10.10, 29.60          # trim: start on the hook, drop the slow setup + meme insert
 FPS = 30
-def tp(s): return round((s - T0) * FPS) / FPS   # source time -> output time, frame snapped
+# dead air removed (growth guide: "remove unnecessary pauses")
+CUTS = [(17.88,18.2467),(23.48,24.1467)]
+KEEP = []; _a = T0
+for c0,c1 in CUTS: KEEP.append((_a,c0)); _a = c1
+KEEP.append((_a,T1))
+def tp(s):  # source time -> output time, frame snapped
+    for c0,c1 in CUTS:
+        if c0 < s < c1: s = c1
+    return round((s - T0 - sum(c1-c0 for c0,c1 in CUTS if c1 <= s + 1e-6)) * FPS) / FPS
 
 # ---- shots (source times) and punch-ins: (start, end, zoom, y_bias)
 segs = [(10.10,13.56,1.0,0),(13.56,14.7667,1.18,-120),(14.7667,18.96,1.0,0),
@@ -17,10 +25,10 @@ caps = [  # (src start, src end, text) ; *word* = yellow highlight
  (10.26,11.02,"Bhai hasi-mazaak"),(11.02,11.86,"chhod yaar"),(11.86,12.84,"Ek toh Clickit wale ne"),
  (12.84,13.56,"10 minute bolke"),(13.56,14.7667,"*20 minute* mein aaye"),
  (14.94,15.86,"Arre bhai tu"),(15.86,16.78,"har jagah 10 minute"),(16.78,17.93,"pe bharosa kyun karta hai?"),
- (18.30,18.96,"Toh phir kis pe"),(18.96,19.7667,"karun? *Tere pe?*"),
+ (18.2467,18.96,"Toh phir kis pe"),(18.96,19.7667,"karun? *Tere pe?*"),
  (19.98,20.54,"Arre bhai"),(20.54,21.42,"*Crickso* pe kar na"),(21.46,22.08,"*Crickso* pe sirf"),
  (22.08,22.62,"10 minute mein"),(22.62,23.7333,"*withdrawal* mil jaata hai"),
- (24.20,24.74,"Matlab rider"),(24.74,25.42,"late ho sakta hai"),(25.42,26.2333,"par *withdrawal nahi*"),
+ (24.1467,24.74,"Matlab rider"),(24.74,25.42,"late ho sakta hai"),(25.42,26.2333,"par *withdrawal nahi*"),
  (26.36,27.00,"Bhai bas"),(27.00,28.2667,"*Crickso* Google kar le"),(28.30,29.55,"Ruk, abhi karta hoon"),
 ]
 HOOK = (0.0, 2.75, ["10 minute ka vaada,", "20 minute mein delivery"])
@@ -55,7 +63,7 @@ ass += f"Dialogue: 2,{ts(HOOK[0])},{ts(HOOK[1])},Hook,,0,0,0,,{{\\pos(540,300)}}
 open(f"{WD}/caps.ass","w").write(ass)
 
 # ---- SFX (synthesised, no licensing): boom on "20 minute", pop on "tere pe?", ding on "Crickso"
-SR=48000; dur=T1-T0; N=int(dur*SR); buf=[0.0]*N
+SR=48000; dur=tp(T1); N=int(dur*SR); buf=[0.0]*N
 random.seed(3)
 def add(t, gen, n):
     s=int(t*SR)
@@ -75,8 +83,14 @@ with wave.open(f"{WD}/sfx.wav","w") as w:
 
 # ---- video: per-segment punch-ins, concat, captions
 fc=[]; labels=[]
+cut_segs=[]
+for a,b,z,yb in segs:
+    for k0,k1 in KEEP:
+        lo,hi=max(a,k0),min(b,k1)
+        if hi-lo>1e-6: cut_segs.append((lo,hi,z,yb))
+segs=cut_segs
 for i,(a,b,z,yb) in enumerate(segs):
-    n=round((b-a)*FPS) if i<len(segs)-1 else round((T1-a)*FPS)
+    n=round((tp(b)-tp(a))*FPS) if i<len(segs)-1 else round((dur-tp(a))*FPS)
     v=f"[0:v]trim=start={a}:end={a+n/FPS+0.2},setpts=PTS-STARTPTS,setsar=1"
     if z>1:
         cw=int(1080/z)//2*2; ch=int(1920/z)//2*2
@@ -88,7 +102,11 @@ fc.append("".join(labels)+f"concat=n={len(segs)}:v=1:a=0,setsar=1,eq=saturation=
 # the creator's mic drops ~11-13 dB on two two-shots (measured per shot); lift them to match the rest
 QUIET = [(19.7667,23.7333,11.5),(28.2667,T1,12.5)]   # (src start, src end, dB)
 gain="+".join(f"between(t,{tp(a):.4f},{tp(b):.4f})*{10**(db/20)-1:.3f}" for a,b,db in QUIET)
-fc.append(f"[0:a]atrim={T0}:{T1},asetpts=PTS-STARTPTS,aresample=48000,volume='1+{gain}':eval=frame,"
+acat=""
+for j,(k0,k1) in enumerate(KEEP):
+    fc.append(f"[0:a]atrim={k0}:{k1},asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.01,afade=t=out:st={k1-k0-0.015:.4f}:d=0.015[k{j}]"); acat+=f"[k{j}]"
+fc.append(f"{acat}concat=n={len(KEEP)}:v=0:a=1[araw]")
+fc.append(f"[araw]volume='1+{gain}':eval=frame,"
           "acompressor=threshold=-18dB:ratio=3:attack=5:release=120:makeup=2,"
           "afade=t=in:d=0.03,loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000[voice]")
 fc.append("[1:a]volume=0.55,aresample=48000[sfx]")

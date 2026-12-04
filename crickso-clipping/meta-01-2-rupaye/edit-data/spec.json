@@ -1,18 +1,193 @@
 {
- "clips": {"a": "/tmp/claude-0/-home-user-Claude-code-git-hub/277643db-bb41-5445-b883-1ce6dd8b34cf/scratchpad/meta/01_IMG_2620.MOV"},
- "segments": [["a",0.40,14.60,1.0],["a",14.60,15.62,1.15],["a",15.62,18.36,1.0],["a",18.36,19.80,1.3],["a",19.80,21.10,1.0]],
- "title": ["2 rupaye bhi reject kar diye", "skull"],
- "captions": [
-  ["a",0.66,2.20,"hey bro, listen na"],["a",2.20,4.40,"aapke paas 10 rupaye honge kya?"],
-  ["a",5.08,6.00,"nahi honge? toh phir"],["a",6.00,7.30,"ye dekho"],
-  ["a",8.44,9.40,"ye dekho, cash out"],["a",9.54,10.22,"let's go!"],
-  ["a",10.26,11.00,"ye lo, ek kaam karo"],["a",11.00,12.00,"ye rakh lo 2 rupaye"],
-  ["a",12.12,13.10,"arey rakh lo bhaiya"],["a",13.10,14.30,"bhaiya rakh lo yaar"],
-  ["a",14.74,15.62,"don't do this to me"],["a",15.64,16.26,"why bro?"],["a",16.28,17.05,"i don't want to"],
-  ["a",17.12,17.70,"why bro?"],["a",17.74,18.36,"you are so good"],["a",18.40,18.98,"i am an idiot"],
-  ["a",19.00,19.80,"i am what?"],["a",19.84,21.10,"i am not idiot"]
+ "clips": {
+  "a": "/tmp/claude-0/-home-user-Claude-code-git-hub/277643db-bb41-5445-b883-1ce6dd8b34cf/scratchpad/meta/01_IMG_2620.MOV"
+ },
+ "segments": [
+  [
+   "a",
+   2.15,
+   4.1,
+   1.0
+  ],
+  [
+   "a",
+   5.0,
+   14.05,
+   1.0
+  ],
+  [
+   "a",
+   14.62,
+   15.62,
+   1.15
+  ],
+  [
+   "a",
+   15.62,
+   18.36,
+   1.0
+  ],
+  [
+   "a",
+   18.36,
+   19.8,
+   1.3
+  ],
+  [
+   "a",
+   19.8,
+   21.1,
+   1.0
+  ]
  ],
- "stickers": [["a",18.40,19.80,"skull"],["a",19.84,21.10,"sob"]],
- "sfx": [["a",0.40,"whoosh"],["a",11.26,"pop"],["a",14.60,"whoosh"],["a",18.36,"boom"],["a",19.84,"pop"]],
+ "title": [
+  "2 rupaye bhi reject kar diye",
+  "skull"
+ ],
+ "captions": [
+  [
+   "a",
+   2.2,
+   4.1,
+   "aapke paas 10 rupaye honge kya?"
+  ],
+  [
+   "a",
+   5.08,
+   6.0,
+   "nahi honge? toh phir"
+  ],
+  [
+   "a",
+   6.0,
+   7.3,
+   "ye dekho"
+  ],
+  [
+   "a",
+   8.44,
+   9.4,
+   "ye dekho, cash out"
+  ],
+  [
+   "a",
+   9.54,
+   10.22,
+   "let's go!"
+  ],
+  [
+   "a",
+   10.26,
+   11.0,
+   "ye lo, ek kaam karo"
+  ],
+  [
+   "a",
+   11.0,
+   12.0,
+   "ye rakh lo 2 rupaye"
+  ],
+  [
+   "a",
+   12.12,
+   13.1,
+   "arey rakh lo bhaiya"
+  ],
+  [
+   "a",
+   13.1,
+   14.3,
+   "bhaiya rakh lo yaar"
+  ],
+  [
+   "a",
+   14.74,
+   15.62,
+   "don't do this to me"
+  ],
+  [
+   "a",
+   15.64,
+   16.26,
+   "why bro?"
+  ],
+  [
+   "a",
+   16.28,
+   17.05,
+   "i don't want to"
+  ],
+  [
+   "a",
+   17.12,
+   17.7,
+   "why bro?"
+  ],
+  [
+   "a",
+   17.74,
+   18.36,
+   "you are so good"
+  ],
+  [
+   "a",
+   18.4,
+   18.98,
+   "i am an idiot"
+  ],
+  [
+   "a",
+   19.0,
+   19.8,
+   "i am what?"
+  ],
+  [
+   "a",
+   19.84,
+   21.1,
+   "i am not idiot"
+  ]
+ ],
+ "stickers": [
+  [
+   "a",
+   18.4,
+   19.8,
+   "skull"
+  ],
+  [
+   "a",
+   19.84,
+   21.1,
+   "sob"
+  ]
+ ],
+ "sfx": [
+  [
+   "a",
+   2.15,
+   "whoosh"
+  ],
+  [
+   "a",
+   11.26,
+   "pop"
+  ],
+  [
+   "a",
+   14.6,
+   "whoosh"
+  ],
+  [
+   "a",
+   18.36,
+   "boom"
+  ],
+  [
+   "a",
+   19.84,
+   "pop"
+  ]
+ ],
  "bgm_seed": 1
 }
