@@ -1,0 +1,499 @@
+#!/usr/bin/env python3
+"""Build the TMKOC auction Short in the challenge-Shorts reference style.
+
+Usage:  python3 build.py RAW.mp4 OUT.mp4 [--preview]
+
+Stages: plan cuts -> render base segments from the 4K source (with punch-ins)
+-> draw the graphics layer frame by frame -> synthesize SFX -> composite + mix.
+Character photos: drop assets/chars/<key>.png|jpg (key = jethalal, bagha,
+hathi, nattu, abdul) next to this script and re-run; otherwise a designed
+name badge is used.
+"""
+import json, math, os, subprocess, sys, wave
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RAW, OUT = sys.argv[1], sys.argv[2]
+PREVIEW = "--preview" in sys.argv
+WORK = os.environ.get("WORK", "/tmp/tmkoc_work")
+FONTS = os.environ.get("FONTS", os.path.join(HERE, "fonts"))
+os.makedirs(WORK, exist_ok=True)
+W, H = 1080, 1920
+OFPS = 30          # graphics layer fps (video stays 60)
+SR = 44100
+
+# --------------------------------------------------------------------------
+# 1. EDIT DECISIONS (all times are SOURCE seconds)
+# --------------------------------------------------------------------------
+START, END = 2.85, 142.15
+MIN_SIL, KEEP_PRE, KEEP_POST = 0.55, 0.16, 0.14   # silence compression
+# protect these ranges from silence cuts (tension beats / reactions)
+PROTECT = [(19.3, 25.6), (32.4, 35.0), (43.9, 47.9), (64.5, 67.6), (85.0, 88.6),
+           (103.2, 106.0), (113.6, 116.4), (126.8, 129.9)]
+# punch-ins: (src_in, src_out, zoom, centre_x, centre_y) in 1080x1920 frame coords
+ZOOMS = [(32.55, 34.9, 1.75, 735, 760, "color"),     # Vishal hands-on-head after "Bagha?"
+         (46.35, 47.75, 1.75, 735, 760, "color"),     # Vishal laughing "I want it bro"
+         (114.75, 116.35, 1.6, 735, 790, "color"),    # "Maintain the purse" -> on Vishal
+         (125.0, 126.85, 1.75, 735, 760, "bw")]       # Vishal out of money (B&W sad beat)
+
+CHARS = {  # key: (display name, badge colours)
+    "jethalal": ("JETHALAL", ((255, 176, 32), (214, 92, 0))),
+    "bagha":    ("BAGHA", ((90, 200, 255), (20, 90, 200))),
+    "hathi":    ("DR. HATHI", ((140, 230, 120), (20, 140, 70))),
+    "nattu":    ("NATTU KAKA", ((255, 120, 170), (190, 30, 90))),
+    "abdul":    ("ABDUL", ((190, 150, 255), (100, 50, 200))),
+}
+PLAYERS = {"ayush": {"name": "AYUSH", "x": 265, "slots": [110, 265, 420]},
+           "vishal": {"name": "VISHAL", "x": 815, "slots": [660, 815, 970]}}
+PURSE = 12
+# rounds: announce, name reveal, bids, sold time, buyer, price
+ROUNDS = [
+    dict(n=1, key="jethalal", ann=2.9, reveal=5.85,
+         bids=[(10.75, 1), (13.35, 2), (15.25, 3), (17.05, 4), (19.5, 5)], out=21.5,
+         sold=23.95, buyer="ayush", price=5),
+    dict(n=2, key="bagha", ann=27.05, reveal=30.3,
+         bids=[(34.85, 1), (36.42, 2), (38.0, 3), (40.3, 5)], out=None,
+         sold=44.1, buyer="vishal", price=5),
+    dict(n=3, key="hathi", ann=54.25, reveal=57.95,
+         bids=[(62.02, 1)], out=60.48, sold=64.67, buyer="ayush", price=1),
+    dict(n=4, key="nattu", ann=70.4, reveal=72.82,
+         bids=[(75.96, 2), (77.97, 3), (79.13, 4)], out=80.58,
+         sold=85.25, buyer="vishal", price=4),
+    dict(n=5, key="abdul", ann=90.09, reveal=103.45,
+         bids=[(107.11, 1), (108.6, 2), (109.86, 3), (111.06, 5), (113.78, 6)], out=126.9,
+         sold=128.0, buyer="ayush", price=6),
+]
+PURSE_WARN = (114.75, 116.35)     # "maintain the purse" caption window (source)
+FINAL_AT = 130.4                   # end card starts
+
+# --------------------------------------------------------------------------
+def sh(cmd):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode:
+        sys.stderr.write(r.stderr[-3000:])
+        raise SystemExit(f"command failed: {cmd[:6]}")
+    return r
+
+
+def silences():
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", RAW, "-vn", "-af",
+                        "silencedetect=n=-32dB:d=%s" % MIN_SIL, "-f", "null", "-"],
+                       capture_output=True, text=True)
+    out, s = [], None
+    for ln in r.stderr.splitlines():
+        if "silence_start:" in ln:
+            s = float(ln.split("silence_start:")[1].split()[0])
+        elif "silence_end:" in ln and s is not None:
+            out.append((s, float(ln.split("silence_end:")[1].split()[0]))); s = None
+    return out
+
+
+def plan():
+    cuts = []
+    for s, e in silences():
+        a, b = s + KEEP_PRE, e - KEEP_POST
+        for ps, pe in PROTECT:            # don't cut inside protected beats
+            if a < pe and b > ps:
+                if a < ps: b = min(b, ps)
+                else: a = max(a, pe)
+        if b - a > 0.2 and a > START and b < END:
+            cuts.append((a, b))
+    keep, t = [], START
+    for a, b in sorted(cuts):
+        if a > t: keep.append([t, a])
+        t = max(t, b)
+    keep.append([t, END])
+    # split by zoom boundaries
+    bounds = sorted({z[0] for z in ZOOMS} | {z[1] for z in ZOOMS})
+    segs = []
+    for a, b in keep:
+        pts = [a] + [x for x in bounds if a < x < b] + [b]
+        for i in range(len(pts) - 1):
+            if pts[i + 1] - pts[i] < 1 / 60: continue
+            mid = (pts[i] + pts[i + 1]) / 2
+            z = next((zz for zz in ZOOMS if zz[0] <= mid < zz[1]), None)
+            segs.append(dict(a=pts[i], b=pts[i + 1], zoom=z))
+    # quantise to frames and assign output times
+    t = 0.0
+    for s in segs:
+        s["a"] = round(s["a"] * 60) / 60; s["b"] = round(s["b"] * 60) / 60
+        s["o"] = t; t += s["b"] - s["a"]
+    return segs, t
+
+
+SEGS, DUR = plan()
+
+
+def o(src):
+    """source time -> output time (snaps to next kept time if inside a cut)."""
+    for s in SEGS:
+        if src < s["a"]: return s["o"]
+        if src < s["b"]: return s["o"] + src - s["a"]
+    return DUR
+
+
+def in_zoom(t_out):
+    for s in SEGS:
+        if s["o"] <= t_out < s["o"] + s["b"] - s["a"]:
+            return s["zoom"]
+    return None
+
+# --------------------------------------------------------------------------
+# 2. BASE VIDEO SEGMENTS
+# --------------------------------------------------------------------------
+def vf_for(z):
+    if not z:
+        return f"scale={W}:{H}:flags=lanczos"
+    _, _, zf, cx, cy, look = z
+    sw, sh_ = 2160, 3840                       # rotated source size
+    cw, ch = sw / zf, sh_ / zf
+    x = min(max(cx * 2 - cw / 2, 0), sw - cw); y = min(max(cy * 2 - ch * 0.42, 0), sh_ - ch)
+    f = f"crop={int(cw)//2*2}:{int(ch)//2*2}:{int(x)}:{int(y)},scale={W}:{H}:flags=lanczos"
+    if look == "bw":
+        f += ",hue=s=0,eq=contrast=1.12:brightness=-0.02"
+    return f
+
+
+def render_base():
+    lst = os.path.join(WORK, "segs.txt")
+    with open(lst, "w") as L:
+        for i, s in enumerate(SEGS):
+            p = os.path.join(WORK, f"seg{i:03d}.mkv")
+            L.write(f"file '{p}'\n")
+            if os.path.exists(p) and not os.environ.get("FORCE"): continue
+            d = s["b"] - s["a"]
+            fade = min(0.012, d / 4)
+            sh(["ffmpeg", "-v", "error", "-y", "-ss", f"{s['a']:.4f}", "-i", RAW, "-t", f"{d:.4f}",
+                "-vf", vf_for(s["zoom"]) + ",fps=60,format=yuv420p",
+                "-af", f"aresample={SR},afade=t=in:d={fade},afade=t=out:st={d - fade:.4f}:d={fade}",
+                "-c:v", "libx264", "-preset", "veryfast" if PREVIEW else "fast", "-crf", "15",
+                "-c:a", "pcm_s16le", "-ar", str(SR), "-ac", "2", p])
+    base = os.path.join(WORK, "base.mkv")
+    sh(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", base])
+    return base
+
+# --------------------------------------------------------------------------
+# 3. GRAPHICS
+# --------------------------------------------------------------------------
+def font(sz, w=900):
+    return ImageFont.truetype(os.path.join(FONTS, f"M{w}.woff"), sz)
+
+WHITE, YEL, GRN, RED = (255, 255, 255), (255, 226, 0), (57, 255, 58), (235, 28, 28)
+GOLD, NAVY = (247, 186, 24), (22, 30, 74)
+
+
+def shadowed(layer, blur=7, off=(0, 5), alpha=190):
+    a = layer.split()[3]
+    sh_ = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    sh_.putalpha(a.point(lambda v: v * alpha // 255).filter(ImageFilter.GaussianBlur(blur)))
+    out = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    out.paste(sh_, off, sh_)
+    return Image.alpha_composite(out, layer)
+
+
+def text_img(parts, size, stroke=0, stroke_fill=(0, 0, 0), pad=24, w=900):
+    """parts: [(text, colour), ...] on one line, with a soft drop shadow."""
+    f = font(size, w)
+    widths = [f.getlength(t) for t, _ in parts]
+    tw = int(sum(widths)); asc, desc = f.getmetrics()
+    im = Image.new("RGBA", (tw + pad * 2 + stroke * 2, asc + desc + pad * 2 + stroke * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im); x = pad + stroke
+    for (t, c), wd in zip(parts, widths):
+        d.text((x, pad + stroke), t, font=f, fill=c, stroke_width=stroke, stroke_fill=stroke_fill)
+        x += wd
+    return shadowed(im)
+
+
+def pill(parts, size, bg, pad=(30, 14), radius=None, border=None):
+    f = font(size)
+    widths = [f.getlength(t) for t, _ in parts]
+    asc, desc = f.getmetrics()
+    bw, bh = int(sum(widths)) + pad[0] * 2, asc + desc + pad[1] * 2 - 6
+    im = Image.new("RGBA", (bw + 30, bh + 30), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((15, 15, 15 + bw, 15 + bh), radius=radius or bh // 2, fill=bg,
+                        outline=border, width=4 if border else 0)
+    x = 15 + pad[0]
+    for (t, c), wd in zip(parts, widths):
+        d.text((x, 15 + pad[1] - 4), t, font=f, fill=c); x += wd
+    return shadowed(im, blur=6, off=(0, 4), alpha=150)
+
+
+def char_badge(key, d=400):
+    name, (c1, c2) = CHARS[key]
+    S = d * 2
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    photo = None
+    for ext in ("png", "jpg", "jpeg", "webp"):
+        p = os.path.join(HERE, "assets", "chars", f"{key}.{ext}")
+        if os.path.exists(p): photo = Image.open(p).convert("RGBA"); break
+    ring = int(S * 0.045)
+    mask = Image.new("L", (S, S), 0); ImageDraw.Draw(mask).ellipse((ring, ring, S - ring, S - ring), fill=255)
+    if photo:
+        pw, ph = photo.size; s = min(pw, ph)
+        photo = photo.crop(((pw - s) // 2, max(0, (ph - s) // 4), (pw - s) // 2 + s, max(0, (ph - s) // 4) + s))
+        fill = photo.resize((S, S), Image.LANCZOS)
+    else:
+        g = np.linspace(0, 1, S)[:, None]
+        arr = np.zeros((S, S, 4), np.uint8)
+        for i in range(3): arr[..., i] = (c1[i] * (1 - g) + c2[i] * g).astype(np.uint8)
+        arr[..., 3] = 255
+        fill = Image.fromarray(arr, "RGBA")
+        dd = ImageDraw.Draw(fill)
+        words = name.split(" ")
+        fs = int(S * (0.2 if max(len(w) for w in words) <= 6 else 0.15))
+        f = font(fs)
+        lines = words if len(words) > 1 else [name]
+        lh = f.getmetrics()[0] + f.getmetrics()[1]
+        y0 = S / 2 - lh * len(lines) / 2
+        for i, ln in enumerate(lines):
+            dd.text((S / 2, y0 + i * lh), ln, font=f, fill=WHITE, anchor="mt",
+                    stroke_width=int(S * 0.012), stroke_fill=(0, 0, 0, 120))
+    im.paste(fill, (0, 0), mask)
+    ImageDraw.Draw(im).ellipse((ring // 2, ring // 2, S - ring // 2, S - ring // 2), outline=WHITE, width=ring)
+    im = im.resize((d, d), Image.LANCZOS)
+    pad = 30; out = Image.new("RGBA", (d + pad * 2, d + pad * 2), (0, 0, 0, 0)); out.paste(im, (pad, pad), im)
+    return shadowed(out, blur=10, off=(0, 8), alpha=170)
+
+
+def scale_img(im, s):
+    if s <= 0.01: return None
+    if abs(s - 1) < 1e-3: return im
+    return im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.BILINEAR)
+
+
+def pop(t, t0, dur=0.22):
+    """0 -> 1.12 -> 1 overshoot pop; returns scale."""
+    if t < t0: return 0.0
+    u = (t - t0) / dur
+    if u >= 1: return 1.0
+    return math.sin(u * math.pi * 0.5) * 1.12 if u < 0.7 else 1.12 - 0.12 * (u - 0.7) / 0.3
+
+
+def ease(u): u = min(max(u, 0), 1); return 1 - (1 - u) ** 3
+
+
+class Canvas:
+    def __init__(self): self.im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    def put(self, img, cx, cy, s=1.0):
+        img = scale_img(img, s)
+        if img is None: return
+        self.im.paste(img, (int(cx - img.width / 2), int(cy - img.height / 2)), img)
+
+
+# timeline in OUTPUT seconds
+R = []
+for r in ROUNDS:
+    R.append(dict(r, ann=o(r["ann"]), reveal=o(r["reveal"]), sold=o(r["sold"]),
+                  bids=[(o(t), v) for t, v in r["bids"]], out=o(r["out"]) if r["out"] else None))
+FINAL = o(FINAL_AT)
+WARN = (o(PURSE_WARN[0]), o(PURSE_WARN[1]))
+FLY_DELAY, FLY_DUR = 1.0, 0.4
+
+# assets
+A = {}
+A["title"] = text_img([("TMKOC ", WHITE), ("AUCTION", YEL)], 84)
+A["sub"] = text_img([("$12 PURSE EACH", GRN)], 46)
+for r in ROUNDS:
+    A[f"round{r['n']}"] = text_img([(f"CHARACTER {r['n']} OF 5", GRN)], 50)
+    A[f"big_{r['key']}"] = char_badge(r["key"], 370)
+    A[f"small_{r['key']}"] = char_badge(r["key"], 150)
+    A[f"name_{r['key']}"] = pill([(CHARS[r["key"]][0], NAVY)], 44, GOLD, border=WHITE)
+    A[f"sold_{r['n']}"] = pill([("SOLD TO ", NAVY), (PLAYERS[r["buyer"]]["name"], (170, 0, 0)),
+                                (f"  ${r['price']}", NAVY)], 58, GOLD, pad=(40, 22), radius=24, border=WHITE)
+A["final"] = text_img([("FINAL TEAMS", GRN)], 50)
+A["q1"] = text_img([("WHO WON THE ", WHITE), ("AUCTION?", YEL)], 66)
+A["q2"] = text_img([("COMMENT BELOW", GRN)], 50)
+A["warn1"] = text_img([("MAINTAIN THE PURSE!", RED)], 76, stroke=6, stroke_fill=WHITE)
+A["warn2"] = text_img([("VISHAL HAS ONLY ", WHITE), ("$3", YEL), (" LEFT", WHITE)], 50)
+A["out"] = text_img([("I'M OUT", RED)], 64, stroke=5, stroke_fill=WHITE)
+_cache = {}
+def cached(key, fn):
+    if key not in _cache: _cache[key] = fn()
+    return _cache[key]
+
+
+def purse_at(p, t):
+    left = PURSE
+    for r in R:
+        if r["buyer"] == p and t >= r["sold"] + FLY_DELAY + FLY_DUR: left -= r["price"]
+    return left
+
+
+def draw(t):
+    c = Canvas()
+    z = in_zoom(t)
+    c.put(A["title"], W / 2, 108)
+    if z:   # punch-ins stay clean: title + context caption only
+        if WARN[0] <= t < WARN[1]:
+            c.put(A["warn1"], W / 2, 1420, pop(t, WARN[0] + 0.05))
+            c.put(A["warn2"], W / 2, 1535, pop(t, WARN[0] + 0.35))
+        return c
+    # round line
+    cur = None
+    for r in R:
+        if t >= r["ann"]: cur = r
+    if t >= FINAL: c.put(A["final"], W / 2, 192, pop(t, FINAL))
+    elif cur: c.put(A[f"round{cur['n']}"], W / 2, 192, pop(t, cur["ann"]))
+    else: c.put(A["sub"], W / 2, 192)
+    # name tags with live purse
+    for k, p in PLAYERS.items():
+        left = purse_at(k, t)
+        col = RED if left <= 3 and k == "vishal" and WARN[0] - 3 < t < WARN[1] + 4 else GRN
+        tag = cached(("tag", k, left, col), lambda: pill([(p["name"] + "  ", WHITE), (f"${left}", col)], 36, (12, 16, 40, 205)))
+        changed = [r["sold"] + FLY_DELAY + FLY_DUR for r in R if r["buyer"] == k]
+        tp = max([x for x in changed if x <= t] or [-9])
+        c.put(tag, p["x"], 272, 1.0 if t - tp > 0.25 else max(1.0, pop(t, tp)))
+    # team grids
+    for r in R:
+        land = r["sold"] + FLY_DELAY
+        if t < land: continue
+        p = PLAYERS[r["buyer"]]
+        slot = [x["n"] for x in R if x["buyer"] == r["buyer"]].index(r["n"])
+        sx, sy = p["slots"][slot], 395
+        if t < land + FLY_DUR:   # fly from centre to slot
+            u = ease((t - land) / FLY_DUR)
+            x = W / 2 + (sx - W / 2) * u; y = 1255 + (sy - 1255) * u
+            c.put(A[f"big_{r['key']}"], x, y, 1 - (1 - 150 / 370) * u)
+        else:
+            c.put(A[f"small_{r['key']}"], sx, sy)
+            price = cached(("price", r["price"]), lambda: text_img([(f"${r['price']}", GRN)], 40))
+            c.put(price, sx, sy + 92, pop(t, land + FLY_DUR))
+    # active round centre stage
+    if cur and t < FINAL:
+        r = cur
+        land = r["sold"] + FLY_DELAY
+        if r["reveal"] <= t < land:
+            c.put(A[f"big_{r['key']}"], W / 2, 1255, pop(t, r["reveal"], 0.26))
+            c.put(A[f"name_{r['key']}"], W / 2, 1478, pop(t, r["reveal"] + 0.12))
+        if t >= r["sold"] and t < land + 0.6:
+            c.put(A[f"sold_{r['n']}"], W / 2, 1615, pop(t, r["sold"], 0.2))
+        elif r["reveal"] <= t < r["sold"]:
+            live = [v for bt, v in r["bids"] if bt <= t]
+            if live:
+                bt = max(b for b, v in r["bids"] if b <= t)
+                big = cached(("bid", live[-1]), lambda: text_img([(f"${live[-1]}", GRN)], 150, stroke=5))
+                c.put(big, W / 2, 1640, pop(t, bt, 0.16))
+            if r["out"] and r["out"] <= t < r["out"] + 1.3 and r["out"] < r["sold"]:
+                c.put(A["out"], W / 2, 1780, pop(t, r["out"]))
+    if t >= FINAL + 0.6:
+        c.put(A["q1"], W / 2, 1300, pop(t, FINAL + 0.6))
+        c.put(A["q2"], W / 2, 1400, pop(t, FINAL + 1.0))
+    return c
+
+
+def render_overlay_to(proc):
+    n = int(DUR * OFPS) + 1
+    for i in range(n):
+        proc.stdin.write(draw(i / OFPS).im.tobytes())
+    proc.stdin.close()
+
+# --------------------------------------------------------------------------
+# 4. SFX
+# --------------------------------------------------------------------------
+def env(n, a=0.002, d=0.2):
+    t = np.arange(n) / SR
+    return np.minimum(t / a, 1) * np.exp(-t / d)
+
+
+def sfx_pop():
+    n = int(SR * 0.12); t = np.arange(n) / SR
+    f = 1100 * np.exp(-t * 18) + 260
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.001, 0.04) * 0.7
+
+
+def sfx_ding():
+    n = int(SR * 1.2); t = np.arange(n) / SR
+    s = sum(a * np.sin(2 * np.pi * f * t) for f, a in [(988, 1), (1976, .45), (2964, .2), (1318, .35)])
+    return s * env(n, 0.002, 0.35) * 0.32
+
+
+def sfx_tick():
+    n = int(SR * 0.25); t = np.arange(n) / SR
+    s = np.sin(2 * np.pi * 1568 * t) * env(n, 0.001, 0.06) + np.sin(2 * np.pi * 2093 * t) * env(n, 0.001, 0.09) * (t > 0.07)
+    return s * 0.38
+
+
+def sfx_gavel():
+    out = np.zeros(int(SR * 0.7))
+    for st in (0.0, 0.2):
+        n = int(SR * 0.3); t = np.arange(n) / SR
+        h = np.sin(2 * np.pi * 95 * t) * env(n, 0.001, 0.08) + np.random.default_rng(1).normal(0, 1, n) * env(n, 0.0005, 0.012) * 0.6
+        i = int(st * SR); out[i:i + n] += h * (1 if st == 0 else 0.8)
+    return out * 0.9
+
+
+def sfx_whoosh():
+    n = int(SR * 0.45); rng = np.random.default_rng(2)
+    x = rng.normal(0, 1, n); y = np.zeros(n); a = 0.0
+    k = np.linspace(0.02, 0.35, n)
+    for i in range(n): a += k[i] * (x[i] - a); y[i] = a
+    return y * np.sin(np.linspace(0, np.pi, n)) ** 2 * 0.9
+
+
+def sfx_buzz():
+    n = int(SR * 0.45); t = np.arange(n) / SR
+    s = np.sign(np.sin(2 * np.pi * 140 * t)) * 0.5 + np.sign(np.sin(2 * np.pi * 147 * t)) * 0.5
+    return s * np.minimum(t / 0.01, 1) * np.clip((0.45 - t) / 0.05, 0, 1) * 0.16
+
+
+def sfx_tada():
+    n = int(SR * 1.4); t = np.arange(n) / SR
+    s = sum(np.sin(2 * np.pi * f * t) for f in (523, 659, 784, 1046)) / 4
+    return s * env(n, 0.01, 0.6) * 0.5
+
+
+def build_sfx(path):
+    track = np.zeros(int((DUR + 2) * SR))
+    def add(snd, at, g=1.0):
+        i = int(at * SR); track[i:i + len(snd)] += snd[:len(track) - i] * g
+    pop_, ding, tick, gavel, whoosh, buzz, tada = (sfx_pop(), sfx_ding(), sfx_tick(), sfx_gavel(),
+                                                   sfx_whoosh(), sfx_buzz(), sfx_tada())
+    for r in R:
+        add(ding, r["ann"]); add(pop_, r["reveal"]); add(whoosh, r["reveal"] - 0.12, 0.6)
+        for bt, _ in r["bids"]: add(tick, bt)
+        if r["out"] and r["out"] < r["sold"]: add(buzz, r["out"])
+        add(gavel, r["sold"]); add(whoosh, r["sold"] + FLY_DELAY - 0.05, 0.8)
+        add(pop_, r["sold"] + FLY_DELAY + FLY_DUR, 0.8)
+    add(buzz, WARN[0] + 0.05, 1.2); add(pop_, WARN[0] + 0.35)
+    for z in ZOOMS: add(whoosh, o(z[0]) - 0.05, 0.5)
+    add(tada, FINAL); add(pop_, FINAL + 0.6); add(pop_, FINAL + 1.0)
+    st = np.clip(np.stack([track, track], 1), -1, 1)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((st * 32767).astype("<i2").tobytes())
+
+# --------------------------------------------------------------------------
+def main():
+    json.dump(SEGS, open(os.path.join(WORK, "segments.json"), "w"), indent=1)
+    print(f"{len(SEGS)} segments, output {DUR:.2f}s", flush=True)
+    if "--plan" in sys.argv:
+        for r in R:
+            print(r["n"], r["key"], "ann %.2f reveal %.2f sold %.2f" % (r["ann"], r["reveal"], r["sold"]),
+                  [round(b, 2) for b, _ in r["bids"]])
+        print("final %.2f warn %.2f-%.2f" % (FINAL, *WARN), "zooms", [round(o(z[0]), 2) for z in ZOOMS])
+        return
+    if "--still" in sys.argv:       # graphics check: render overlay stills at given times
+        for ts in sys.argv[sys.argv.index("--still") + 1].split(","):
+            draw(float(ts)).im.save(os.path.join(WORK, f"ov_{ts}.png"))
+        return
+    base = render_base(); print("base done", flush=True)
+    sfx = os.path.join(WORK, "sfx.wav"); build_sfx(sfx)
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", base,
+           "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(OFPS), "-i", "-",
+           "-i", sfx, "-filter_complex",
+           "[0:v][1:v]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[v];"
+           "[0:a][2:a]amix=inputs=2:normalize=0:duration=first,"
+           "loudnorm=I=-11:TP=-1.0:LRA=9,aresample=44100[a]",
+           "-map", "[v]", "-map", "[a]", "-r", "60",
+           "-c:v", "libx264", "-preset", "veryfast" if PREVIEW else "medium", "-crf", "18",
+           "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", OUT]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    render_overlay_to(p); p.wait()
+    if p.returncode: raise SystemExit("final encode failed")
+    print("wrote", OUT, flush=True)
+
+
+if __name__ == "__main__":
+    main()
