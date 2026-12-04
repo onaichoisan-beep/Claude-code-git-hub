@@ -44,6 +44,9 @@ CHARS = {  # key: (display name, badge colours)
     "nattu":    ("NATTU KAKA", ((255, 120, 170), (190, 30, 90))),
     "abdul":    ("ABDUL", ((190, 150, 255), (100, 50, 200))),
 }
+# face crop boxes (left, top, right, bottom) in each photo's own pixels
+FACE_CROP = {"jethalal": (225, 40, 805, 620), "hathi": (85, 30, 615, 560),
+             "bagha": (100, 10, 640, 550), "abdul": (110, 50, 680, 620)}
 PLAYERS = {"ayush": {"name": "AYUSH", "x": 265, "slots": [110, 265, 420]},
            "vishal": {"name": "VISHAL", "x": 815, "slots": [660, 815, 970]}}
 PURSE = 12
@@ -233,7 +236,8 @@ def char_badge(key, d=400):
     mask = Image.new("L", (S, S), 0); ImageDraw.Draw(mask).ellipse((ring, ring, S - ring, S - ring), fill=255)
     if photo:
         pw, ph = photo.size; s = min(pw, ph)
-        photo = photo.crop(((pw - s) // 2, max(0, (ph - s) // 4), (pw - s) // 2 + s, max(0, (ph - s) // 4) + s))
+        box = FACE_CROP.get(key) or ((pw - s) // 2, max(0, (ph - s) // 4), (pw - s) // 2 + s, max(0, (ph - s) // 4) + s)
+        photo = photo.crop(box)
         fill = photo.resize((S, S), Image.LANCZOS)
     else:
         g = np.linspace(0, 1, S)[:, None]

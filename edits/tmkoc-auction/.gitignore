@@ -2,3 +2,5 @@ out/
 *.mp4
 *.mov
 *.mkv
+assets/chars/*.jpg
+assets/chars/*.png
