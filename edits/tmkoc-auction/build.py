@@ -63,7 +63,9 @@ ROUNDS = [
     dict(n=3, key="hathi", ann=54.25, reveal=57.95,
          bids=[(62.02, 1)], out=60.48, sold=64.67, buyer="ayush", price=1),
     dict(n=4, key="nattu", ann=70.4, reveal=72.82,
-         bids=[(75.96, 2), (77.97, 3), (79.13, 4), (80.9, 5)], out=82.6,
+         # checked on camera: Vishal says $2, Ayush shows 3 fingers for $3, Vishal says $4;
+         # $5 (user's call) goes on Vishal's next line at 81.65; Ayush waves out at 83.2
+         bids=[(75.96, 2, "vishal"), (77.97, 3, "ayush"), (79.13, 4, "vishal"), (81.65, 5, "vishal")], out=83.2,
          sold=84.45, buyer="vishal", price=5),
 ]
 FINAL_AT = OUTRO_AT
@@ -335,6 +337,8 @@ class Canvas:
 # timeline in OUTPUT seconds
 def bidders(r):
     other = {"ayush": "vishal", "vishal": "ayush"}
+    if all(len(b) == 3 for b in r["bids"]):
+        return [b[2] for b in r["bids"]]
     who, out = r["buyer"], []
     for _ in r["bids"]:
         out.append(who); who = other[who]
@@ -342,7 +346,7 @@ def bidders(r):
 R = []
 for r in ROUNDS:
     R.append(dict(r, ann=o(r["ann"]), reveal=o(r["reveal"]), sold=o(r["sold"]),
-                  bids=[(o(t), v, b) for (t, v), b in zip(r["bids"], bidders(r))], out=o(r["out"]) if r["out"] else None))
+                  bids=[(o(x[0]), x[1], b) for x, b in zip(r["bids"], bidders(r))], out=o(r["out"]) if r["out"] else None))
 FINAL = o(FINAL_AT)
 FLY_DELAY, FLY_DUR = 1.0, 0.4
 
@@ -371,7 +375,7 @@ A["out"] = text_img([("I'M OUT", RED)], 64, stroke=5, stroke_fill=WHITE)
 A["lead"] = {}
 A["trail"] = {}
 for _r in ROUNDS:
-    for _t, _v in _r["bids"]:
+    for _v in [x[1] for x in _r["bids"]]:
         A["lead"][_v] = pill([(f"${_v}", NAVY)], 96, (57, 255, 58), pad=(34, 10), border=WHITE)
         A["trail"][_v] = pill([(f"${_v}", (220, 220, 220))], 64, (20, 20, 30, 190), pad=(26, 8))
 _rng = np.random.default_rng(7)
@@ -631,6 +635,12 @@ def main():
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     render_overlay_to(p); p.wait()
     if p.returncode: raise SystemExit("final encode failed")
+    # AAC overshoots the limiter; a second oversampled limiter pass keeps true peak under -1 dBTP
+    tmp = OUT + ".tmp.mp4"
+    sh(["ffmpeg", "-v", "error", "-y", "-i", OUT, "-c:v", "copy", "-af",
+        "volume=-2.5dB,aresample=176400,alimiter=limit=0.6:attack=0.5:release=40:level=false,volume=1.5dB,aresample=44100",
+        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp])
+    os.replace(tmp, OUT)
     print("wrote", OUT, flush=True)
 
 
