@@ -2,6 +2,7 @@
 
 Source: Drive folder of 5 reference videos (Banter TV-style group challenge Shorts).
 Method: every cut detected at the full 60 fps, frames read at 2 fps (video 2) and 1 fps plus spot checks at full resolution (others), audio transcribed (Hindi/Hinglish/English) and loudness measured.
+Note: the transcripts were machine-made from Hinglish, so the dialogue quotes are paraphrased translations, not exact wording.
 
 | # | Title | Length | Cuts | Avg shot | Location |
 |---|---|---|---|---|---|
@@ -96,11 +97,13 @@ All are 1080×1920, 60 fps, H.264/AAC, mastered loud (−9 to −12 LUFS integra
 | 29.7–31.2 | **Black-and-white punch-in** plus 2 inserted images (GTA V / GTA VI covers next to Amitabh photos) | A visual joke on a line he says (meme insert) |
 | 31.2–41.0 | Two-shot | Player 2's picks: Amitabh, Yuvraj, Deepika, Virat |
 | 41.0–42.5 | Punch-in on player 1 | Reaction or comment |
-| 42.5–51.3 | Two-shot | Last picks (a comedian, then Salman again) |
-| 51.3–53.0 | Punch-in or reframe | — |
+| 42.5–51.3 | Two-shot | Karan's last picks: Virat Kohli, then **Samay Raina** (a comedian, an intentionally bad pick) |
+| 51.3–53.0 | Reframe | All 10 circles shown together, then the grid switches back to Pranay's 5 for the reveal |
 | 53–1:26 | Two-shot | Player 1's values revealed one by one ($34M, $540M, $54M, $170M, $500M) → `TOTAL 1.298B` → `~1.3B` |
 | 1:26–1:52 | Two-shot | Player 2's values revealed ($400M, $50M, $60M, $130M, $23M) → `TOTAL 663M`; he collapses forward laughing |
 | 1:53–1:59 | Wider; the winner stands up and dances | Both totals in green vs red; title returns; it ends on the winner gloating |
+
+**Dialogue beats (Hinglish):** "Closest to a billion dollars wins. First, I'll say Rohit Sharma" (the rules and the first pick in one line, at 0 s, with no slow intro) → "I think Hrithik Roshan has a lot of money" → "Let me take an actress too… Alia Bhatt" → the running joke "if yours goes over one billion, then you're Rajpal Yadav" (said twice, at 28 s and 40 s; the B&W meme insert lands on it) → the reveal is read out as "Rohit Sharma's net worth is… 34 million dollars", one value per line → "Pranay's total is 1.298 billion… so about 1.3 billion" → "Karan's total… 663 million" → "Let's go! Pranay winner." (Players: **Pranay** on the left in navy, **Karan** on the right in light green.)
 
 **Lessons:** a slow, talk-led format works because **the score keeps building on screen**, with every reveal adding a number. The punch-ins are only used for jokes.
 
@@ -131,6 +134,8 @@ All are 1080×1920, 60 fps, H.264/AAC, mastered loud (−9 to −12 LUFS integra
 - 1:12–1:19: a **second angle**, handheld and following them into a side room ("Isko school me bhejo wapis😭"), with someone climbing over the sofa (a funny chase).
 - It ends at 1:26 in the middle of the maroon round; the header line with no colour matches the opening frame, so the video **loops** seamlessly.
 
+**Dialogue beats:** the caller off-camera says "**Your colour is… Purple**" each round, with a pause before the colour so the text pop lands on the word. The comedy comes from arguing over the objects at the lens: "this isn't brown!" / "how is this brown?" (38–46 s, 3 items shoved into the lens at once), "Papa!… full pink" (a pink Ganesha idol), and "**What even is maroon?**" (72 s), which starts the chaotic final hunt.
+
 **Audio:** the spectrogram shows the same **tonal reveal sound effect** at several colour calls (clearly at ~2.5 s, ~16 s, ~35 s, ~64 s), plus long broadband bursts on the running and VFX sections (crowd noise and whooshes). There's no music bed.
 
 ---
@@ -151,6 +156,15 @@ All are 1080×1920, 60 fps, H.264/AAC, mastered loud (−9 to −12 LUFS integra
 
 **Cut list highlights:** 12.9 s math-overlay gag → 17.6–19.4 s B&W cutaway → 22.1–23.6 s **B&W punch-in plus yellow italic caption "Khudaki bezati khud kar deta hoon"** (self-roast) → 27.2 s B&W insert → 47 s **purple swirl/warp transition** into a party-clip meme (48 s) → back. It ends 1:40 on the winner's celebration, then a **1 s Banter TV logo sting** on a blurred background.
 
+**Dialogue beats and how the edit handles them:**
+- A: "A.R. Rahman", "Arijit Singh". Then: "I was going to say **Arshdeep Singh**" (a cricketer, not a musician) → the photo of him in his India jersey pops up in the top half (7 s). **Every wrong answer gets its photo shown**; that's the joke.
+- J: "Jagjit Singh", "Jogi", then someone says "**Jack Dorsey**", so the circle gets a **red ring** (wrong) plus the math-equation overlay → "Jack Dorsey is Twitter's founder!" → a B&W self-roast punch-in: "Khudki bezati khud kar deta hoon" (I roast myself).
+- K: "Kumar Sanu", "KK". D: "Divine", "Dino James", "DJ…" (the purple swirl into a party-clip insert).
+- Y: "Yashraj Mukhate" said twice → "the *other* Yashraj" (the label reads "Yashraj (rapper)").
+- M: "Mukesh?" "Ugh, he's the tobacco-ad guy" → "M ????" on a punch-in → "**Mika Singh**".
+- G: "Guru Randhawa", "G-Eazy". F: "Farhan Akhtar", "Falguni Pathak".
+- L (final): "**Lil Pump**" → the group chants "Gucci Gang, Gucci Gang" → confetti and "TANISHQ WINS".
+
 **Lessons:** the sit-down/stand-up mechanic and hearts make the state of the game readable without any explanation.
 
 ---
@@ -170,7 +184,9 @@ All are 1080×1920, 60 fps, H.264/AAC, mastered loud (−9 to −12 LUFS integra
 - One **colour-flash gag**: 55 s, the whole frame is tinted neon yellow-green on a reaction.
 - A loading-spinner icon (18 s) over a player who's "buffering" while he thinks.
 
-**Structure:** title and set-up (0–3 s) → clue round 1 with punch-ins on every speaker (3–41 s) → `GUESS THE IMPOSTER` accusations, pointing at each other (42–48 s) → a second discussion (48–1:13) → `FINAL VOTE` and countdown → everyone points (1:18–1:22) → **reveal**: the character's face is composited **over the impostor's head** (1:24), the impostor jumps up celebrating, and the others grab him (1:26–1:31) → the last frame is the "word" character's face over the other player.
+**Structure:** title and set-up (0–3 s) → clue round 1 with punch-ins on every speaker (3–41 s) → `GUESS THE IMPOSTER` accusations, pointing at each other (42–48 s) → a second discussion (48–1:13) → `FINAL VOTE` and countdown → everyone points (1:18–1:22) → **reveal**: the "word" character's face is composited over the white-shirt player (1:24); he jumps up and the others grab him (1:26–1:31) → the last frame (1:32) puts the "impostor" character's face (the old man from the intro card) over the black-shirt player.
+
+**Dialogue beats (the clues, as spoken):** "Specs!" → "Dad jokes!" → "Teaching!" → "**Yellow?**" (the odd one out, which gets suspicious looks) → "Committee member" → "Scooter kidnap" → "**Kanjoos**" (stingy) → "Father figure". The secret word was a famous sitcom character, and the impostor's character is named at the end ("Champak Chacha"). **Each clue gets either a big white caption in the headroom or a matching scene from the show as an insert**, so viewers who know the show get each reference instantly. The vote is a fast countdown: "Final vote: 3, 2, 1!"
 
 **Lessons:** for a talk-heavy game, **punch-ins on every line** keep the energy up. The visual references (show clips) do the explaining so the viewer gets each clue.
 
