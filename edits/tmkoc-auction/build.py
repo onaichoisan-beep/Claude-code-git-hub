@@ -26,11 +26,12 @@ SR = 44100
 # --------------------------------------------------------------------------
 # 1. EDIT DECISIONS (all times are SOURCE seconds)
 # --------------------------------------------------------------------------
-START, END = 2.85, 142.15
+START, END = 2.85, 144.3
 MIN_SIL, KEEP_PRE, KEEP_POST = 0.55, 0.16, 0.14   # silence compression
 # protect these ranges from silence cuts (tension beats / reactions)
 PROTECT = [(19.3, 25.6), (32.4, 35.0), (43.9, 47.9), (64.5, 67.6), (85.0, 88.6),
-           (103.2, 106.0), (113.6, 116.4), (124.9, 129.9)]
+           (103.2, 106.0), (113.6, 116.4), (124.9, 129.9),
+           (139.6, 144.3)]
 # punch-ins: (src_in, src_out, zoom, centre_x, centre_y) in 1080x1920 frame coords
 ZOOMS = [(32.55, 34.9, 1.75, 735, 760, "color"),     # Vishal hands-on-head after "Bagha?"
          (46.35, 47.75, 1.75, 735, 760, "color"),     # Vishal laughing "I want it bro"
@@ -69,6 +70,11 @@ ROUNDS = [
 ]
 PURSE_WARN = (114.75, 116.35)     # "maintain the purse" caption window (source)
 FINAL_AT = 130.4                   # end card starts
+WIN_AT = 140.48                    # "Ayush wins" is said
+WINNER = "ayush"
+# who dropped out each round (the other player made the last bid)
+OUT_BY = {1: "vishal", 3: "vishal", 4: "ayush", 5: "vishal"}
+CHEST = {"ayush": (270, 905), "vishal": (790, 955)}   # bid bubble anchor per player
 
 # --------------------------------------------------------------------------
 def sh(cmd):
@@ -288,12 +294,19 @@ class Canvas:
 
 
 # timeline in OUTPUT seconds
+def bidders(r):
+    other = {"ayush": "vishal", "vishal": "ayush"}
+    who, out = r["buyer"], []
+    for _ in r["bids"]:
+        out.append(who); who = other[who]
+    return out[::-1]
 R = []
 for r in ROUNDS:
     R.append(dict(r, ann=o(r["ann"]), reveal=o(r["reveal"]), sold=o(r["sold"]),
-                  bids=[(o(t), v) for t, v in r["bids"]], out=o(r["out"]) if r["out"] else None))
+                  bids=[(o(t), v, b) for (t, v), b in zip(r["bids"], bidders(r))], out=o(r["out"]) if r["out"] else None))
 FINAL = o(FINAL_AT)
 WARN = (o(PURSE_WARN[0]), o(PURSE_WARN[1]))
+WIN = o(WIN_AT)
 FLY_DELAY, FLY_DUR = 1.0, 0.4
 
 # assets
@@ -308,11 +321,23 @@ for r in ROUNDS:
     A[f"sold_{r['n']}"] = pill([("SOLD TO ", NAVY), (PLAYERS[r["buyer"]]["name"], (170, 0, 0)),
                                 (f"  ${r['price']}", NAVY)], 58, GOLD, pad=(40, 22), radius=24, border=WHITE)
 A["final"] = text_img([("FINAL TEAMS", GRN)], 50)
-A["q1"] = text_img([("WHO WON THE ", WHITE), ("AUCTION?", YEL)], 66)
-A["q2"] = text_img([("COMMENT BELOW", GRN)], 50)
+A["win"] = pill([(PLAYERS[WINNER]["name"] + " WINS!", NAVY)], 80, GOLD,
+               pad=(46, 26), radius=28, border=WHITE)
+A["winsub"] = text_img([("3 CHARACTERS VS 2", WHITE)], 46)
 A["warn1"] = text_img([("MAINTAIN THE PURSE!", RED)], 76, stroke=6, stroke_fill=WHITE)
 A["warn2"] = text_img([("VISHAL HAS ONLY ", WHITE), ("$3", YEL), (" LEFT", WHITE)], 50)
 A["out"] = text_img([("I'M OUT", RED)], 64, stroke=5, stroke_fill=WHITE)
+A["lead"] = {}
+A["trail"] = {}
+for _r in ROUNDS:
+    for _t, _v in _r["bids"]:
+        A["lead"][_v] = pill([(f"${_v}", NAVY)], 96, (57, 255, 58), pad=(34, 10), border=WHITE)
+        A["trail"][_v] = pill([(f"${_v}", (220, 220, 220))], 64, (20, 20, 30, 190), pad=(26, 8))
+_rng = np.random.default_rng(7)
+CONF = [dict(x=_rng.uniform(0, W), vy=_rng.uniform(380, 700), vx=_rng.uniform(-60, 60), d=_rng.uniform(0, 0.5),
+             sz=_rng.uniform(10, 20), c=tuple(int(v) for v in _rng.choice(
+                 [(255, 226, 0), (57, 255, 58), (235, 28, 28), (90, 200, 255), (255, 255, 255), (255, 120, 170)])),
+             spin=_rng.uniform(4, 9)) for _ in range(160)]
 _cache = {}
 def cached(key, fn):
     if key not in _cache: _cache[key] = fn()
@@ -346,7 +371,10 @@ def draw(t):
     for k, p in PLAYERS.items():
         left = purse_at(k, t)
         col = RED if left <= 3 and k == "vishal" and WARN[0] - 3 < t < WARN[1] + 4 else GRN
-        tag = cached(("tag", k, left, col), lambda: pill([(p["name"] + "  ", WHITE), (f"${left}", col)], 36, (12, 16, 40, 205)))
+        won = k == WINNER and t >= WIN
+        tag = cached(("tag", k, left, col, won), lambda: pill([(p["name"] + "  ", NAVY if won else WHITE),
+                     (f"${left}", NAVY if won else col)], 36, GOLD if won else (12, 16, 40, 205),
+                     border=WHITE if won else None))
         changed = [r["sold"] + FLY_DELAY + FLY_DUR for r in R if r["buyer"] == k]
         tp = max([x for x in changed if x <= t] or [-9])
         c.put(tag, p["x"], 272, 1.0 if t - tp > 0.25 else max(1.0, pop(t, tp)))
@@ -375,16 +403,29 @@ def draw(t):
         if t >= r["sold"] and t < land + 0.6:
             c.put(A[f"sold_{r['n']}"], W / 2, 1615, pop(t, r["sold"], 0.2))
         elif r["reveal"] <= t < r["sold"]:
-            live = [v for bt, v in r["bids"] if bt <= t]
-            if live:
-                bt = max(b for b, v in r["bids"] if b <= t)
-                big = cached(("bid", live[-1]), lambda: text_img([(f"${live[-1]}", GRN)], 150, stroke=5))
-                c.put(big, W / 2, 1640, pop(t, bt, 0.16))
-            if r["out"] and r["out"] <= t < r["out"] + 1.3 and r["out"] < r["sold"]:
-                c.put(A["out"], W / 2, 1780, pop(t, r["out"]))
-    if t >= FINAL + 0.6:
-        c.put(A["q1"], W / 2, 1300, pop(t, FINAL + 0.6))
-        c.put(A["q2"], W / 2, 1400, pop(t, FINAL + 1.0))
+            made = [(bt, v, who) for bt, v, who in r["bids"] if bt <= t]
+            last = {}
+            for bt, v, who in made: last[who] = (bt, v)
+            top = made[-1][2] if made else None
+            for who, (bt, v) in last.items():
+                x, y = CHEST[who]
+                if who == top: c.put(A["lead"][v], x, y, pop(t, bt, 0.18))
+                else: c.put(A["trail"][v], x, y + 10)
+            if r["out"] and r["out"] <= t < r["sold"] and r["n"] in OUT_BY:
+                x, y = CHEST[OUT_BY[r["n"]]]
+                c.put(A["out"], x, y + 105, pop(t, r["out"]))
+    if t >= WIN:
+        c.put(A["win"], W / 2, 1320, pop(t, WIN, 0.28))
+        c.put(A["winsub"], W / 2, 1450, pop(t, WIN + 0.35))
+        d = ImageDraw.Draw(c.im); u = t - WIN
+        for p_ in CONF:
+            tt = u - p_["d"]
+            if tt < 0: continue
+            x = p_["x"] + p_["vx"] * tt + 18 * math.sin(tt * p_["spin"])
+            y = -30 + p_["vy"] * tt
+            if y > H + 30: continue
+            w_ = p_["sz"] * abs(math.cos(tt * p_["spin"])) + 3
+            d.rectangle((x - w_ / 2, y - p_["sz"] / 3, x + w_ / 2, y + p_["sz"] / 3), fill=p_["c"])
     return c
 
 
@@ -457,13 +498,13 @@ def build_sfx(path):
                                                    sfx_whoosh(), sfx_buzz(), sfx_tada())
     for r in R:
         add(ding, r["ann"]); add(pop_, r["reveal"]); add(whoosh, r["reveal"] - 0.12, 0.6)
-        for bt, _ in r["bids"]: add(tick, bt)
+        for bt, _, _ in r["bids"]: add(tick, bt)
         if r["out"] and r["out"] < r["sold"]: add(buzz, r["out"])
         add(gavel, r["sold"]); add(whoosh, r["sold"] + FLY_DELAY - 0.05, 0.8)
         add(pop_, r["sold"] + FLY_DELAY + FLY_DUR, 0.8)
     add(buzz, WARN[0] + 0.05, 1.2); add(pop_, WARN[0] + 0.35)
     for z in ZOOMS: add(whoosh, o(z[0]) - 0.05, 0.5)
-    add(tada, FINAL); add(pop_, FINAL + 0.6); add(pop_, FINAL + 1.0)
+    add(ding, FINAL, 0.8); add(tada, WIN); add(gavel, WIN, 0.7); add(pop_, WIN + 0.35)
     st = np.clip(np.stack([track, track], 1), -1, 1)
     with wave.open(path, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
@@ -476,7 +517,7 @@ def main():
     if "--plan" in sys.argv:
         for r in R:
             print(r["n"], r["key"], "ann %.2f reveal %.2f sold %.2f" % (r["ann"], r["reveal"], r["sold"]),
-                  [round(b, 2) for b, _ in r["bids"]])
+                  [(round(b, 2), v, w) for b, v, w in r["bids"]])
         print("final %.2f warn %.2f-%.2f" % (FINAL, *WARN), "zooms", [round(o(z[0]), 2) for z in ZOOMS])
         return
     if "--still" in sys.argv:       # graphics check: render overlay stills at given times
