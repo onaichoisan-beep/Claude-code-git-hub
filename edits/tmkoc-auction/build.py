@@ -26,21 +26,17 @@ SR = 44100
 # --------------------------------------------------------------------------
 # 1. EDIT DECISIONS (all times are SOURCE seconds)
 # --------------------------------------------------------------------------
-START, END = 2.85, 144.3
+START, END = 2.85, 89.55
+OUTRO_AT = 85.55      # after "Ok, sold" -> mute + dim (cuts the "...for $4" line), final-teams card
 MIN_SIL, KEEP_PRE, KEEP_POST = 0.55, 0.16, 0.14   # silence compression
 # protect these ranges from silence cuts (tension beats / reactions)
-PROTECT = [(19.3, 25.6), (32.4, 35.0), (43.9, 47.9), (64.5, 67.6), (85.0, 88.6),
-           (103.2, 106.0), (113.6, 116.4), (124.9, 129.9),
-           (139.6, 144.3)]
+PROTECT = [(19.3, 25.6), (32.4, 35.0), (43.9, 47.9), (64.5, 67.6), (79.0, 89.6)]
 # punch-ins: (src_in, src_out, zoom, centre_x, centre_y) in 1080x1920 frame coords
 # punch-ins: (src_in, src_out, zoom, cx, cy, look, caption, sfx)
-ZOOMS = [(32.55, 34.9, 1.75, 735, 760, "color", "BAGHA?! \U0001F62D", "scratch"),        # Vishal hands on head
-         (46.35, 47.75, 1.75, 735, 760, "color", "BAGHA TOH MERA HAI \U0001F624", "laugh"),
-         (58.55, 60.45, 1.7, 790, 740, "color", "HATHI BHAI? NA BHAI NA \U0001F645", "scratch"),
-         (65.95, 67.55, 1.6, 250, 720, "color", "$1 MEIN DR. HATHI \U0001F60E", "laugh"),
-         (114.75, 116.35, 1.6, 735, 790, "color", None, "crowd_wow"),                        # maintain the purse
-         (125.0, 126.85, 1.75, 735, 760, "bw", "PURSE KHATAM \U0001F480", "sad_trombone"),
-         (129.2, 131.2, 1.55, 250, 720, "color", "MERI TEAM LOADED HAI \U0001F525", "airhorn_short")]
+ZOOMS = [(32.55, 34.9, 1.75, 735, 760, "color", "BAGHA?! \U0001F62D", "bruh"),          # Ayush, hands on head
+         (46.35, 47.75, 1.75, 735, 760, "color", "BAGHA GAYA HAATH SE \U0001F62D", "sad_trombone"),
+         (58.55, 60.45, 1.7, 790, 740, "color", "KOI BOLI NAHI? \U0001F997", "cricket"),
+         (65.95, 67.55, 1.6, 250, 720, "color", "$1 MEIN DR. HATHI?! \U0001F602", "giggle")]
 
 CHARS = {  # key: (display name, badge colours)
     "jethalal": ("JETHALAL", ((255, 176, 32), (214, 92, 0))),
@@ -52,9 +48,10 @@ CHARS = {  # key: (display name, badge colours)
 # face crop boxes (left, top, right, bottom) in each photo's own pixels
 FACE_CROP = {"jethalal": (225, 40, 805, 620), "hathi": (85, 30, 615, 560),
              "bagha": (100, 10, 640, 550), "abdul": (110, 50, 680, 620), "nattu": (90, 0, 590, 500)}
-PLAYERS = {"ayush": {"name": "AYUSH", "x": 265, "slots": [110, 265, 420]},
-           "vishal": {"name": "VISHAL", "x": 815, "slots": [660, 815, 970]}}
-PURSE = 12
+# Vishal = LEFT (white shirt), Ayush = RIGHT (blue jersey)
+PLAYERS = {"vishal": {"name": "VISHAL", "x": 265, "slots": [110, 265, 420]},
+           "ayush": {"name": "AYUSH", "x": 815, "slots": [660, 815, 970]}}
+PURSE = 10
 # rounds: announce, name reveal, bids, sold time, buyer, price
 ROUNDS = [
     dict(n=1, key="jethalal", ann=2.9, reveal=5.85,
@@ -66,19 +63,13 @@ ROUNDS = [
     dict(n=3, key="hathi", ann=54.25, reveal=57.95,
          bids=[(62.02, 1)], out=60.48, sold=64.67, buyer="ayush", price=1),
     dict(n=4, key="nattu", ann=70.4, reveal=72.82,
-         bids=[(75.96, 2), (77.97, 3), (79.13, 4)], out=80.58,
-         sold=85.25, buyer="vishal", price=4),
-    dict(n=5, key="abdul", ann=90.09, reveal=103.45,
-         bids=[(107.11, 1), (108.6, 2), (109.86, 3), (111.06, 5), (113.78, 6)], out=126.9,
-         sold=128.0, buyer="ayush", price=6),
+         bids=[(75.96, 2), (77.97, 3), (79.13, 4), (80.9, 5)], out=82.6,
+         sold=84.45, buyer="vishal", price=5),
 ]
-PURSE_WARN = (114.75, 116.35)     # "maintain the purse" caption window (source)
-FINAL_AT = 130.4                   # end card starts
-WIN_AT = 140.48                    # "Ayush wins" is said
-WINNER = "ayush"
+FINAL_AT = OUTRO_AT
 # who dropped out each round (the other player made the last bid)
-OUT_BY = {1: "vishal", 3: "vishal", 4: "ayush", 5: "vishal"}
-CHEST = {"ayush": (270, 905), "vishal": (790, 955)}   # bid bubble anchor per player
+OUT_BY = {1: "vishal", 3: "vishal", 4: "ayush"}
+CHEST = {"vishal": (270, 905), "ayush": (790, 955)}   # bid bubble anchor per player
 
 # --------------------------------------------------------------------------
 def sh(cmd):
@@ -118,7 +109,7 @@ def plan():
         t = max(t, b)
     keep.append([t, END])
     # split by zoom boundaries
-    bounds = sorted({z[0] for z in ZOOMS} | {z[1] for z in ZOOMS})
+    bounds = sorted({z[0] for z in ZOOMS} | {z[1] for z in ZOOMS} | {OUTRO_AT})
     segs = []
     for a, b in keep:
         pts = [a] + [x for x in bounds if a < x < b] + [b]
@@ -126,7 +117,7 @@ def plan():
             if pts[i + 1] - pts[i] < 1 / 60: continue
             mid = (pts[i] + pts[i + 1]) / 2
             z = next((zz for zz in ZOOMS if zz[0] <= mid < zz[1]), None)
-            segs.append(dict(a=pts[i], b=pts[i + 1], zoom=z))
+            segs.append(dict(a=pts[i], b=pts[i + 1], zoom=z, outro=mid >= OUTRO_AT))
     # quantise to frames and assign output times
     t = 0.0
     for s in segs:
@@ -172,15 +163,15 @@ def render_base():
     lst = os.path.join(WORK, "segs.txt")
     with open(lst, "w") as L:
         for i, s in enumerate(SEGS):
-            zk = s["zoom"][5] + str(s["zoom"][2]) if s["zoom"] else "w"
+            zk = s["zoom"][5] + str(s["zoom"][2]) if s["zoom"] else ("outro" if s["outro"] else "w")
             p = os.path.join(WORK, f"seg_{s['a']:.4f}_{s['b']:.4f}_{zk}.mkv")
             L.write(f"file '{p}'\n")
             if os.path.exists(p) and not os.environ.get("FORCE"): continue
             d = s["b"] - s["a"]
             fade = min(0.012, d / 4)
             sh(["ffmpeg", "-v", "error", "-y", "-ss", f"{s['a']:.4f}", "-i", RAW, "-t", f"{d:.4f}",
-                "-vf", vf_for(s["zoom"]) + ",fps=60,format=yuv420p",
-                "-af", f"aresample={SR},afade=t=in:d={fade},afade=t=out:st={d - fade:.4f}:d={fade}",
+                "-vf", vf_for(s["zoom"]) + (",eq=brightness=-0.10:saturation=0.35,gblur=sigma=14" if s["outro"] else "") + ",fps=60,format=yuv420p",
+                "-af", f"aresample={SR},afade=t=in:d={fade},afade=t=out:st={d - fade:.4f}:d={fade}" + (",volume=0" if s["outro"] else ""),
                 "-c:v", "libx264", "-preset", "veryfast" if PREVIEW else "fast", "-crf", "15",
                 "-c:a", "pcm_s16le", "-ar", str(SR), "-ac", "2", p])
     base = os.path.join(WORK, "base.mkv")
@@ -353,27 +344,29 @@ for r in ROUNDS:
     R.append(dict(r, ann=o(r["ann"]), reveal=o(r["reveal"]), sold=o(r["sold"]),
                   bids=[(o(t), v, b) for (t, v), b in zip(r["bids"], bidders(r))], out=o(r["out"]) if r["out"] else None))
 FINAL = o(FINAL_AT)
-WARN = (o(PURSE_WARN[0]), o(PURSE_WARN[1]))
-WIN = o(WIN_AT)
 FLY_DELAY, FLY_DUR = 1.0, 0.4
 
 # assets
 A = {}
 A["title"] = text_img([("TMKOC ", WHITE), ("AUCTION", YEL)], 84)
-A["sub"] = text_img([("$12 PURSE EACH", GRN)], 46)
+A["sub"] = text_img([(f"${PURSE} PURSE EACH", GRN)], 46)
+A["hook"] = caption_img("WHO BUILDS THE BETTER TEAM? \U0001F914", 70)
+A["cta"] = caption_img("WHO HAS THE BETTER TEAM? \U0001F447", 64)
 for r in ROUNDS:
-    A[f"round{r['n']}"] = text_img([(f"CHARACTER {r['n']} OF 5", GRN)], 50)
+    A[f"round{r['n']}"] = text_img([(f"CHARACTER {r['n']} OF {len(ROUNDS)}", GRN)], 50)
+    A[f"mid_{r['key']}"] = char_badge(r["key"], 230)
     A[f"big_{r['key']}"] = char_badge(r["key"], 370)
     A[f"small_{r['key']}"] = char_badge(r["key"], 150)
     A[f"name_{r['key']}"] = pill([(CHARS[r["key"]][0], NAVY)], 44, GOLD, border=WHITE)
     A[f"sold_{r['n']}"] = pill([("SOLD TO ", NAVY), (PLAYERS[r["buyer"]]["name"], (170, 0, 0)),
                                 (f"  ${r['price']}", NAVY)], 58, GOLD, pad=(40, 22), radius=24, border=WHITE)
 A["final"] = text_img([("FINAL TEAMS", GRN)], 50)
-A["win"] = pill([(PLAYERS[WINNER]["name"] + " WINS!", NAVY)], 80, GOLD,
-               pad=(46, 26), radius=28, border=WHITE)
-A["winsub"] = text_img([("3 CHARACTERS VS 2", WHITE)], 46)
-A["warn1"] = text_img([("MAINTAIN THE PURSE!", RED)], 76, stroke=6, stroke_fill=WHITE)
-A["warn2"] = text_img([("VISHAL HAS ONLY ", WHITE), ("$3", YEL), (" LEFT", WHITE)], 50)
+A["finalbig"] = text_img([("FINAL ", WHITE), ("TEAMS", YEL)], 104, stroke=6)
+for _k, _p in PLAYERS.items():
+    _left = PURSE - sum(r["price"] for r in ROUNDS if r["buyer"] == _k)
+    A[f"fname_{_k}"] = pill([(_p["name"], NAVY)], 56, GOLD, border=WHITE)
+    A[f"fleft_{_k}"] = text_img([("LEFT: ", WHITE), (f"${_left}", RED if _left == 0 else GRN)], 54, stroke=4)
+    A[f"fdead_{_k}"] = caption_img("BUDGET ZERO \U0001F480" if _left == 0 else "STILL RICH \U0001F60E", 50)
 A["out"] = text_img([("I'M OUT", RED)], 64, stroke=5, stroke_fill=WHITE)
 A["lead"] = {}
 A["trail"] = {}
@@ -407,9 +400,6 @@ def draw(t):
         if len(z) > 6 and z[6]:
             cap = cached(("cap", z[6]), lambda: caption_img(z[6]))
             c.put(cap, W / 2, 1450, pop(t, o(z[0]) + 0.08, 0.18))
-        if WARN[0] <= t < WARN[1]:
-            c.put(A["warn1"], W / 2, 1420, pop(t, WARN[0] + 0.05))
-            c.put(A["warn2"], W / 2, 1535, pop(t, WARN[0] + 0.35))
         return c
     # round line
     cur = None
@@ -421,8 +411,8 @@ def draw(t):
     # name tags with live purse
     for k, p in PLAYERS.items():
         left = purse_at(k, t)
-        col = RED if left <= 3 and k == "vishal" and WARN[0] - 3 < t < WARN[1] + 4 else GRN
-        won = k == WINNER and t >= WIN
+        col = RED if left == 0 else GRN
+        won = False
         tag = cached(("tag", k, left, col, won), lambda: pill([(p["name"] + "  ", NAVY if won else WHITE),
                      (f"${left}", NAVY if won else col)], 36, GOLD if won else (12, 16, 40, 205),
                      border=WHITE if won else None))
@@ -434,12 +424,14 @@ def draw(t):
         if sl: c.im.alpha_composite(sl)
         if r["sold"] <= t < r["sold"] + 0.12:
             c.im.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * (1 - (t - r["sold"]) / 0.12)))))
-    if WIN <= t < WIN + 0.15:
-        c.im.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(170 * (1 - (t - WIN) / 0.15)))))
+    if t < 2.4:
+        c.put(A["hook"], W / 2, 1600, pop(t, 0.1, 0.2))
+    if FINAL <= t < FINAL + 0.12:
+        c.im.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * (1 - (t - FINAL) / 0.12)))))
     # team grids
     for r in R:
         land = r["sold"] + FLY_DELAY
-        if t < land: continue
+        if t < land or t >= FINAL: continue
         p = PLAYERS[r["buyer"]]
         slot = [x["n"] for x in R if x["buyer"] == r["buyer"]].index(r["n"])
         sx, sy = p["slots"][slot], 395
@@ -472,18 +464,19 @@ def draw(t):
             if r["out"] and r["out"] <= t < r["sold"] and r["n"] in OUT_BY:
                 x, y = CHEST[OUT_BY[r["n"]]]
                 c.put(A["out"], x, y + 105, pop(t, r["out"]))
-    if t >= WIN:
-        c.put(A["win"], W / 2, 1320, pop(t, WIN, 0.28))
-        c.put(A["winsub"], W / 2, 1450, pop(t, WIN + 0.35))
-        d = ImageDraw.Draw(c.im); u = t - WIN
-        for p_ in CONF:
-            tt = u - p_["d"]
-            if tt < 0: continue
-            x = p_["x"] + p_["vx"] * tt + 18 * math.sin(tt * p_["spin"])
-            y = -30 + p_["vy"] * tt
-            if y > H + 30: continue
-            w_ = p_["sz"] * abs(math.cos(tt * p_["spin"])) + 3
-            d.rectangle((x - w_ / 2, y - p_["sz"] / 3, x + w_ / 2, y + p_["sz"] / 3), fill=p_["c"])
+    if t >= FINAL:   # final-teams card over the dimmed, blurred, muted tail
+        c.put(A["finalbig"], W / 2, 560, pop(t, FINAL, 0.25))
+        for k, p in PLAYERS.items():
+            x = 285 if p["x"] < W / 2 else 795
+            d0 = FINAL + (0.25 if x < W / 2 else 0.55)
+            c.put(A[f"fname_{k}"], x, 730, pop(t, d0))
+            for i_, r in enumerate([r for r in ROUNDS if r["buyer"] == k]):
+                c.put(A[f"mid_{r['key']}"], x, 930 + i_ * 250, pop(t, d0 + 0.15 + i_ * 0.15))
+                pr = cached(("fprice", r["price"]), lambda: text_img([(f"${r['price']}", GRN)], 44, stroke=3))
+                c.put(pr, x + 125, 1010 + i_ * 250, pop(t, d0 + 0.25 + i_ * 0.15))
+            c.put(A[f"fleft_{k}"], x, 1440, pop(t, d0 + 0.55))
+            c.put(A[f"fdead_{k}"], x, 1530, pop(t, d0 + 0.9))
+        c.put(A["cta"], W / 2, 1700, pop(t, FINAL + 2.0, 0.25))
     return c
 
 
@@ -557,7 +550,14 @@ SAMPLES = {"boom": ("boom.mp3", 0.0, 2.2, 0.75), "scratch": ("scratch.mp3", 0, 0
            "buzzer": ("buzzer.mp3", 0, 0.7, 0.4), "pop": ("pop.mp3", 0, 0.2, 0.55),
            "kaching": ("kaching.mp3", 0.0, 1.3, 0.6), "coins": ("coins.mp3", 0.3, 0.5, 0.35),
            "applause": ("applause.mp3", 0.0, 4.5, 0.4), "crowd_wow": ("crowd_wow.mp3", 0.1, 1.7, 0.5),
-           "gavel": ("gavel.mp3", 0.15, 0.45, 0.8)}
+           "gavel": ("gavel.mp3", 0.15, 0.45, 0.8),
+           # meme sounds
+           "bruh": ("bruh.mp3", 0.1, 0.65, 0.7), "dramatic": ("dramatic.mp3", 0.0, 1.9, 0.5),
+           "cricket": ("cricket.mp3", 0.25, 0.75, 0.45), "slide_whistle": ("slide_whistle.mp3", 0.08, 1.0, 0.5),
+           "bonk": ("bonk.mp3", 0.0, 0.6, 0.6), "impact": ("impact.mp3", 0.0, 2.0, 0.7),
+           "sad_violin": ("sad_violin.mp3", 0.0, 4.0, 0.42), "giggle": ("giggle.mp3", 0.15, 1.7, 0.5),
+           "wow": ("wow.mp3", 0.0, 1.4, 0.5), "win": ("win.mp3", 0.0, 2.3, 0.4),
+           "brass_sting": ("brass_sting.mp3", 0.0, 0.6, 0.5)}
 
 
 def load_sample(name):
@@ -579,17 +579,24 @@ def build_sfx(path):
     for r in R:
         add("ding", r["ann"]); add("whoosh", r["ann"] + 0.05, 0.7)
         if r["reveal"] - r["ann"] > 1.3: add("drumroll", r["reveal"] - 1.0)
-        add("boom", r["reveal"])
-        for bt, _, _ in r["bids"]: add("pop", bt); add("coins", bt + 0.03)
-        if r["out"] and r["out"] < r["sold"]: add("boing", r["out"]); add("buzzer", r["out"] + 0.05, 0.6)
-        add("gavel", r["sold"]); add("gavel", r["sold"] + 0.2, 0.8); add("kaching", r["sold"] + 0.25)
+        add("impact", r["reveal"], 0.8); add("dramatic", r["reveal"] + 0.05, 0.75)   # dun dun dun
+        for bt, v, _ in r["bids"]:
+            add("pop", bt); add("coins", bt + 0.03)
+            if v == 5: add("wow", bt + 0.12, 0.8)                 # top bid
+            if v == 1: add("slide_whistle", bt + 0.05, 0.8)       # $1 lowball
+        if r["out"] and r["out"] < r["sold"]: add("bonk", r["out"]); add("bruh", r["out"] + 0.3, 0.9)
+        add("gavel", r["sold"]); add("gavel", r["sold"] + 0.2, 0.8); add("kaching", r["sold"] + 0.25, 0.8)
+        add("win", r["sold"] + 0.45, 0.8)
         add("whoosh", r["sold"] + FLY_DELAY - 0.05, 0.8); add("pop", r["sold"] + FLY_DELAY + FLY_DUR, 0.8)
     for z in ZOOMS:
         add("whoosh", o(z[0]) - 0.08, 0.6)
-        if len(z) > 7 and z[7]: add(z[7], o(z[0]) + 0.05)
-    add("buzzer", WARN[0] + 0.1, 0.8)
-    add("ding", FINAL); add("drumroll", WIN - 1.0, 0.8)
-    add("airhorn", WIN); add("boom", WIN, 0.8); add("applause", WIN + 0.2); add("kaching", WIN + 0.4, 0.7)
+        if len(z) > 7 and z[7]:
+            add(z[7], o(z[0]) + 0.05)
+            if z[7] == "cricket": add("cricket", o(z[0]) + 0.8); add("cricket", o(z[0]) + 1.4, 0.8)
+    v0 = R[-1]["sold"] + FLY_DELAY + FLY_DUR                    # Vishal's purse hits $0
+    add("brass_sting", v0 + 0.1, 0.8)
+    add("impact", FINAL, 0.9); add("ding", FINAL + 0.05)
+    add("sad_violin", FINAL + 1.1, 0.9); add("pop", FINAL + 2.0); add("applause", FINAL + 2.1, 0.5)
     st = np.clip(np.stack([track, track], 1), -1, 1)
     with wave.open(path, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
@@ -603,7 +610,7 @@ def main():
         for r in R:
             print(r["n"], r["key"], "ann %.2f reveal %.2f sold %.2f" % (r["ann"], r["reveal"], r["sold"]),
                   [(round(b, 2), v, w) for b, v, w in r["bids"]])
-        print("final %.2f warn %.2f-%.2f" % (FINAL, *WARN), "zooms", [round(o(z[0]), 2) for z in ZOOMS])
+        print("final %.2f" % FINAL, "zooms", [round(o(z[0]), 2) for z in ZOOMS])
         return
     if "--still" in sys.argv:       # graphics check: render overlay stills at given times
         for ts in sys.argv[sys.argv.index("--still") + 1].split(","):
@@ -616,7 +623,8 @@ def main():
            "-i", sfx, "-filter_complex",
            "[0:v][1:v]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[v];"
            "[0:a][2:a]amix=inputs=2:normalize=0:duration=first,"
-           "loudnorm=I=-10:TP=-1.0:LRA=9,volume=3dB,alimiter=limit=0.708:attack=1:release=60:level=false,aresample=44100[a]",
+           "loudnorm=I=-10:TP=-1.0:LRA=9,volume=0.5dB,aresample=176400,"
+           "alimiter=limit=0.6:attack=0.5:release=40:level=false,volume=1.5dB,aresample=44100[a]",
            "-map", "[v]", "-map", "[a]", "-r", "60",
            "-c:v", "libx264", "-preset", "veryfast" if PREVIEW else "medium", "-crf", "18",
            "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", OUT]
