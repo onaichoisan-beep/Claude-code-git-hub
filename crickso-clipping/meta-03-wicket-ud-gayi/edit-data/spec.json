@@ -1,0 +1,23 @@
+{
+ "clips": {"a": "/tmp/claude-0/-home-user-Claude-code-git-hub/277643db-bb41-5445-b883-1ce6dd8b34cf/scratchpad/meta/53_VID-20261203-WA0010.mp4", "b": "/tmp/claude-0/-home-user-Claude-code-git-hub/277643db-bb41-5445-b883-1ce6dd8b34cf/scratchpad/meta/54_VID-20261203-WA0011.mp4"},
+ "segments": [["a",3.70,14.95,1.0],["a",15.55,18.30,1.0],["a",19.45,21.40,1.0],["a",21.40,23.40,1.2],
+              ["b",0.00,2.20,1.0],["b",2.20,3.50,1.25],["b",3.50,4.60,1.0],
+              ["b",24.85,28.80,1.0],["b",31.90,34.36,1.0],["b",34.36,35.85,1.3],["b",35.85,42.50,1.0]],
+ "title": ["flirt karne gaya, wicket ud gayi", "skull"],
+ "captions": [
+  ["a",3.82,5.45,"he is my friend"],["a",5.58,6.50,"he thinks you are cute"],["a",7.26,8.40,"i think you are cute"],
+  ["a",8.80,9.50,"what is your name?"],["a",9.70,10.50,"anushka"],["a",10.50,11.40,"anushka?"],
+  ["a",11.42,12.38,"bhai mera favourite name hai"],["a",12.38,13.10,"bata usko"],
+  ["a",13.30,14.90,"ye bahut favourite name hai iska"],["a",15.62,16.40,"bhai..."],["a",16.74,18.30,"wo dikh raha hai tujhe?"],
+  ["a",19.54,21.40,"o bhai, crazy"],
+  ["b",0.00,0.70,"kya hua?"],["b",0.84,2.10,"kya kar rahe ho?"],
+  ["b",2.22,3.48,"crickso pe game khel rahe the!"],["b",3.52,4.60,"crickso pe game khel rahe the"],
+  ["b",24.98,26.40,"bola ye cute hai"],["b",26.40,27.20,"iske liye poocha tha"],["b",27.26,28.80,"main maang raha tha"],
+  ["b",32.02,33.40,"maine dekha tujhe"],["b",33.44,34.36,"tune aise kyun maara?"],
+  ["b",34.36,35.85,"arre main ID maang raha tha!"],["b",36.28,39.10,"arre main ID maang raha tha"],
+  ["b",40.00,42.50,"main ID maanga tha na tere se"]
+ ],
+ "stickers": [["a",21.40,23.40,"eyes"],["b",2.22,3.50,"sweat"],["b",34.36,35.85,"skull"],["b",36.28,42.50,"sob"]],
+ "sfx": [["a",3.70,"whoosh"],["a",21.40,"boom"],["b",0.00,"whoosh"],["b",2.22,"pop"],["b",34.36,"boom"]],
+ "bgm_seed": 3
+}
