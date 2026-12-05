@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Kuch Toh Medical Hai — intro</title>
+<script src="gsap.min.js"></script>
+<style>
+  @font-face{font-family:'Shrikhand';src:url(fonts/shrikhand.woff2) format('woff2');font-display:block}
+  @font-face{font-family:'Luckiest Guy';src:url(fonts/luckiest.woff2) format('woff2');font-display:block}
+  @font-face{font-family:'Baloo 2';font-weight:800;src:url(fonts/baloo2-deva.woff2) format('woff2');font-display:block}
+  :root{--brume:#C2F2E4;--menthe:#35C8B4;--limo:#EDF7BE;--verv:#A4CF4A;--ink:#0B3B34;}
+  body{margin:0;background:#22a894}
+  #root{position:relative;width:100%;height:100%;overflow:hidden;background:#22a894}
+  .clip{position:absolute;inset:0}
+  .full{position:absolute;inset:0}
+  .grain{opacity:.18;mix-blend-mode:overlay}
+  #tilt{position:absolute;inset:0;transform:rotate(-7deg);transform-origin:540px 860px}
+  #cam{position:absolute;inset:0}
+  .w{position:absolute;left:0;width:100%;text-align:center;color:var(--limo);
+     -webkit-text-stroke:16px var(--ink);paint-order:stroke fill;text-shadow:0 12px 0 var(--ink);line-height:1;margin:0}
+  .fun{font-family:'Shrikhand',serif;-webkit-text-stroke:14px var(--ink);
+     text-shadow:3px 3px 0 var(--ink),6px 6px 0 var(--ink),9px 9px 0 var(--ink),12px 12px 0 var(--ink),15px 15px 0 var(--ink),18px 18px 0 var(--ink)}
+  #kuch{top:290px;font-size:205px;margin-left:-30px}
+  #toh{top:500px;font-size:185px;color:var(--verv);margin-left:-35px}
+  .dev{font-family:'Baloo 2',sans-serif;font-weight:800}
+  .locha{top:735px;font-size:185px;color:var(--brume)}
+  #lA{clip-path:polygon(0 0,100% 0,100% 22.6%,0 78.6%)}
+  #lB{clip-path:polygon(0 78%,100% 22%,100% 100%,0 100%)}
+  #slashWrap{position:absolute;left:290px;top:830px;width:500px;height:18px;transform:rotate(-8deg)}
+  #slash{width:100%;height:100%;background:var(--ink);border-radius:9px}
+  #burst{position:absolute;left:125px;top:950px;width:770px;height:300px}
+  #burst svg{position:absolute;inset:0;overflow:visible}
+  #medical{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+     font-family:'Luckiest Guy',sans-serif;font-size:152px;color:var(--menthe);letter-spacing:3px;
+     -webkit-text-stroke:14px var(--ink);paint-order:stroke fill;text-shadow:0 8px 0 var(--ink);padding-top:14px}
+  #hai{top:1275px;font-size:190px}
+  #syrPivot{position:absolute;left:745px;top:560px;width:190px;height:170px}
+  #syr{position:absolute;left:0;top:55px;width:190px;transform:rotate(-55deg)}
+  #stethPivot{position:absolute;left:85px;top:500px;width:160px;height:264px}
+  #steth{width:160px;transform:rotate(-8deg)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="3.5">
+  <section id="scene" class="clip" data-start="0" data-duration="3.5" data-track-index="0">
+    <svg class="full" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="46%" r="60%"><stop offset="0" stop-color="#35C8B4" stop-opacity="0"/><stop offset="1" stop-color="#0B3B34" stop-opacity=".55"/></radialGradient>
+        <radialGradient id="corner" cx="100%" cy="0%" r="60%"><stop offset="0" stop-color="#A4CF4A"/><stop offset="1" stop-color="#A4CF4A" stop-opacity="0"/></radialGradient>
+        <radialGradient id="corner2" cx="0%" cy="100%" r="60%"><stop offset="0" stop-color="#A4CF4A" stop-opacity=".8"/><stop offset="1" stop-color="#A4CF4A" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g id="rays"></g>
+      <rect width="1080" height="1920" fill="url(#corner)"/>
+      <rect width="1080" height="1920" fill="url(#corner2)"/>
+      <rect width="1080" height="1920" fill="url(#glow)"/>
+    </svg>
+    <svg class="full grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+    <div id="tilt"><div id="cam">
+      <div id="syrPivot"><svg id="syr" viewBox="0 0 230 70">
+        <g stroke="#0B3B34" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+          <line x1="170" y1="35" x2="226" y2="35"/>
+          <rect x="40" y="14" width="135" height="42" rx="8" fill="#EDF7BE"/>
+          <rect x="44" y="18" width="80" height="34" rx="4" fill="#35C8B4" stroke-width="0"/>
+          <line x1="70" y1="14" x2="70" y2="30"/><line x1="95" y1="14" x2="95" y2="30"/><line x1="120" y1="14" x2="120" y2="30"/><line x1="145" y1="14" x2="145" y2="30"/>
+          <line x1="40" y1="35" x2="10" y2="35"/>
+          <rect x="2" y="12" width="14" height="46" rx="4" fill="#A4CF4A"/>
+          <rect x="30" y="6" width="12" height="58" rx="4" fill="#A4CF4A"/>
+        </g></svg></div>
+      <div id="stethPivot"><svg id="steth" viewBox="0 0 200 330">
+        <g fill="none" stroke="#0B3B34" stroke-linecap="round">
+          <path d="M45 20 C20 90 40 140 95 150 C150 140 170 90 145 20" stroke-width="26"/>
+          <path d="M95 150 C95 230 150 210 152 262" stroke-width="26"/>
+          <path d="M45 20 C20 90 40 140 95 150 C150 140 170 90 145 20" stroke="#C2F2E4" stroke-width="12"/>
+          <path d="M95 150 C95 230 150 210 152 262" stroke="#C2F2E4" stroke-width="12"/>
+        </g>
+        <circle cx="45" cy="18" r="13" fill="#EDF7BE" stroke="#0B3B34" stroke-width="7"/>
+        <circle cx="145" cy="18" r="13" fill="#EDF7BE" stroke="#0B3B34" stroke-width="7"/>
+        <circle cx="152" cy="290" r="34" fill="#A4CF4A" stroke="#0B3B34" stroke-width="9"/>
+        <circle cx="152" cy="290" r="15" fill="#EDF7BE" stroke="#0B3B34" stroke-width="6"/>
+      </svg></div>
+
+      <p class="w fun" id="kuch">Kuch</p>
+      <p class="w fun" id="toh">Toh</p>
+      <p class="w dev locha" id="lA">लोचा</p>
+      <p class="w dev locha" id="lB">लोचा</p>
+      <div id="slashWrap"><div id="slash"></div></div>
+      <div id="burst"><svg viewBox="0 0 770 300"><polygon id="bp" fill="#EDF7BE" stroke="#0B3B34" stroke-width="12" stroke-linejoin="round"/></svg><div id="medical">MEDICAL</div></div>
+      <p class="w dev" id="hai">है</p>
+    </div></div>
+  </section>
+  <audio id="sfx" src="sfx.wav" data-start="0" data-duration="3.5" data-track-index="1"></audio>
+</div>
+<script>
+  // static geometry
+  const pts=[],n=26;
+  for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2,r=i%2?0.84:1;
+    pts.push((385+Math.cos(a)*375*r).toFixed(1)+','+(150+Math.sin(a)*145*r).toFixed(1));}
+  document.getElementById('bp').setAttribute('points',pts.join(' '));
+  const cx=540,cy=880,R=2400,N=28;let h='';
+  for(let i=0;i<N;i++){const a1=i/N*2*Math.PI,a2=(i+.5)/N*2*Math.PI;
+    h+=`<polygon points="${cx},${cy} ${cx+Math.cos(a1)*R},${cy+Math.sin(a1)*R} ${cx+Math.cos(a2)*R},${cy+Math.sin(a2)*R}" fill="#35C8B4"/>`;}
+  document.getElementById('rays').innerHTML=h;
+
+  const tl = gsap.timeline({ paused: true });
+  const pop = { duration: 0.32, ease: "back.out(2.6)" };
+
+  // background slowly spinning the whole time
+  tl.fromTo("#rays", { rotation: 0, svgOrigin: "540 880" }, { rotation: 14, svgOrigin: "540 880", duration: 3.5, ease: "none" }, 0);
+
+  // 1) Kuch Toh लोचा है lands word by word
+  tl.fromTo("#kuch", { scale: 0, y: -60, rotation: -8 }, { scale: 1, y: 0, rotation: 0, ...pop }, 0.08);
+  tl.fromTo("#toh",  { scale: 0, y: -40, rotation: 8 },  { scale: 1, y: 0, rotation: 0, ...pop }, 0.28);
+  tl.fromTo(["#lA","#lB"], { scale: 0 }, { scale: 1, ...pop }, 0.48);
+  tl.fromTo("#hai", { scale: 0, y: -315 }, { scale: 1, y: -315, ...pop }, 0.66);
+
+  // 2) the cut
+  tl.fromTo("#slash", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, transformOrigin: "0% 50%", duration: 0.16, ease: "power2.in" }, 1.12);
+  tl.to("#lA", { x: -16, y: -12, rotation: -4, color: "#9fd9c8", duration: 0.3, ease: "back.out(3)" }, 1.28);
+  tl.to("#lB", { x: 18, y: 16, rotation: 3, color: "#9fd9c8", duration: 0.3, ease: "back.out(3)" }, 1.28);
+
+  // 3) MEDICAL bursts out, है gets shoved down, camera punch
+  tl.fromTo("#burst", { scale: 0, rotation: -24 }, { scale: 1, rotation: -4, duration: 0.42, ease: "back.out(1.9)" }, 1.32);
+  tl.fromTo("#medical", { scale: 0.3 }, { scale: 1, duration: 0.42, ease: "elastic.out(1.1,0.45)" }, 1.4);
+  tl.to("#hai", { y: 0, duration: 0.45, ease: "back.out(2.2)" }, 1.36);
+  tl.fromTo("#cam", { scale: 1, transformOrigin: "540px 1000px" }, { scale: 1.05, transformOrigin: "540px 1000px", duration: 0.1, ease: "power2.out" }, 1.32);
+  tl.to("#cam", { scale: 1, duration: 0.35, ease: "power2.out" }, 1.42);
+
+  // 4) syringe + stethoscope pop in, then swing like hanging from a nail
+  tl.fromTo("#syrPivot", { scale: 0 }, { scale: 1, duration: 0.28, ease: "back.out(3)" }, 1.62);
+  tl.fromTo("#stethPivot", { scale: 0 }, { scale: 1, duration: 0.28, ease: "back.out(3)" }, 1.68);
+  const swing = [16, -12, 8, -5, 2.5, 0];
+  [["#syrPivot", 1.8, "80% 0%"], ["#stethPivot", 1.86, "40% 0%"]].forEach(([sel, t0, origin]) => {
+    tl.set(sel, { transformOrigin: origin }, t0);
+    swing.forEach((deg, i) => tl.to(sel, { rotation: deg, duration: i === 0 ? 0.14 : 0.17, ease: "sine.inOut" }, t0 + (i === 0 ? 0 : 0.14 + (i - 1) * 0.17)));
+  });
+
+  // 5) burst heartbeat pulse, then hold
+  tl.to("#burst", { scale: 1.07, duration: 0.12, ease: "power1.out" }, 2.25);
+  tl.to("#burst", { scale: 1, duration: 0.16, ease: "power1.in" }, 2.37);
+  tl.to("#burst", { scale: 1.05, duration: 0.1, ease: "power1.out" }, 2.55);
+  tl.to("#burst", { scale: 1, duration: 0.18, ease: "power1.in" }, 2.65);
+
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
