@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Kuch Toh Medical Hai — stickman sample (Day 1 seizure)</title>
+<script src="gsap.min.js"></script>
+<style>
+  @font-face{font-family:'Luckiest Guy';src:url(fonts/luckiest.woff2) format('woff2');font-display:block}
+  :root{--brume:#C2F2E4;--menthe:#35C8B4;--limo:#EDF7BE;--verv:#A4CF4A;--ink:#0B3B34;--no:#E5484D;}
+  body{margin:0;background:var(--brume)}
+  #root{position:relative;width:100%;height:100%;overflow:hidden;background:var(--brume)}
+  .clip{position:absolute;inset:0}
+  .full{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  .lg{font-family:'Luckiest Guy',sans-serif;line-height:1;letter-spacing:2px}
+  .chip{position:absolute;left:50%;margin-left:-260px;width:520px;height:96px;border-radius:48px;border:8px solid var(--ink);
+        display:flex;align-items:center;justify-content:center;font-size:64px;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;box-sizing:border-box}
+  .head{position:absolute;left:0;width:1080px;text-align:center;color:var(--menthe);-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;text-shadow:0 8px 0 var(--ink)}
+  #aChip{top:250px;background:var(--no)}
+  #aHead{top:380px;font-size:104px}
+  .bad{position:absolute;top:1365px;height:110px;display:flex;align-items:center;justify-content:center;font-size:72px;color:#fff;padding-top:8px;box-sizing:border-box;
+       background:var(--no);border:8px solid var(--ink);border-radius:55px;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
+  #bad1{left:80px;width:440px} #bad2{left:545px;width:360px}
+  .strike{position:absolute;left:30px;top:40px;width:calc(100% - 60px);height:14px;background:var(--ink);border-radius:7px}
+  #bChip{top:250px;background:var(--verv)}
+  .item{position:absolute;left:100px;width:600px;height:80px;display:flex;align-items:center;gap:18px;font-size:60px;color:var(--ink)}
+  .num{width:72px;height:72px;border-radius:36px;background:var(--menthe);border:7px solid var(--ink);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:54px;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;padding-top:6px}
+  .txt{padding-top:8px}
+  #i1{top:370px} #i2{top:460px} #i3{top:550px} #i4{top:640px}
+  #banner{position:absolute;left:120px;top:1372px;width:840px;height:108px;border-radius:54px;background:var(--ink);
+          display:flex;align-items:center;justify-content:center;font-size:66px;color:var(--limo);padding-top:8px;box-sizing:border-box}
+  #wipeBar{position:absolute;left:-300px;top:-300px;width:1680px;height:2520px;background:var(--ink)}
+  #wipeIn{position:absolute;left:640px;top:-300px;width:260px;height:2520px;background:var(--menthe)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="6.5">
+
+  <!-- shared background -->
+  <section id="bg" class="clip" data-start="0" data-duration="6.5" data-track-index="0">
+    <svg class="full" viewBox="0 0 1080 1920">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C2F2E4"/><stop offset="1" stop-color="#EDF7BE"/></linearGradient></defs>
+      <rect width="1080" height="1920" fill="url(#g)"/>
+      <g id="rays" opacity=".35"></g>
+    </svg>
+  </section>
+
+  <!-- SCENE A: the wrong way -->
+  <section id="sceneA" class="clip" data-start="0" data-duration="3.1" data-track-index="1">
+    <svg class="full" viewBox="150 302 780 1386.67">
+      <g stroke="#0B3B34" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <line x1="70" y1="1262" x2="1010" y2="1262" stroke-width="10"/>
+        <!-- patient on back, convulsing -->
+        <g id="aPat">
+          <line x1="460" y1="1208" x2="690" y2="1212"/>
+          <line id="aArm1" x1="500" y1="1208" x2="565" y2="1140"/>
+          <line id="aArm2" x1="500" y1="1208" x2="450" y2="1135"/>
+          <line id="aLeg1" x1="690" y1="1212" x2="790" y2="1160"/>
+          <line id="aLeg2" x1="690" y1="1212" x2="805" y2="1245"/>
+          <circle cx="420" cy="1205" r="40" fill="#EDF7BE" stroke-width="10"/>
+          <g id="aShake" stroke-width="7">
+            <path d="M350 1150 l-16 -14 M362 1132 l-8 -20 M820 1150 l18 -12 M832 1178 l22 -4"/>
+          </g>
+        </g>
+        <!-- helper with spoon + chappal -->
+        <g id="aHelper">
+          <line x1="235" y1="925" x2="250" y2="1100"/>
+          <line x1="250" y1="1100" x2="200" y2="1255"/>
+          <line x1="250" y1="1100" x2="310" y2="1255"/>
+          <g id="aArmSpoon">
+            <line x1="240" y1="965" x2="380" y2="1150"/>
+            <ellipse cx="392" cy="1166" rx="24" ry="13" fill="#C2F2E4" stroke-width="7" transform="rotate(53 392 1166)"/>
+          </g>
+          <g id="aArmShoe">
+            <line x1="240" y1="965" x2="345" y2="1065"/>
+            <rect x="335" y="1040" width="90" height="34" rx="16" fill="#A4CF4A" stroke-width="7" transform="rotate(30 380 1057)"/>
+            <path d="M352 1052 q18 -22 36 0" stroke-width="6" transform="rotate(30 380 1057)"/>
+          </g>
+          <circle cx="232" cy="878" r="45" fill="#A4CF4A" stroke-width="10"/>
+        </g>
+      </g>
+      <!-- big X stamp -->
+      <g id="aStamp">
+        <circle cx="560" cy="1080" r="170" fill="none" stroke="#0B3B34" stroke-width="34"/>
+        <circle cx="560" cy="1080" r="170" fill="none" stroke="#E5484D" stroke-width="20"/>
+        <path d="M470 990 L650 1170 M650 990 L470 1170" stroke="#0B3B34" stroke-width="44" stroke-linecap="round"/>
+        <path d="M470 990 L650 1170 M650 990 L470 1170" stroke="#E5484D" stroke-width="28" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div id="aChip" class="chip lg">GALAT</div>
+    <div id="aHead" class="head lg">MIRGI AAYE TOH...</div>
+    <div id="bad1" class="bad lg">CHAMACH<div class="strike" id="s1"></div></div>
+    <div id="bad2" class="bad lg">JOOTA<div class="strike" id="s2"></div></div>
+  </section>
+
+  <!-- SCENE B: the right way -->
+  <section id="sceneB" class="clip" data-start="3.1" data-duration="3.4" data-track-index="2">
+    <svg class="full" viewBox="150 302 780 1386.67">
+      <g stroke="#0B3B34" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <line x1="70" y1="1262" x2="1010" y2="1262" stroke-width="10"/>
+        <!-- hard object that gets cleared away -->
+        <g id="bBox"><rect x="820" y="1185" width="70" height="70" rx="6" fill="#35C8B4" stroke-width="9"/><path d="M820 1185 l16 -20 h70 l-16 20 M906 1165 v70 l-16 20" stroke-width="9" fill="#2aa898"/></g>
+        <!-- soft pillow -->
+        <ellipse id="bPillow" cx="400" cy="1240" rx="70" ry="20" fill="#EDF7BE" stroke-width="9"/>
+        <!-- patient on back (still convulsing a little) -->
+        <g id="bPat1">
+          <line x1="460" y1="1208" x2="690" y2="1212"/>
+          <line id="bArm1" x1="500" y1="1208" x2="565" y2="1140"/>
+          <line id="bArm2" x1="500" y1="1208" x2="450" y2="1135"/>
+          <line id="bLeg1" x1="690" y1="1212" x2="790" y2="1160"/>
+          <line id="bLeg2" x1="690" y1="1212" x2="805" y2="1245"/>
+          <circle cx="420" cy="1200" r="40" fill="#EDF7BE" stroke-width="10"/>
+        </g>
+        <!-- patient on side (recovery) -->
+        <g id="bPat2">
+          <line x1="458" y1="1214" x2="680" y2="1222"/>
+          <polyline points="505,1216 545,1172 505,1150"/>
+          <line x1="500" y1="1222" x2="560" y2="1250"/>
+          <polyline points="680,1222 745,1170 805,1216"/>
+          <line x1="680" y1="1222" x2="825" y2="1248"/>
+          <circle cx="420" cy="1202" r="40" fill="#EDF7BE" stroke-width="10"/>
+          <path d="M398 1222 q8 8 18 2" stroke-width="7"/>
+        </g>
+        <!-- kneeling helper, hands OFF -->
+        <g id="bHelper">
+          <line x1="235" y1="1055" x2="250" y2="1170"/>
+          <line x1="250" y1="1170" x2="185" y2="1255"/>
+          <polyline points="250,1170 322,1180 326,1255"/>
+          <polyline points="240,1090 300,1130 330,1112"/>
+          <circle cx="230" cy="1010" r="45" fill="#A4CF4A" stroke-width="10"/>
+        </g>
+        <!-- stopwatch -->
+        <g id="bWatch">
+          <rect x="700" y="718" width="40" height="30" rx="6" fill="#0B3B34"/>
+          <circle cx="720" cy="830" r="85" fill="#EDF7BE" stroke-width="12"/>
+          <line id="bHand" x1="720" y1="830" x2="720" y2="770" stroke-width="10"/>
+          <circle cx="720" cy="830" r="9" fill="#0B3B34"/>
+        </g>
+      </g>
+      <!-- check stamp -->
+      <g id="bCheck">
+        <circle cx="600" cy="1050" r="80" fill="#A4CF4A" stroke="#0B3B34" stroke-width="14"/>
+        <path d="M560 1052 l28 28 l54 -58" fill="none" stroke="#0B3B34" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <div id="bChip" class="chip lg">SAHI TARIKA</div>
+    <div id="i1" class="item lg"><div class="num lg">1</div><div class="txt">JAGAH BANAO</div></div>
+    <div id="i2" class="item lg"><div class="num lg">2</div><div class="txt">PAKDO MAT</div></div>
+    <div id="i3" class="item lg"><div class="num lg">3</div><div class="txt">TIME DEKHO</div></div>
+    <div id="i4" class="item lg"><div class="num lg">4</div><div class="txt">KARVAT DILAO</div></div>
+    <div id="banner" class="lg">5 MIN+ &nbsp;CALL 112 / 108</div>
+  </section>
+
+  <!-- slash wipe between scenes -->
+  <section id="wipe" class="clip" data-start="2.8" data-duration="0.65" data-track-index="3">
+    <div id="wipeWrap" class="full"><div id="wipeBar"></div><div id="wipeIn"></div></div>
+  </section>
+
+  <audio id="sfx" src="sfx.wav" data-start="0" data-duration="6.5" data-track-index="4"></audio>
+</div>
+<script>
+  // background rays (static geometry)
+  const cx=540,cy=1100,R=2600,N=28;let h='';
+  for(let i=0;i<N;i++){const a1=i/N*2*Math.PI,a2=(i+.5)/N*2*Math.PI;
+    h+=`<polygon points="${cx},${cy} ${cx+Math.cos(a1)*R},${cy+Math.sin(a1)*R} ${cx+Math.cos(a2)*R},${cy+Math.sin(a2)*R}" fill="#ffffff"/>`;}
+  document.getElementById('rays').innerHTML=h;
+
+  const tl = gsap.timeline({ paused: true });
+  const pop = { duration: 0.3, ease: "back.out(2.6)" };
+  tl.fromTo("#rays", { rotation: 0, svgOrigin: "540 1100" }, { rotation: 10, svgOrigin: "540 1100", duration: 6.5, ease: "none" }, 0);
+
+  // convulsion helper: fast finite yoyo jerks around a joint
+  const jerk = (sel, origin, deg, t, reps) =>
+    tl.fromTo(sel, { rotation: -deg, svgOrigin: origin }, { rotation: deg, svgOrigin: origin, duration: 0.07, ease: "none", repeat: reps, yoyo: true }, t);
+
+  // ---------- SCENE A ----------
+  tl.fromTo("#aChip", { scale: 0 }, { scale: 1, ...pop }, 0.05);
+  tl.fromTo("#aHead", { scale: 0, rotation: -6 }, { scale: 1, rotation: 0, ...pop }, 0.15);
+  jerk("#aArm1", "500 1208", 14, 0, 43);
+  jerk("#aArm2", "500 1208", 12, 0.03, 43);
+  jerk("#aLeg1", "690 1212", 10, 0.02, 43);
+  jerk("#aLeg2", "690 1212", 9, 0.05, 43);
+  tl.fromTo("#aShake", { opacity: 1 }, { opacity: 0.2, duration: 0.1, repeat: 29, yoyo: true, ease: "none" }, 0);
+  tl.fromTo("#aHelper", { x: -260 }, { x: 0, duration: 0.35, ease: "power3.out" }, 0.2);
+  tl.fromTo("#aArmSpoon", { rotation: -80, svgOrigin: "240 965" }, { rotation: 0, svgOrigin: "240 965", duration: 0.4, ease: "back.out(1.6)" }, 0.45);
+  tl.fromTo("#aArmShoe", { rotation: -110, svgOrigin: "240 965" }, { rotation: 0, svgOrigin: "240 965", duration: 0.4, ease: "back.out(1.6)" }, 0.85);
+  tl.fromTo("#aStamp", { scale: 2.4, opacity: 0, svgOrigin: "560 1080" }, { scale: 1, opacity: 1, svgOrigin: "560 1080", duration: 0.22, ease: "power4.in" }, 1.45);
+  tl.to("#aHelper", { x: -8, duration: 0.05, repeat: 5, yoyo: true, ease: "none" }, 1.67);
+  tl.fromTo("#bad1", { scale: 0 }, { scale: 1, ...pop }, 1.8);
+  tl.fromTo("#s1", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, transformOrigin: "0% 50%", duration: 0.15, ease: "power2.in" }, 2.0);
+  tl.fromTo("#bad2", { scale: 0 }, { scale: 1, ...pop }, 2.15);
+  tl.fromTo("#s2", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, transformOrigin: "0% 50%", duration: 0.15, ease: "power2.in" }, 2.35);
+
+  // ---------- WIPE ----------
+  tl.fromTo("#wipeWrap", { x: -1900, rotation: -12 }, { x: 1900, rotation: -12, duration: 0.65, ease: "power2.inOut" }, 2.8);
+
+  // ---------- SCENE B ----------
+  tl.fromTo("#bChip", { scale: 0 }, { scale: 1, ...pop }, 3.2);
+  jerk("#bArm1", "500 1208", 10, 3.1, 19);
+  jerk("#bArm2", "500 1208", 8, 3.13, 19);
+  jerk("#bLeg1", "690 1212", 7, 3.12, 19);
+  jerk("#bLeg2", "690 1212", 6, 3.15, 19);
+  // 1. clear the space
+  tl.fromTo("#i1", { x: -900 }, { x: 0, duration: 0.3, ease: "power3.out" }, 3.35);
+  tl.fromTo("#bBox", { x: 0, opacity: 1 }, { x: 320, opacity: 0, duration: 0.35, ease: "power2.in" }, 3.45);
+  // 2. don't hold down: helper hands hover, wiggle "no"
+  tl.fromTo("#i2", { x: -900 }, { x: 0, duration: 0.3, ease: "power3.out" }, 3.8);
+  tl.fromTo("#bHelper", { y: 0 }, { y: -6, duration: 0.08, repeat: 3, yoyo: true, ease: "none" }, 3.95);
+  // 3. time it
+  tl.fromTo("#i3", { x: -900 }, { x: 0, duration: 0.3, ease: "power3.out" }, 4.25);
+  tl.fromTo("#bWatch", { scale: 0, svgOrigin: "720 830" }, { scale: 1, svgOrigin: "720 830", duration: 0.3, ease: "back.out(2.6)" }, 4.25);
+  tl.fromTo("#bHand", { rotation: 0, svgOrigin: "720 830" }, { rotation: 720, svgOrigin: "720 830", duration: 2.2, ease: "none" }, 4.3);
+  // 4. jerks stop -> turn on side
+  tl.fromTo("#i4", { x: -900 }, { x: 0, duration: 0.3, ease: "power3.out" }, 4.75);
+  tl.fromTo("#bPat1", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "none" }, 4.85);
+  tl.fromTo("#bPat2", { opacity: 0, rotation: -6, svgOrigin: "560 1230" }, { opacity: 1, rotation: 0, svgOrigin: "560 1230", duration: 0.35, ease: "back.out(2)" }, 4.85);
+  tl.fromTo("#bCheck", { scale: 0, svgOrigin: "600 1050" }, { scale: 1, svgOrigin: "600 1050", duration: 0.35, ease: "back.out(3)" }, 5.25);
+  tl.fromTo("#banner", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2.2)" }, 5.6);
+  tl.to("#banner", { scale: 1.05, duration: 0.1, ease: "power1.out" }, 6.0);
+  tl.to("#banner", { scale: 1, duration: 0.12, ease: "power1.in" }, 6.1);
+
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
