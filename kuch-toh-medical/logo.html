@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Baloo+2:wght@800&display=swap" rel="stylesheet">
+<style>
+  :root{--brume:#C2F2E4;--menthe:#35C8B4;--limo:#EDF7BE;--verv:#A4CF4A;--ink:#0B3B34;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{width:1080px;height:1920px;overflow:hidden;position:relative;
+    background:
+      radial-gradient(ellipse 70% 45% at 50% 48%, rgba(194,242,228,.95), rgba(194,242,228,0) 70%),
+      radial-gradient(ellipse 80% 60% at 100% 0%, var(--verv), rgba(164,207,74,0) 70%),
+      radial-gradient(ellipse 80% 60% at 0% 100%, #1fb9a3, rgba(53,200,180,0) 70%),
+      linear-gradient(160deg, var(--menthe) 0%, #5fd6b8 45%, var(--verv) 100%);}
+  .grain{position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;pointer-events:none}
+  .w{position:absolute;left:0;width:100%;text-align:center;color:var(--limo);
+     -webkit-text-stroke:16px var(--ink);paint-order:stroke fill;
+     text-shadow:0 12px 0 var(--ink);line-height:1}
+  .latin{font-family:'Luckiest Guy',cursive;letter-spacing:4px}
+  .dev{font-family:'Baloo 2',sans-serif;font-weight:800}
+  #kuch{top:300px;font-size:210px}
+  #toh{top:505px;font-size:190px}
+  .locha{top:715px;font-size:300px;color:var(--brume)}
+  #hai{top:1235px;font-size:240px;transition:none}
+  .before #hai{top:1010px}
+  .before #lB{display:none}
+  .before #lA{clip-path:none}
+  /* the cut: two halves of लोचा split along a diagonal */
+  #lA{clip-path:polygon(0 0,100% 0,100% 22%,0 78%)}
+  #lB{clip-path:polygon(0 78%,100% 22%,100% 100%,0 100%)}
+  .after #lA{transform:translate(-14px,-10px) rotate(-3deg)}
+  .after #lB{transform:translate(16px,14px) rotate(2deg)}
+  .after .locha{color:#9fd9c8}
+  #slash{position:absolute;left:140px;top:854px;width:780px;height:22px;background:var(--ink);
+     border-radius:11px;transform:rotate(-9.5deg);transform-origin:center}
+  .before #slash,.before #burst,.before #syr,.before #steth{display:none}
+  #burst{position:absolute;left:220px;top:1010px;width:640px;height:260px;transform:rotate(-7deg)}
+  #burst svg{position:absolute;inset:0;overflow:visible}
+  #burst .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+     font-family:'Luckiest Guy';font-size:128px;color:var(--menthe);letter-spacing:3px;
+     -webkit-text-stroke:14px var(--ink);paint-order:stroke fill;text-shadow:0 8px 0 var(--ink);padding-top:14px}
+  #syr{position:absolute;left:80px;top:270px;width:230px;transform:rotate(-40deg)}
+  #steth{position:absolute;left:95px;top:500px;width:165px;transform:rotate(-8deg)}
+  /* reels / shorts UI overlay */
+  .safe{display:none}
+  .show-safe .safe{display:block;position:absolute;background:rgba(255,40,80,.28);border:3px dashed #ff2850;
+     color:#fff;font:600 30px sans-serif;padding:14px}
+</style></head>
+<body>
+<svg class="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+<!-- syringe -->
+<svg id="syr" viewBox="0 0 230 70">
+  <g stroke="#0B3B34" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <line x1="170" y1="35" x2="226" y2="35"/>
+    <rect x="40" y="14" width="135" height="42" rx="8" fill="#EDF7BE"/>
+    <rect x="44" y="18" width="80" height="34" rx="4" fill="#35C8B4" stroke-width="0"/>
+    <line x1="70" y1="14" x2="70" y2="30"/><line x1="95" y1="14" x2="95" y2="30"/><line x1="120" y1="14" x2="120" y2="30"/><line x1="145" y1="14" x2="145" y2="30"/>
+    <line x1="40" y1="35" x2="10" y2="35"/>
+    <rect x="2" y="12" width="14" height="46" rx="4" fill="#A4CF4A"/>
+    <rect x="30" y="6" width="12" height="58" rx="4" fill="#A4CF4A"/>
+  </g>
+</svg>
+
+<!-- stethoscope -->
+<svg id="steth" viewBox="0 0 200 260">
+  <g fill="none" stroke="#0B3B34" stroke-linecap="round">
+    <path d="M45 20 C20 90 40 140 95 150 C150 140 170 90 145 20" stroke-width="26"/>
+    <path d="M95 150 C95 200 140 215 150 180" stroke-width="26"/>
+    <path d="M45 20 C20 90 40 140 95 150 C150 140 170 90 145 20" stroke="#35C8B4" stroke-width="12"/>
+    <path d="M95 150 C95 200 140 215 150 180" stroke="#35C8B4" stroke-width="12"/>
+  </g>
+  <circle cx="45" cy="18" r="13" fill="#EDF7BE" stroke="#0B3B34" stroke-width="7"/>
+  <circle cx="145" cy="18" r="13" fill="#EDF7BE" stroke="#0B3B34" stroke-width="7"/>
+  <circle cx="152" cy="165" r="34" fill="#A4CF4A" stroke="#0B3B34" stroke-width="9"/>
+  <circle cx="152" cy="165" r="15" fill="#EDF7BE" stroke="#0B3B34" stroke-width="6"/>
+</svg>
+
+<div class="w latin" id="kuch">KUCH</div>
+<div class="w latin" id="toh">TOH</div>
+<div class="w dev locha" id="lA">लोचा</div>
+<div class="w dev locha" id="lB">लोचा</div>
+<div id="slash"></div>
+<div id="burst"><svg viewBox="0 0 640 260"><polygon id="bp" fill="#EDF7BE" stroke="#0B3B34" stroke-width="12" stroke-linejoin="round"/></svg><div class="t">MEDICAL</div></div>
+<div class="w dev" id="hai">है</div>
+
+<div class="safe" style="left:0;top:0;width:1080px;height:220px">Top: profile / header (keep clear)</div>
+<div class="safe" style="right:0;top:820px;width:150px;height:650px">Like / comment / share</div>
+<div class="safe" style="left:0;bottom:0;width:1080px;height:420px">Bottom: caption, audio, username</div>
+
+<script>
+  const q=new URLSearchParams(location.search);
+  document.body.className=(q.get('s')||'after')+(q.get('safe')?' show-safe':'');
+  const pts=[],n=26;
+  for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2,r=i%2?0.84:1;
+    pts.push((320+Math.cos(a)*310*r).toFixed(1)+','+(130+Math.sin(a)*125*r).toFixed(1));}
+  document.getElementById('bp').setAttribute('points',pts.join(' '));
+</script>
+</body></html>
