@@ -6,7 +6,7 @@ UW=open('gfx/ticker_unit.txt').read().strip()
 OV=[('title',0.25,3.15),('name',12.45,14.6),('saree',26.95,27.6),('suit',27.62,28.4),('coatpant',28.42,29.2),
 ('lehenga',29.22,29.9),('sherwani',29.92,30.8),('daily',30.82,32.05),('pro',32.35,35.45),('exp',43.25,46.7),
 ('trust',47.05,51.6),('brand',57.35,61.5),('contact',61.7,68.1),('address',68.25,72.5),('end',72.7,76.8)]
-args=['ffmpeg','-v','error','-stats','-y','-i','base.mp4','-i','fx.mp4','-i','audio/mix.wav',
+args=['ffmpeg','-v','error','-stats','-y','-i','base.mp4','-i','fx.mp4','-i','audio/mix_nobgm.wav',
       '-loop','1','-framerate','30','-t',str(DUR),'-i','gfx/ticker_text.png',
       '-loop','1','-framerate','30','-t',str(DUR),'-i',LOGO]
 fc=["[0:v]format=gbrp[b0];[1:v]format=gbrp[f0];[b0][f0]blend=all_mode=screen,format=yuv420p,"
