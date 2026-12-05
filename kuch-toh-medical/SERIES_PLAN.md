@@ -140,7 +140,7 @@ Serious reactions rare hain, lekin hote hain. Isliye vaccine ke baad thodi der w
 "Ye filmon wala tarika hai, aur jaan le sakta hai. Kaatna, choosna, kas ke rassi baandhna, barf, jhaad-phoonk: inse zeher nahi nikalta, ulta nuksaan hota hai aur sabse keemti cheez waste hoti hai, **time.**
 Karna kya hai: insaan ko shaant rakho, letaao, jahan kaata hai wo hissa **hilne mat do**. Ring, ghadi, tight kapde nikaalo. Aur turant hospital, jahan anti-venom milta hai. Ilaj sirf anti-venom hai."
 **Emotion:** "India mein har saal hazaron log saanp ke kaatne se marte hain, zyada-tar gaon mein, aur kai baar sirf isliye ki hospital pahunchne se pehle ghanton jhaad-phoonk chali." *(Use a number only from the source; the WHO fact sheet has India figures.)*
-**On-screen:** Kaato ❌ Choosо ❌ Rassi ❌ · Shaant + limb still · Seedha hospital = anti-venom
+**On-screen:** Kaato ❌ Chooso ❌ Rassi ❌ · Shaant + limb still · Seedha hospital = anti-venom
 **Verify first:** Antivenom availability/cost wording for government hospitals in your state.
 **Sources:** WHO "Snakebite envenoming" fact sheet.
 **Kal (finale):** "Jo video aapke mummy-papa ki jaan bacha sakta hai."
