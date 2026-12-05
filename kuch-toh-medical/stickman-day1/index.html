@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Kuch Toh Medical Hai — Day 1 stickman reel (seizure)</title>
+<script src="gsap.min.js"></script>
+<style>
+  @font-face{font-family:'Permanent Marker';src:url(fonts/marker.woff2) format('woff2');font-display:block}
+  @font-face{font-family:'Patrick Hand';src:url(fonts/patrick.woff2) format('woff2');font-display:block}
+  body{margin:0;background:#fff}
+  #root{position:relative;width:100%;height:100%;overflow:hidden;background:#fff}
+  .clip{position:absolute;inset:0}
+  .full{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #tag{position:absolute;left:80px;top:232px;width:900px;height:50px;font-family:'Patrick Hand',sans-serif;font-size:42px;color:#111;line-height:50px}
+  #tagLine{position:absolute;left:80px;top:286px;width:300px;height:5px;background:#111;border-radius:3px}
+  .hl{position:absolute;left:80px;top:318px;width:740px;height:200px;font-family:'Permanent Marker',sans-serif;font-size:82px;line-height:1.08;color:#111;margin:0}
+  .ico{position:absolute;left:835px;top:320px;width:130px;height:130px}
+  .cap{position:absolute;left:70px;top:1232px;width:940px;box-sizing:border-box;padding:16px 26px 18px;border:5px solid #111;border-radius:22px;background:#fff;
+       font-family:'Patrick Hand',sans-serif;font-size:54px;line-height:1.15;color:#111;text-align:center;margin:0}
+  #endCard{position:absolute;left:110px;top:640px;width:860px;height:420px;box-sizing:border-box;border:8px solid #111;border-radius:34px;background:#fff;
+       display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+  #endBig{white-space:nowrap;font-family:'Permanent Marker',sans-serif;font-size:100px;line-height:1;color:#111}
+  #endSmall{white-space:nowrap;font-family:'Patrick Hand',sans-serif;font-size:56px;line-height:1;color:#111}
+  #wipeBar{position:absolute;left:-300px;top:-300px;width:1680px;height:2520px;background:#111}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="18">
+
+  <section id="reel" class="clip" data-start="0" data-duration="18" data-track-index="0">
+    <!-- ======= STAGE ======= -->
+    <svg id="stage" class="full" viewBox="0 0 1080 1920">
+      <g fill="none" stroke="#111" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="60" y1="1150" x2="1020" y2="1150" stroke-width="9"/>
+
+        <!-- hard box to be cleared -->
+        <g id="box">
+          <rect x="895" y="1068" width="72" height="78" rx="4" fill="#fff" stroke-width="9"/>
+          <path d="M895 1068 l18 -20 h72 l-18 20 M985 1048 v78 l-18 20" stroke-width="9"/>
+          <path id="boxLines" d="M870 1080 h-40 M870 1105 h-55 M870 1130 h-40" stroke-width="7" opacity="0"/>
+        </g>
+
+        <!-- pillow -->
+        <g id="pillow"><path d="M345 1146 q-6 -26 20 -30 h110 q26 4 20 30 z" fill="#fff" stroke-width="9"/></g>
+
+        <!-- patient on back, convulsing -->
+        <g id="patBack">
+          <line x1="478" y1="1098" x2="760" y2="1104"/>
+          <line id="pA1" x1="520" y1="1099" x2="585" y2="1025"/>
+          <line id="pA2" x1="520" y1="1099" x2="482" y2="1020"/>
+          <line id="pL1" x1="760" y1="1104" x2="860" y2="1045"/>
+          <line id="pL2" x1="760" y1="1104" x2="878" y2="1140"/>
+          <circle cx="430" cy="1094" r="48" fill="#fff" stroke-width="10"/>
+          <path d="M408 1084 h12 M440 1084 h12" stroke-width="6"/>
+          <ellipse cx="430" cy="1112" rx="9" ry="6" fill="#111" stroke-width="0"/>
+          <g id="shake" stroke-width="6"><path d="M372 1040 l-18 -16 M392 1022 l-6 -22 M896 1040 l20 -12 M908 1070 l24 -2"/></g>
+        </g>
+
+        <!-- patient on side (recovery position) -->
+        <g id="patSide">
+          <line x1="476" y1="1106" x2="740" y2="1112"/>
+          <polyline points="520,1107 566,1060 528,1040"/>
+          <line x1="520" y1="1112" x2="592" y2="1142"/>
+          <polyline points="740,1112 805,1058 866,1104"/>
+          <line x1="740" y1="1112" x2="884" y2="1140"/>
+          <circle cx="430" cy="1096" r="48" fill="#fff" stroke-width="10"/>
+          <path d="M404 1090 h12 M436 1088 h12" stroke-width="6"/>
+          <path d="M404 1118 q10 9 22 2" stroke-width="6"/>
+        </g>
+
+        <!-- STANDING helper with apron (scene 1) -->
+        <g id="hStand">
+          <line x1="205" y1="810" x2="215" y2="992"/>
+          <line x1="215" y1="992" x2="160" y2="1145"/>
+          <line x1="215" y1="992" x2="275" y2="1145"/>
+          <path d="M184 852 L194 816 M232 852 L220 816" stroke-width="7"/>
+          <path d="M178 852 L238 852 L262 1002 L168 1002 Z" fill="#fff" stroke-width="9"/>
+          <path d="M172 918 L246 918" stroke-width="6"/>
+          <path d="M208 872 v26 M195 885 h26" stroke-width="7"/>
+          <rect x="192" y="944" width="34" height="26" rx="4" stroke-width="6" fill="#fff"/>
+          <circle cx="200" cy="760" r="50" fill="#fff" stroke-width="10"/>
+          <path d="M186 752 v6 M214 752 v6" stroke-width="7"/>
+          <!-- arm with SPOON -->
+          <g id="armSpoon">
+            <polyline points="210,846 258,982 336,1100"/>
+            <line x1="354" y1="1112" x2="404" y2="1112" stroke-width="7"/>
+            <ellipse cx="420" cy="1112" rx="20" ry="12" fill="#fff" stroke-width="7"/>
+            <circle cx="342" cy="1108" r="13" fill="#fff" stroke-width="8"/>
+          </g>
+          <!-- arm with CHAPPAL (top view: sole + V strap) -->
+          <g id="armShoe">
+            <polyline points="210,846 290,915 346,962"/>
+            <g transform="translate(360,972) rotate(18)">
+              <path d="M0,0 C0,-17 20,-20 46,-17 C80,-14 102,-30 128,-27 C148,-24 152,24 128,27 C102,30 80,14 46,17 C20,20 0,17 0,0 Z" fill="#fff" stroke-width="8"/>
+              <path d="M66,-17 L116,0 L66,17" stroke-width="7" fill="none"/>
+              <circle cx="116" cy="0" r="6" fill="#111" stroke-width="0"/>
+            </g>
+            <circle cx="352" cy="967" r="12" fill="#fff" stroke-width="8"/>
+          </g>
+        </g>
+
+        <!-- KNEELING helper with apron (scene 2) -->
+        <g id="hKneel">
+          <line x1="225" y1="930" x2="235" y2="1066"/>
+          <line x1="235" y1="1066" x2="160" y2="1145"/>
+          <polyline points="235,1066 320,1076 326,1145"/>
+          <path d="M204 968 L213 936 M250 968 L239 936" stroke-width="7"/>
+          <path d="M200 968 L254 968 L272 1078 L190 1078 Z" fill="#fff" stroke-width="9"/>
+          <path d="M228 984 v24 M216 996 h24" stroke-width="7"/>
+          <circle cx="220" cy="880" r="50" fill="#fff" stroke-width="10"/>
+          <path d="M210 872 v6 M236 872 v6" stroke-width="7"/>
+          <g id="kRest">
+            <polyline points="228,966 300,1018 350,1004"/>
+            <circle cx="358" cy="1002" r="12" fill="#fff" stroke-width="8"/>
+          </g>
+          <g id="kUp">
+            <polyline points="228,966 180,900 172,842"/>
+            <polyline points="228,966 282,906 300,848"/>
+            <circle cx="172" cy="830" r="13" fill="#fff" stroke-width="8"/>
+            <circle cx="302" cy="836" r="13" fill="#fff" stroke-width="8"/>
+          </g>
+        </g>
+
+        <!-- stopwatch -->
+        <g id="watch">
+          <rect x="624" y="664" width="32" height="22" rx="4" fill="#111" stroke-width="0"/>
+          <circle cx="640" cy="760" r="72" fill="#fff" stroke-width="10"/>
+          <path d="M640 698 v10 M702 760 h-10 M640 822 v-10 M578 760 h10" stroke-width="6"/>
+          <line id="hand" x1="640" y1="760" x2="640" y2="708" stroke-width="8"/>
+          <circle cx="640" cy="760" r="7" fill="#111" stroke-width="0"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- ======= TEXT LAYER ======= -->
+    <div id="tag">DAY 1/10 · KUCH TOH MEDICAL HAI</div>
+    <div id="tagLine"></div>
+
+    <p class="hl" id="h0">MIRGI AAYE TOH...</p>
+    <p class="hl" id="h1">MUH MEIN CHAMACH?</p>
+    <p class="hl" id="h2">JOOTA SUNGHANA?</p>
+    <p class="hl" id="h3">1. JAGAH BANAO</p>
+    <p class="hl" id="h4">2. SAR KE NEECHE KUCH SOFT</p>
+    <p class="hl" id="h5">3. PAKDO MAT</p>
+    <p class="hl" id="h6">4. TIME DEKHO</p>
+    <p class="hl" id="h7">5. JHATKE RUKEIN, TOH KARVAT</p>
+    <p class="hl" id="h8">KAB CALL KAREIN?</p>
+
+    <svg class="ico" id="x1" viewBox="0 0 130 130"><path d="M22 22 L108 108 M108 22 L22 108" stroke="#111" stroke-width="22" stroke-linecap="round"/></svg>
+    <svg class="ico" id="x2" viewBox="0 0 130 130"><path d="M22 22 L108 108 M108 22 L22 108" stroke="#111" stroke-width="22" stroke-linecap="round"/></svg>
+    <svg class="ico" id="ok" viewBox="0 0 130 130"><path d="M18 68 L52 102 L114 30" fill="none" stroke="#111" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+    <p class="cap" id="c0">Log kehte hain: muh mein chamach daalo, joota sunghao...</p>
+    <p class="cap" id="c1">Muh mein kuch bhi daalne se daant aur jabda toot sakta hai.</p>
+    <p class="cap" id="c2">Joota sunghane se seizure nahi rukta. Zyada-tar seizures kuch minute mein khud ruk jaate hain.</p>
+    <p class="cap" id="c3">Aas-paas ki sharp aur hard cheezein hata do.</p>
+    <p class="cap" id="c4">Sar ke neeche kuch naram rakh do.</p>
+    <p class="cap" id="c5">Pakadne ya rokne se chot lag sakti hai.</p>
+    <p class="cap" id="c6">Seizure kitni der chala, time note karo.</p>
+    <p class="cap" id="c7">Jhatke rukne ke baad, dheere se side pe, muh neeche ki taraf.</p>
+    <p class="cap" id="c8">5 min se zyada, pehli baar, ya saans mein dikkat? Turant call karo.</p>
+
+    <div id="endCard"><div id="endBig">CALL 112 / 108</div><div id="endSmall">Locha nahi... kuch toh MEDICAL hai.</div></div>
+  </section>
+
+  <section id="wipe" class="clip" data-start="7.35" data-duration="0.7" data-track-index="1">
+    <div id="wipeWrap" class="full"><div id="wipeBar"></div></div>
+  </section>
+
+  <audio id="sfx" src="sfx.wav" data-start="0" data-duration="18" data-track-index="2"></audio>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+
+  // show / hide helpers (text + icons swap on cue)
+  const show = (sel, t, from = { opacity: 0, y: 24 }) => tl.fromTo(sel, from, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, t);
+  const hide = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.18, ease: "power1.in" }, t);
+  const stamp = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.in" }, t);
+
+  show("#tag", 0.05, { opacity: 0, y: -10 });
+  tl.fromTo("#tagLine", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, transformOrigin: "0% 50%", duration: 0.4, ease: "power2.out" }, 0.2);
+
+  // headlines / captions timing [id, in, out]
+  [["#h0",0.2,3.3],["#h1",3.5,5.6],["#h2",5.8,7.35],["#h3",8.0,9.45],["#h4",9.6,10.85],["#h5",11.0,12.25],["#h6",12.4,13.65],["#h7",13.8,15.45],["#h8",15.6,null]]
+    .forEach(([s,a,b]) => { show(s,a); if (b) hide(s,b); });
+  [["#c0",1.0,3.3],["#c1",3.9,5.6],["#c2",6.3,7.35],["#c3",8.3,9.45],["#c4",9.9,10.85],["#c5",11.3,12.25],["#c6",12.7,13.65],["#c7",14.1,15.45],["#c8",15.9,null]]
+    .forEach(([s,a,b]) => { show(s,a,{opacity:0,y:20}); if (b) hide(s,b); });
+  stamp("#x1", 3.75); hide("#x1", 5.6);
+  stamp("#x2", 6.05); hide("#x2", 7.35);
+  stamp("#ok", 14.6); hide("#ok", 15.45);
+
+  // ---- patient convulsing (0 → 13.6), finite yoyo jerks ----
+  const jerk = (sel, origin, deg, t, reps) =>
+    tl.fromTo(sel, { rotation: -deg, svgOrigin: origin }, { rotation: deg, svgOrigin: origin, duration: 0.08, ease: "none", repeat: reps, yoyo: true }, t);
+  jerk("#pA1", "520 1099", 13, 0, 169);
+  jerk("#pA2", "520 1099", 11, 0.03, 169);
+  jerk("#pL1", "760 1104", 9, 0.02, 169);
+  jerk("#pL2", "760 1104", 8, 0.05, 169);
+  tl.fromTo("#shake", { opacity: 1 }, { opacity: 0.15, duration: 0.12, repeat: 112, yoyo: true, ease: "none" }, 0);
+
+  // ---- SCENE 1: standing helper rushes in with spoon + chappal ----
+  tl.fromTo("#hStand", { x: -600 }, { x: 0, duration: 0.55, ease: "power3.out" }, 2.1);
+  tl.fromTo("#armSpoon", { rotation: -75, svgOrigin: "210 846" }, { rotation: 0, svgOrigin: "210 846", duration: 0.6, ease: "back.out(1.4)" }, 2.8);
+  tl.to("#armSpoon", { rotation: -30, svgOrigin: "210 846", opacity: 0, duration: 0.35, ease: "power2.in" }, 4.75);
+  tl.fromTo("#armShoe", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 5.05);
+  tl.fromTo("#armShoe", { rotation: -60, svgOrigin: "210 846" }, { rotation: 0, svgOrigin: "210 846", duration: 0.6, ease: "back.out(1.4)" }, 5.1);
+  tl.to("#armShoe", { rotation: -10, svgOrigin: "210 846", duration: 0.12, repeat: 5, yoyo: true, ease: "sine.inOut" }, 5.8);
+
+  // ---- WIPE (covers the helper swap) ----
+  tl.fromTo("#wipeWrap", { x: -1900, rotation: -12 }, { x: 1900, rotation: -12, duration: 0.7, ease: "power2.inOut" }, 7.35);
+  tl.fromTo("#hStand", { opacity: 1 }, { opacity: 0, duration: 0.01 }, 7.7);
+  tl.fromTo("#hKneel", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 7.7);
+  tl.fromTo("#kUp", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+
+  // ---- SCENE 2: the right way, one step at a time ----
+  // 1. clear the space
+  tl.fromTo("#boxLines", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 8.55);
+  tl.fromTo("#box", { x: 0 }, { x: 260, duration: 0.6, ease: "power2.in" }, 8.6);
+  // 2. something soft under the head
+  tl.fromTo("#pillow", { opacity: 0, y: -260 }, { opacity: 1, y: 0, duration: 0.45, ease: "bounce.out" }, 9.85);
+  // 3. don't hold: hands up and off
+  tl.to("#kRest", { opacity: 0, duration: 0.15 }, 11.2);
+  tl.to("#kUp", { opacity: 1, duration: 0.15 }, 11.2);
+  tl.to("#kUp", { rotation: 4, svgOrigin: "228 966", duration: 0.15, repeat: 5, yoyo: true, ease: "sine.inOut" }, 11.4);
+  tl.to("#kUp", { opacity: 0, duration: 0.15 }, 12.3);
+  tl.to("#kRest", { opacity: 1, duration: 0.15 }, 12.3);
+  // 4. time it
+  tl.fromTo("#watch", { opacity: 0, scale: 0, svgOrigin: "640 760" }, { opacity: 1, scale: 1, svgOrigin: "640 760", duration: 0.35, ease: "back.out(2.4)" }, 12.5);
+  tl.fromTo("#hand", { rotation: 0, svgOrigin: "640 760" }, { rotation: 1080, svgOrigin: "640 760", duration: 5.4, ease: "none" }, 12.6);
+  // 5. jerks stop, then roll onto side
+  tl.to("#shake", { opacity: 0, duration: 0.2 }, 13.6);
+  tl.to("#patBack", { opacity: 0, duration: 0.2 }, 14.15);
+  tl.fromTo("#patSide", { opacity: 0, rotation: -5, svgOrigin: "600 1120" }, { opacity: 1, rotation: 0, svgOrigin: "600 1120", duration: 0.45, ease: "back.out(2)" }, 14.15);
+
+  // ---- END CARD ----
+  tl.to("#stage", { opacity: 0.12, duration: 0.35 }, 15.6);
+  tl.fromTo("#endCard", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 15.85);
+  tl.to("#endCard", { scale: 1.04, duration: 0.12, repeat: 3, yoyo: true, ease: "sine.inOut" }, 16.4);
+
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
