@@ -1,0 +1,124 @@
+time,type,duration,details,trigger
+0.00,caption,1.20,small white captions; prop red mug,speech: My videos
+1.23,cut,0.00,aroll -> aroll_composite,speech: get thousands and
+1.23,graphic_in,1.27,aroll_composite: counter + cutout on paper + reel polaroids,speech: get thousands and
+1.23,sticker,1.25,"animated counter 751334->1000000 red + '1M','14M' reel polaroids; cutout on star paper",speech: get thousands and
+2.50,caption,1.00,ARC 'But I Barely got',speech: views but I
+2.50,cut,0.00,aroll_composite -> aroll,speech: views but I
+3.50,caption,1.00,STACKED huge 'any / brand / deals',speech: got any branding.
+4.13,cut,0.00,jump cut (same setup),speech: branding. Sounds out
+4.13,zoom,2.00,snap reframe 1.39x -> 1.10x of widest framing (on the cut),speech: branding. Sounds out
+6.13,cut,0.00,jump cut (same setup),speech: nothing to do
+6.13,zoom,0.70,snap reframe 1.10x -> 1.44x of widest framing (on the cut),speech: nothing to do
+6.75,text_title,1.40,'EP - 02' red + 'welcome to' + CREATOR 101 cream serif reveal,speech: with money. Welcome
+6.83,cut,0.00,jump cut (same setup),speech: with money. Welcome
+6.83,zoom,1.80,snap reframe 1.44x -> 1.00x of widest framing (on the cut),speech: with money. Welcome
+8.63,cut,0.00,jump cut (same setup),"speech: 101. Unlike YouTube,"
+8.75,sticker,0.50,YouTube logo under caption,"speech: 101. Unlike YouTube,"
+9.25,sticker,0.50,Instagram logo under caption,"speech: Unlike YouTube, Instagram"
+11.93,cut,0.00,jump cut (same setup),speech: payout model. But
+11.93,zoom,1.83,snap reframe 0.98x -> 1.58x of widest framing (on the cut),speech: payout model. But
+12.75,caption,1.00,STACKED 'both / wanna / make / money' last texture fill,speech: I both want
+13.77,cut,0.00,jump cut (same setup),"speech: money, so let"
+13.77,zoom,4.03,snap reframe 1.58x -> 0.84x of widest framing (on the cut),"speech: money, so let"
+14.25,caption,2.00,STACKED 'how to / Create a(red) / Personal / Brand' + red typewriter subline,speech: teach you how
+17.80,broll_in,1.83,broll: notebook insert + doodle overlay,speech: brand deals. Class
+17.80,cut,0.00,aroll -> broll,speech: brand deals. Class
+18.50,sticker,1.10,white doodle constellation overlay on notebook insert,speech: deals. Class is
+19.63,cut,0.00,broll -> aroll,speech: session. I've heard
+20.25,caption,1.00,STACKED 'enough / of that / vague / bull*hit',speech: heard enough of
+21.47,cut,0.00,jump cut (same setup),speech: bullshit. Find your
+21.47,zoom,0.87,snap reframe 1.06x -> 1.30x of widest framing (on the cut),speech: bullshit. Find your
+21.50,caption,1.50,tilted quote captions at offset positions (clichés),speech: bullshit. Find your
+22.33,cut,0.00,jump cut (same setup),"speech: positioning, build your"
+22.33,zoom,0.83,snap reframe 1.30x -> 1.41x of widest framing (on the cut),"speech: positioning, build your"
+23.17,cut,0.00,aroll -> graphic,speech: identity. Let's cut
+23.17,graphic_in,0.83,graphic: 'Let's cut the crap' card,speech: identity. Let's cut
+23.17,transition,0.10,light-leak flash,speech: identity. Let's cut
+23.25,text_title,0.75,card: red typewriter 'Let's cut the' + big white embossed 'crap',speech: identity. Let's cut
+24.00,cut,0.00,graphic -> aroll,speech: crap and get
+25.17,cut,0.00,aroll -> section_card,speech: what works. Start
+25.17,graphic_in,1.16,section_card: NUMBER 1,speech: what works. Start
+25.17,transition,0.10,light-leak flash,speech: what works. Start
+25.25,text_title,1.10,"section card NUMBER 1: lined blue paper, cutout, red 'NUMBER 1:' + 'start yapping'",speech: what works. Start
+26.33,cut,0.00,section_card -> aroll,speech: Start yapping. Seriously
+27.00,caption,1.00,STACKED 'pick up / the / damn / mic',speech: Seriously pick up
+28.03,cut,0.00,jump cut (same setup),speech: mic. How many
+30.25,caption,2.25,two-tier list swaps: cream 'transition reel / a thirst trap / trending audio?',speech: because of a
+30.43,cut,0.00,jump cut (same setup),"speech: a transition reel,"
+31.10,cut,0.00,jump cut (same setup),"speech: transition reel, a"
+31.10,zoom,0.60,snap reframe 1.13x -> 1.30x of widest framing (on the cut),"speech: transition reel, a"
+31.70,cut,0.00,jump cut (same setup),speech: trap or a
+31.70,zoom,0.97,snap reframe 1.30x -> 1.48x of widest framing (on the cut),speech: trap or a
+32.67,cut,0.00,jump cut (same setup),"speech: audio? Yeah, I'll"
+32.67,zoom,1.73,snap reframe 1.48x -> 1.57x of widest framing (on the cut),"speech: audio? Yeah, I'll"
+33.00,color_change,1.25,black & white + music stop on 'I'll wait for the answer' (sarcastic beat),"speech: Yeah, I'll wait"
+33.95,sfx,0.50,music bed stop-down / drop (earshot),speech: the answer. Literally
+34.40,cut,0.00,jump cut (same setup),speech: answer. Literally start
+34.40,zoom,0.70,snap reframe 1.57x -> 1.06x of widest framing (on the cut),speech: answer. Literally start
+34.50,caption,1.00,STACKED 'Literally / start / talking',speech: answer. Literally start
+35.10,cut,0.00,jump cut (same setup),speech: Literally start talking
+35.57,cut,0.00,jump cut (same setup),speech: start talking about
+35.57,zoom,0.50,snap reframe 0.99x -> 1.19x of widest framing (on the cut),speech: start talking about
+36.07,cut,0.00,jump cut (same setup),speech: talking about your
+36.07,zoom,1.87,snap reframe 1.19x -> 1.05x of widest framing (on the cut),speech: talking about your
+37.93,cut,0.00,jump cut (same setup),"speech: stories. Vlog, talking"
+37.93,zoom,1.77,snap reframe 1.05x -> 1.37x of widest framing (on the cut),"speech: stories. Vlog, talking"
+39.70,cut,0.00,jump cut (same setup),speech: whatever works. Just
+39.70,zoom,0.60,snap reframe 1.37x -> 1.08x of widest framing (on the cut),speech: whatever works. Just
+40.30,cut,0.00,aroll -> graphic,speech: let people to
+40.30,graphic_in,0.80,graphic: 'to get to know you' card,speech: let people to
+40.30,transition,0.15,light-leak flash,speech: let people to
+41.10,cut,0.00,graphic -> section_card,speech: know you. Use
+41.10,graphic_in,1.50,section_card: NUMBER 2,speech: know you. Use
+41.25,text_title,1.30,section card NUMBER 2,speech: you. Use your
+42.60,cut,0.00,section_card -> aroll,speech: advantage. Find something
+45.00,caption,3.75,two-tier list swaps 'Maybe you're / working at a big 4 ...',speech: Maybe you're working
+46.10,cut,0.00,jump cut (same setup),speech: company going through
+46.10,zoom,0.80,snap reframe 1.02x -> 1.41x of widest framing (on the cut),speech: company going through
+46.90,cut,0.00,jump cut (same setup),"speech: breakup, taking a"
+46.90,zoom,2.13,snap reframe 1.41x -> 1.55x of widest framing (on the cut),"speech: breakup, taking a"
+49.03,cut,0.00,jump cut (same setup),speech: culture. Nobody has
+49.03,zoom,1.80,snap reframe 1.55x -> 1.15x of widest framing (on the cut),speech: culture. Nobody has
+49.75,caption,0.75,ARC 'lived your exact life',speech: has lived your
+50.83,cut,0.00,jump cut (same setup),speech: life. People will
+50.83,zoom,2.23,snap reframe 1.15x -> 1.34x of widest framing (on the cut),speech: life. People will
+53.07,cut,0.00,jump cut (same setup),speech: experiences. But your
+53.07,zoom,1.30,snap reframe 1.34x -> 1.02x of widest framing (on the cut),speech: experiences. But your
+54.25,caption,1.00,STACKED 'makes / your / content / yours',speech: stories makes your
+54.37,cut,0.00,jump cut (same setup),speech: stories makes your
+55.23,cut,0.00,aroll -> section_card,speech: content yours. This
+55.23,graphic_in,0.27,section_card: NUMBER 3,speech: content yours. This
+55.50,cut,0.00,section_card -> section_card,speech: content yours. This
+55.50,transition,0.15,light-leak flash,speech: content yours. This
+55.75,text_title,1.60,section card NUMBER 3,speech: yours. This is
+57.37,cut,0.00,section_card -> aroll,speech: IP. Or what
+59.43,cut,0.00,jump cut (same setup),speech: series. Something that
+59.43,zoom,2.77,snap reframe 1.33x -> 1.12x of widest framing (on the cut),speech: series. Something that
+62.20,cut,0.00,aroll -> example_frame,"speech: example, my content"
+62.20,graphic_in,2.23,example_frame: content journey reels + iPhone mockup,"speech: example, my content"
+64.43,cut,0.00,example_frame -> example_frame,speech: series about my
+68.00,cut,0.00,example_frame -> example_frame,speech: an apartment to
+69.25,sticker,1.50,iPhone mockup frame with CREATOR 101 clip,speech: out adulting. And
+69.37,cut,0.00,example_frame -> example_frame,speech: out adulting. And
+72.20,cut,0.00,example_frame -> aroll,speech: example. A good
+74.80,cut,0.00,aroll -> section_card,speech: come back. Lastly
+74.80,graphic_in,1.20,section_card: NUMBER 4,speech: come back. Lastly
+74.80,transition,0.15,light-leak flash,speech: come back. Lastly
+75.00,text_title,1.00,section card NUMBER 4,speech: back. Lastly be
+76.00,cut,0.00,section_card -> graphic,speech: cohesive. Use the
+76.00,graphic_in,3.00,graphic: chalkboard list,speech: cohesive. Use the
+76.00,text_title,3.00,chalkboard list types in item by item,speech: cohesive. Use the
+79.00,cut,0.00,graphic -> aroll,speech: feel. Now everything
+82.63,cut,0.00,jump cut (same setup),speech: creator. And that's
+84.00,sticker,1.50,red counter 857946->1000000 'just farming views',speech: go from just
+85.10,cut,0.00,jump cut (same setup),speech: views to building
+85.10,zoom,1.03,snap reframe 1.34x -> 1.04x of widest framing (on the cut),speech: views to building
+86.13,cut,0.00,jump cut (same setup),speech: brand that pays
+86.25,caption,1.00,STACKED 'that / pays / your / rent',speech: brand that pays
+86.97,cut,0.00,jump cut (same setup),speech: rent. Follow along
+88.25,text_title,2.00,'tomorrow's lesson :' red + typewriter tease,speech: lesson I'm gonna
+90.50,text_title,1.50,'Class is dismissed.',speech: don't suck. Class
+90.53,cut,0.00,jump cut (same setup),speech: suck. Class of
+90.53,zoom,1.84,snap reframe 1.20x -> 1.00x of widest framing (on the cut),speech: suck. Class of
+91.60,transition,0.65,fade to black,speech: this month.

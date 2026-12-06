@@ -1,0 +1,155 @@
+# Visual notes (from 0.25s contact sheets)
+
+## v2 (64-86s) — talking head, striped top, bedroom, fan visible top
+- Captions: top-third (~y 6-8% from top of frame in tile => ~ at 23-25% frame height? caption baseline sits around head-top level, above head). Small white sentence-case words 1-3 words ("there's never a", "these deals") ~2.5% frame height.
+- Two-tier: small white lead-in line + big emphasis word underneath in BLUE (#1f5fd6-ish, matching the blue stripes of outfit) bold ("fix price","deliverables","& usage rights","the brand's","my taxes.","opportunities","freelance earnings") ~5% H.
+- Big CREAM/pale yellow (#f3eaa0) emphasis ("₹60k - 1 lakh" with sparkle emoji stickers + small "*currently for me*" italic subline; "no", "fluctuates" + blue "every month"; "C-A"; "wealth").
+- Stacked word-by-word big white words (~8-9% H each) building down the frame: "30 - 60 / payment / cycles", "to build / serious / wealth / now" (wealth cream). Words added one per spoken word, stack covers face.
+- Arc/curved text: "so if I can do it" laid out on an arc around head, word-by-word.
+- "One takeaway From This Video:" cream typewriter reveal (letters appear progressively).
+- Jump cuts frequent; alternating framing tight (push-in ~115-125%) vs wide. E.g. 69.25 wider->tighter; 71.25 wide; 78.0 tight crop (zoom ~130%).
+- End: fade to dark over last ~0.5s (85.25-85.5 darkening).
+- Colour: warm, slightly yellow cast, soft. Window light. Mild contrast.
+
+## v3 (92s) "Creator 101 EP-02" — maroon slip dress, same bedroom, red mug in hook
+- Hook 0-2.5s: 0.25 "My/videos/used to get" small white top captions; 1.25 BG swaps to cream textured paper with dark-red stars, counter "751334 -> 1000000" animated number in red (~5% H) + "of views", two screenshots of past reels (1M, 14M) as polaroids left/right; cutout of creator over paper bg (background removed!) ~1.2s.
+- 2.5 "But I Barely got" arc text around head; 3.5 "any / brand / deals" huge stacked white words (~10% H) over face.
+- 6.75 "EP - 02" tiny red label + "welcome to" + "CREATOR 101" cream serif-condensed typewriter reveal (series branding).
+- 8.75 YouTube logo sticker under "Unlike YouTube"; 9.25 Instagram logo sticker. Logo stickers pop in at word, sit under caption, ~10% W.
+- 12.75 "both / wanna / make / money" stacked, last word "money" in teal-gradient/textured fill (image-filled text, teal/blue).
+- 14.25 "how to / Create a (RED) / Personal / Brand" stacked, small sparkle star doodle, red small subline typewriter "that builds community and attracts brand deals".
+- 17.75 B-roll (insert, different time): yellow notebook + pen shown to camera, then animated white doodle constellation/chemistry overlay (CH) sketches ~1.5s. (19-19.5)
+- 20.25 "enough / of that / vague / bull*hit" (last word image-texture fill teal-dark).
+- 21.5 quote captions in quotes small white tilted "find your positioning", "build your identity" (slanted, offset positions) = listing clichés.
+- 23.25-24 Full-screen title card: cream paper + red stars, red small text typewriter "Let's cut the" + big white 3D/embossed "crap" pops.
+- 25.25 Section header template: blue-sky lined-notebook-paper background, creator cutout (bg removed) centred, "NUMBER 1:" red small caps top, white bold "start" + cream "yapping" in lower-middle. Same for NUMBER 2 (41.25), 3 (55.75), 4 (75.0). Duration 1.0-1.75s.
+- 27.0 "pick up / the / damn / mic" stacked, last word texture fill.
+- 30.25-32.5 two-tier: "just because of a" + cream "transition reel"/"a thirst trap"/"trending audio?" list swaps.
+- 32.75 "yeah" then 33.0-34.25 B&W (desaturated) tight shot, "I'll wait for the answer" — sarcastic pause beat in black & white, then back to colour.
+- 34.5 "Literally / start / talking" stacked.
+- 40.25 cream star paper card "to get to know" + "you" (3D white) title card.
+- 41.0 + 55.5 + 74.75 transition: flash/whitewash yellow-light-leak (frame overexposed yellow-white) 1 frame (~0.25s) before section header => light leak flash transition into each NUMBER card.
+- 45.0-48.75 list two-tier swaps: "Maybe you're" + cream "working at a / big 4 company / going through / a breakup / gap year / particular culture."
+- 49.75 arc text "lived your exact life".
+- 54.25 "makes / your / content / yours" stacked, last textured.
+- 62.25-72: Example B-roll section: cream paper with red stars bg; old reels shown as framed inserts (~65% W, centred) with red small caption above ("my content journey", "really picked", ...). 69.25 iPhone mockup frame containing her talking-head with "CREATOR 101" branding. Screen recordings of old content.
+- 76-79 chalkboard graphic on lined paper: "Use the:" list items typed in one by one (1. Same fonts 2. similar editing styles 3. Same look and feel). Full screen 3s.
+- 84.0 red counter "857946 -> 1000000" + "just farming views" small white; overlay on TH.
+- 86.25 "that / pays / your / rent" stacked, last textured.
+- 88.25 "tomorrow's lesson :" red + white typewriter "how to write scripts that don't suck." CTA/next ep tease.
+- 90.5 "Class is dismissed." white sign-off, fade to black 91.75-92.25.
+- Framing alternates wide (seated, desk/bed in foreground, much headroom) vs tight crops (push-in). Wide shot: subject occupies centre ~40% of height; tight: face upper third.
+
+## v4 (71s) vision board — black top w/ lace collar, same bedroom
+- 0.0 Hook tight close-up (selfie very close, face ~45% frame), caption "If your" bottom-middle (white small), then "vision board" big PINK (#f4b8e4 light pink fill w/ white stroke-ish) at ~70% height; vision board images collage pops behind her head (stickers top). "looks" italic serif small, "aesthetic" pink, "& Pretty" script.
+- 1.75 "You're / probably / doing / it / wrong" stacked: white + pink alternating, small white star sparkle stickers moving.
+- 3.0 cut to wide; "It's almost" italic serif + "2027" pink big.
+- 4.0 "I / Need / you(red)" stacked; 4.75 "to / LOCK IT" pink caps; hand gesture close to lens.
+- 5.75-8.75 nouns trigger photo stickers: mansion photo pops top-left, porsche top-right, diamond ring, Paris proposal — tilted polaroid-like photos ~30% W at top, each pops on the noun, accumulate; captions moved to BOTTOM third here (~70% H) to avoid stickers.
+- 9.5-10.5 BG replacement: Paris/Eiffel tower spring background replaces bedroom (green-screen/cutout) on "We all want the dream life".
+- 11.5 "end" italic + "milestones" pink.
+- 12.75 "to / get / there(pink)" stacked big.
+- 14.0 italic serif "How to make a" typewriter + "ridiculosly" + "boring" angled words, then corkboard sticker "visionboard" pink at bottom.
+- 15.75-17.25 Full-screen graphic: pink polka-dot bg + pink typewriter "ROYAL", paper typing text italic serif "that actually gets you closer to your dreams". Ends with whitewash flash (17.25).
+- 17.5 "Step 1:" small pink + italic serif typewriter "Divide your life into 6 buckets".
+- 19.25-21.75 full-screen graphic: green grass + pink gingham blanket bg, tag/plaque stickers pop one by one (Career, Finances, Health, Relationships, Travel, Personal Growth) ~0.4s apart.
+- 23.25 yellow-white flash transition -> "Step 2: Be ridiculously specific." 
+- 26-27.75 pink sunburst bg + corkboard with typed bullets + photo stickers (scale, flexing arm) pop.
+- 28.5 italic "don't just write" + pink "travel more"; "be / specific / on".
+- 30.5 polka-dot typewriter again "Which countries and places?" with landmark stickers (Statue of Liberty, Eiffel, Pisa, sphinx).
+- 32-32.75 "be / as / detailed / as / f*ck" (last texture fill).
+- 33.0 orange light-leak flash -> "Step 3:" italic typed "Break these goals into achievable steps for the next 365 days."
+- 38.5 "little / realistic / too" stacked with switch to B&W at 38.75-39.5 (sarcastic/realism beat).
+- 40.25-41.75 "broke college kid" sketch sticker, porsche sticker pop at top; captions bottom.
+- 42.0-42.5 B&W tight close-up punch-in (zoom ~150%) reaction beat (silent look).
+- 43.0 "yeah / we're / not / doing / that" stacked.
+- 45.75 calendar sticker (clip) top; 46.5 "every day" calendar icon sticker.
+- 47.0 "to / get / closer / to your / goal".
+- 48.0 orange flash -> "Step 4: Put everything together in Canva" italic.
+- 49.75 typewriter card "Pick any basic template".
+- 52.0 corkboard sticker covers face (centre) "Add your picture & Write down bullet points below it."
+- 53.75-55 pink swirl starry bg, Pinterest logo top, laptop screen recording framed in centre, caption "is your go-to, of course".
+- 56.75 tight crop jump "print it"(pink), "or make it", "your wallpaper"(pink).
+- 58.5 "and lastly / guys(pink)"; 58.75 typewriter card "always belive things can happen!"
+- 60.5-61.75 collage of her own beach photos on ocean bg.
+- 62-63.75 pink swirl bg: Instagram profile screenshot (87.6K followers), then mirror selfie photo with yellow star stickers at corners.
+- 66.25 "which / has / actually / happened"; 68.0 "365 / days / can / change / alot".
+- 69.75 corkboard sticker top "Go make that visionboard" end CTA; fade to dark 71.0.
+- Colour: warm, slightly pink/rosy; skin warm; soft glow.
+
+## v5 (45s) Plum BodyLovin' event vlog (brand collab) — DIFFERENT FORMAT
+- No talking head; vlog B-roll + on-screen text captions (bold white sans, small, sentence case, centre ~65% height, subtle shadow), likely voiceover or text-only w/ music.
+- Hook 0-3s: title big cream/white bold + script font ("We went on hunt Bangalore" / "to find the BEST Smelling Body lotion") with red star sticker, red bow sticker. Title on top-third.
+- 4.75 "Hosted by Plum BodyLovin'" + star emoji sticker.
+- Cuts ~1.2-2.5s, every caption line ≈ one shot.
+- 11.5 "STOP" sign sticker pink + "hold on" pink bow sticker, "why helmets?" cream.
+- 19.75/22.25 picture-in-picture face-cam rounded square top-right (selfie reaction) over POV.
+- 23.5 "VANILLA!" big cream; 25 "OFC FOUND IT!" + cat-with-sunglasses meme sticker.
+- Product hero shots, application on arm, ends 42.5 "Go grab yours!".
+
+## v1 (100s) Creator 101 ep1 "How NOT to find your niche" — teal turtleneck, same bedroom
+- 0-0.5 hook with PROP: holds mini whiteboard "CONTENT -> $$$" close to lens (foreground); small white captions "I'm/gonna/teach you".
+- 0.75 jump cut (whiteboard closer/tilted), "how to / make / content" big white stacked (3 lines, ~7% H each) top-third; red star sticker spins/moves around; red small typewriter subline "that actually gets you paid" at bottom (~80% H). Hook text = 0.75-2.9s.
+- 3.0 cut to wide: "welcome to" white + "CREATOR 101" cream condensed serif letter-by-letter reveal (~0.75s), 3.0-4.25.
+- 4.25+ small white 1-3 word captions top third; two-tier "for over / 3 years"(cream big), "Full-time / career".
+- 7.0 arc text "that's making me" around head; 7.75 "a sh*t / ton / of / money"(textured purple/teal photo-fill) stacked.
+- 9.25 "actually get paid" white big + falling dollar-bill overlay animation (money rain, ~1s) — literal visual for word.
+- 10.5 "Viral" mid. 11.0 jump cut tight w/ whiteboard prop (wiping), 11.75-12.5 white doodle constellation/chem overlay animation (same asset as v3 = recurring "thinking/brain" overlay).
+- 12.75 "Today's lesson:" teal small + white typewriter "How to NOT find your niche" (lesson title card on TH, ~2s).
+- 14.75-17.75 screenshot sticker: Google definition of "niche" (dark card w/ highlighted text, tape clip at top, pink hand-drawn arrow + cursor doodles), sits top 1/3 under caption, ~3s while defining.
+- 19.5 "you're a / human being" two-tier cream.
+- 20.25-21.75 B-ROLL full-screen: café laptop clip (interests/opinions), piano at sea-view window (& experiences) — each ~1-1.25s, caption continues on top. B-roll illustrates list words.
+- 22.75 "an onion" + onion cartoon sticker over head; 23.25 "you have layers" + concentric pink rings (onion cross-section) sticker above head.
+- 24-27.5 small white running captions; jump cuts alternate wide/tight (25.0->25.25 punch ~115%, 25.5 tighter ~125%, 25.75 back wide). Jump cuts land on new phrases.
+- 27.75 "too / vague" big white 2 words ~10% H, centered over face.
+- 28.25-30.5 prop: holds lip-gloss/marker tubes as "pillars"; "3 content pillars" cream SERIF (condensed serif, not sans) + "or umbrellas" small serif.
+- 30.75 yellow light-leak flash (1 frame) -> 31.0 "Pillar 1:" teal small + white typewriter "What do you do?".
+- 32-34.25 list captions accumulate staggered at different positions: "Are you a" + "college student?" left, "working a job?" right, "unemployed?" below (small white, offset diagonal, appear per word).
+- 35.5 italic quote "What are you up to these days" (italic sans, slanted) for reported speech.
+- 37.25 "Pro tip:" teal + "use your - age/city/college/profession" swapping last word per beat.
+- 39.5 "to give people / more context" two-tier white.
+- 42.0 "discover / your / content" big stacked.
+- 44.75-48 Example B-roll: cream textured paper bg w/ small navy stars, old reel shown framed centred (~65% W, ~65% H) with navy small caption above changing per phrase ("'A day in my life / as a 19-year-old / BBA student / at Christ University / Bangalore.'"). Paper colour + star colour matched to... (v1 navy stars, v3 dark red stars) => star colour themed per episode/outfit.
+- 48-51 small white running captions, wide/tight jump cuts.
+- 51.25-52.5 full-screen graphic: pale-yellow 2x2 grid infographic (College student / 9-5 professional / Entrepreneur / Figuring life out, bullet ideas) ~1.5s (freeze-frame read).
+- 52.75 yellow/orange light-leak (left edge burn) -> "Pillar 2:" teal + typewriter "Who you are?".
+- 54.0 "this / is / HUGE" stacked (HUGE caps).
+- 55.5-59.5 B-ROLL MONTAGE on list words: "food"(pizza), "fashion"(street walk), "culture"(saree + sparkler night), "favourite places"(aquarium bar), "relationships"(friends selfie, cheers drinks w/ face-cam PIP top-right), "makes you YOU"(outline text "YOU" over her in white tee in mall). Each b-roll 0.5-1.0s, cut ON the noun. caption stays top-third small white over b-roll.
+- 60.25-62.5 example section cream paper/navy stars framed old reel ("I'm Bengali and I love incorporating my culture into content").
+- 64.25 "talking about pop culture" party b-roll; 65.0 "travelling" plane-window b-roll (each ~0.75s).
+- 69.0 "what's inside / your brain" B-roll of her at high tea; 69.75 light-leak flash -> 70.0 "Pillar 3:" teal + typewriter "A/B TESTING".
+- 72.0 "This is your / experimental space" two-tier; 74.75 "Example:" -> 75.25-76.5 cream/navy-star frame old reel "the 'Shanaya Trend' going right now".
+- 77.25 b-roll "Visionboard" party group photo; 77.75-78.5 "Diwali outfit ideas" sparkler b-roll (re-used from 56.25 = b-roll reuse).
+- 78.75 "you / get / the / point / right?" stacked (last textured) + yellow light-leak at 79.75 into 80.0.
+- 80-89 long stretch of plain small captions, jump cuts every ~1.5-3s; minimal graphics in 2nd half body (pacing relaxes).
+- 89.5 punch-in tight "Well my friend" (~130%); 91.25 wide.
+- 91.5 "you / don't / need / a / niche" stacked (niche textured).
+- 93.25 "you need few / content pillars" cream serif; 93.75 arc text "that gives you room to grow".
+- 96.25 "Next lesson:" teal + typewriter "How to build a personal brand that actually stands out." ~2.3s.
+- 98.75 "Class is dismissed." sign-off, waves, fade to dark over last ~0.5s.
+- ACCENT COLOUR = OUTFIT COLOUR: v1 teal labels (teal top), v2 blue emphasis (blue stripes), v3 red/maroon labels+stars (maroon dress), v4 pink (pink theme). Example-frame star colour too (v1 navy, v3 dark red).
+
+## v2 (0-32s) "my October income" — blue/cream striped top, sits on bed, peeling orange (prop/activity while talking)
+- 0.0 hook: "Oct income" BLUE typewriter + "₹10,18,000" cream big w/ sparkle + white jasmine-flower doodle stickers (~3.5s holds, big number). Activity prop (peeling oranges) = visual hook.
+- 3.75 "Crazy" small; "crossed / ₹10,00,000 / in october" (blue).
+- 6.5 "just through / brand deals"(blue). 
+- 7.0-9.0 cream paper + yellow star doodles bg, old reel framed ("Dec income ₹7,35,913"), navy small caption above per phrase ("Remember this video from December 2025").
+- 10.75 "I wouldn't / share my / income" 3-tier.
+- 13.25 "Christmas(red) / came / early(cream) / in my / house(red)" stacked colour alternating + christmas stickers (baubles, candy cane, snowman, gifts) around frame corners. 14.5 laugh beat, punch-in tight.
+- 16.0 "me of / lying"(red). 16.75 "don't(cream) / give / a / f*ck" stacked.
+- 17.75-18.5 cream paper bg + spreadsheet screenshot (deal list) "here's some proof" + "(double check with my account if you want to) 😅" — receipts/proof insert.
+- 19.25 "Ok / serious"(blue) tight punch-in.
+- 19.75 arc text "let's talk about this".
+- 21.5-22.5 full-screen blue gingham + paper sheet w/ blue binder clip; list types in line by line "5 different source of income 1) Brand deals 2) UGC 3) 1:1 sessions 4) Digital products 5) High ticket sales".
+- 23.25 "literally / just / one" stacked.
+- 24.5 "Brand / Deals(blue) & UGC(blue)" placed left/right.
+- 25.75-28.75 BG replaced w/ light grey paper + navy asterisk doodles; creator cutout centered; grid of 6 thumbnails of brand deal reels pop in one by one at top (2 rows x3); caption "16 Brand Deals / 1 UGC Video / in October" small white mid.
+- 29-32 small captions; 30.25 "thanks to / my editor". Jump cuts wide/tight.
+- 32.5 arc text "worked in my favour". 33.5 numbered section header ON TALKING HEAD (no card here): "1. SEASON + PERSONALISATION" blue caps bold w/ white "1." — fades/wipes in L->R (33.5 partially transparent). Similar "2. AVAILABILITY & EXECUTION" 46.0, "3. LANGUAGE" 56.75, "3.(sic) PRICING" 63.0. Header persists ~1-2s while next captions run beside.
+- 34.25-34.5 B-roll "Durga Puja" white script-font title over pandal footage (0.5s). 40.0 "Pujo related" script over night lights b-roll (0.75s).
+- 41.75 b-roll "my family", 42.25 "my household", 42.75 "my culture" — each 0.5s B-roll on the list noun, two-tier caption. 
+- 45.0 sunset ghat b-roll w/ arc text "buying into your world" around her head (arc text on b-roll too).
+- 49.25 b-roll in car w/ earphones "within the / same day". 50.25 "even / during / Durga / Puja"(script, white).
+- 52.25-54.5 grey-blue checker bg + cutout + grid of 4-6 thumbnails popping "30 videos that month including my organic content".
+- 55.0 "My soul left / my body" -> BG swapped to heavenly clouds/sunbeam (meme literal background) for ~1.5s, punch in.
+- 60.5-62.75 cream paper yellow stars framed old reels, navy captions.

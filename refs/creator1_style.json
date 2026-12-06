@@ -1,0 +1,89 @@
+{
+  "style_id": "creator1",
+  "source": {"creator": "monsoon.dey", "drive_folder": "1qpciwCYXFYvtgoJc780g0K2CK-R2802s", "videos": ["Df_wNT_yvUZ", "DgIYcohSQ-y", "DgQB7fYS9OL", "DgcJT6mSFwZ", "Dgh2GSJyfHb"], "resolution": [720, 1280], "fps": 30, "data_dir": "refs/creator1_data"},
+  "units": "times in seconds; sizes as fraction of frame height (H) or width (W); y measured from top of frame",
+  "formats": {
+    "talking_head_explainer": {
+      "confidence": "high (4 videos)",
+      "pacing": {
+        "shot_mean_s": [1.5, 1.71], "shot_median_s": [1.13, 1.71], "shot_p10_s": 0.5, "shot_p90_s": 3.1, "shot_min_s": 0.27, "shot_max_s": 5.3,
+        "cuts_per_min": [35, 40],
+        "hook": {"length_s": 3.0, "shots": [2, 3], "first_word_at_s": 0.0},
+        "first_15s_mean_shot_s": [2.0, 2.6], "middle_mean_shot_s": [1.24, 1.56], "last_20pct_mean_shot_s": [1.2, 2.8],
+        "remove_all_pauses": true, "speech_rate_wps": [4.1, 4.45],
+        "cut_trigger": "phrase boundary in speech", "cut_on_music_beat": false
+      },
+      "framing": {
+        "base": "seated medium shot, locked-off phone, slightly below eye level, top ~35% of frame empty wall for captions",
+        "face_height_wide_H": [0.13, 0.14], "face_center_y": 0.45,
+        "safe_zone": {"caption_band_y": [0.15, 0.35], "lower_caption_band_y": [0.65, 0.72], "keep_clear_bottom_y": 0.85}
+      },
+      "zoom": {
+        "kind": "snap_reframe_on_cut", "animated_zoom": false, "easing": "none (cut)",
+        "scale_vs_widest": {"p25": 1.05, "median": 1.18, "p75": 1.37, "p90": 1.5, "max": 2.08},
+        "punch_in_ratio": {"p10": 1.1, "median": 1.19, "p90": 1.5},
+        "pattern": "alternate wide/tight; ~70% of A-roll jump cuts change scale >8%",
+        "every_s": [3.9, 5.1],
+        "extreme_tight": {"scale": [1.6, 2.1], "use": "hook selfie, silent reaction beat, 'Ok serious'"}
+      },
+      "aroll_broll": {
+        "aroll_screen_pct": [74, 82], "true_broll_screen_pct": [2, 9], "receipts_insert_pct": [5, 11], "fullscreen_card_pct": [1.4, 22],
+        "broll": {"trigger": "each noun in a spoken list", "duration_s": {"min": 0.33, "mean": 0.7, "max": 1.13}, "captions_continue_on_top": true, "used_to_hide_jump_cuts": false, "source": "creator's own phone footage, reused"},
+        "receipts_insert": {"trigger": "referring to past content / proof", "duration_s": [1.3, 3.2], "layout": "old reel framed ~0.65W centred on cream textured paper with small doodle stars (accent colour); accent caption above frame swapping per phrase"},
+        "fullscreen_card": {"trigger": "list, definition, step summary", "duration_s": [1.0, 3.6], "styles": ["gingham+paper", "polka-dot+typewriter", "corkboard", "lined notebook", "chalkboard", "pale-yellow grid"], "item_reveal_interval_s": 0.4},
+        "bg_replacement": {"trigger": "literal punchline or stats", "examples": ["heavenly clouds on 'my soul left my body'", "Paris on 'dream life'", "paper + thumbnail grid on 'N brand deals'"], "duration_s": [1.2, 3.2]}
+      },
+      "captions": {
+        "always_on": true, "sync": "word onset, +/-1 frame", "words_per_caption": [1, 3], "case": "as spoken (lower/sentence); CAPS only for shouted emphasis",
+        "profanity": "starred in caption (sh*t), uncensored in audio",
+        "default": {"font": "grotesk sans medium (SF Pro / Helvetica Neue-like)", "color": "#ffffff", "glyph_box_H": [0.02, 0.03], "y_top": 0.19, "align": "center", "box": false, "shadow": "soft, faint", "animation": "hard swap per caption"},
+        "emphasis_two_tier": {"lead_glyph_box_H": 0.02, "emphasis_glyph_box_H": [0.045, 0.05], "emphasis_color": "accent or cream", "frequency_per_min": [6, 12]},
+        "stacked_build": {"glyph_box_H_per_line": [0.1, 0.12], "max_lines": 5, "width_W": [0.6, 0.8], "build": "one word per spoken word", "may_cover_face": true, "last_word_texture_fill": true, "duration_s": [0.5, 1.6], "every_s": [15, 20], "trigger": "punchline sentence of a beat"},
+        "arc_text": {"around": "head", "duration_s": 0.75, "per_video": [2, 4]},
+        "variants": ["colour-alternating stack", "scattered/tilted list items that accumulate", "italic quote for reported speech", "last-word swap list", "condensed cream serif for concept names", "calligraphic script for cultural/cute words"],
+        "move_to_lower_third_when_stickers_on_top": true
+      },
+      "colors": {
+        "accent_rule": "one accent per video matched to the outfit",
+        "examples": {"teal_outfit": "#a4efed", "blue_stripes": "#064cbd", "maroon_dress": "#d4242f", "pink_theme_estimated": "#f5c2ea"},
+        "cream_emphasis": "#fffda7", "cream_serif_title": "#ebddb3", "base_text": "#ffffff"
+      },
+      "section_headers": {"layout": "small accent label ('Pillar 1:' / 'Step 2:' / 'NUMBER 1:') + white typewriter title", "duration_s": [1.0, 2.3], "per_video": [3, 5], "preceded_by": "light_leak_flash", "alt_layout": "full-screen card: lined paper bg + creator cutout + label + two-tone title"},
+      "stickers": {
+        "trigger": "literal noun / concept word", "entrance": "pop on the word (no visible easing at 4 fps sampling)", "exit": "cut",
+        "size_W": [0.15, 0.35], "position": "top third or frame corners", "duration_s": [0.5, 3.0], "per_min": [2, 8],
+        "types": ["literal object cutouts", "brand/app logos", "screenshot cards with tape + doodle arrows", "animated number counter", "sparkle/star/flower doodles around titles", "white hand-drawn 'thinking' doodle overlay", "meme stickers", "facecam PIP top-right"]
+      },
+      "transitions": {
+        "default": "hard_cut",
+        "light_leak_flash": {"color": "yellow/orange-white", "duration_s": [0.1, 0.17], "where": "into each section header", "per_video": [4, 5]},
+        "end": {"type": "fade_to_black", "duration_s": [0.5, 0.7]},
+        "none_seen": ["whip", "slide", "zoom transition", "glitch"]
+      },
+      "color_grade": {
+        "warmth_R_minus_B_0_255": [37, 47], "luma_median_0_255": [127, 151], "contrast_luma_sd": [55, 66], "saturation_0_255": [78, 121],
+        "look": "warm daylight, soft, glowy skin, no grain/vignette/blur",
+        "bw_beat": {"trigger": "sarcastic / reality-check line or silent reaction", "duration_s": [0.75, 1.25], "paired_with": ["silent punch-in", "music stop-down"], "per_video": [0, 2]}
+      },
+      "audio": {
+        "music_bed": {"present": true, "genre": "light house / chill pop with celesta or vocal chops (model label)", "energy": "low-mid", "under_voice_db": [6, 10], "ducking": "unconfirmed"},
+        "master": {"integrated_lufs": -14, "lra_lu": [1.2, 4.6]},
+        "music_stop_down": {"duration_s": [0.3, 0.7], "trigger": "comedic/sarcastic beat, right before final line", "per_video": [1, 3]},
+        "sfx": {"density": "very low", "notes": "possible soft pops/dings on some graphic entries; most cuts silent (unconfirmed)"}
+      },
+      "structure": ["hook 0-3s: prop/activity + stacked or number title, first word at 0.0", "series/promise card 3-7s", "numbered sections each with flash + header", "noun-list B-roll and receipts inserts inside sections", "next-lesson tease / CTA", "sign-off line + fade to black"],
+      "signature_moves": ["classroom series packaging (CREATOR 101 / lesson / class dismissed)", "outfit-matched accent colour", "stacked word builds with textured last word", "arc text around head", "cream star paper receipts frame", "rapid noun-list B-roll", "wide/tight snap reframes", "B&W + music drop + silent punch-in", "light-leak flash into sections", "prop in the hook"]
+    },
+    "brand_vlog_recap": {
+      "confidence": "low (1 video)",
+      "pacing": {"shot_mean_s": 1.51, "shot_min_s": 0.57, "shot_max_s": 2.77, "cuts_per_min": 40, "hook_shots_in_3s": 3, "end_mean_shot_s": 2.2, "rule": "one narrated sentence per shot"},
+      "aroll_screen_pct": 0, "broll_screen_pct": 100,
+      "captions": {"font": "bold sans", "color": "#ffffff", "case": "sentence", "y_center": 0.65, "lines": 2, "shadow": true},
+      "hook_title": {"style": "cream bold sans + cursive script word + red star/bow stickers", "y": "top third", "duration_s": 3.2},
+      "accents": ["big cream reaction words", "meme stickers", "facecam PIP top-right", "product hero shot with bold italic name"],
+      "audio": {"voiceover": true, "speech_rate_wps": 4.4, "music_bed": "light upbeat", "integrated_lufs": -14},
+      "end": "CTA line ('Go grab yours!') on casual shot"
+    }
+  },
+  "uncertain": ["zoom % from noisy face detection (+/-5-8%)", "font identities guessed", "pink accent estimated", "SFX presence unconfirmed", "music ducking unconfirmed", "hand-labelled boundaries +/-0.25s", "brand_vlog_recap from a single sample"]
+}

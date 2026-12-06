@@ -1,0 +1,147 @@
+time,type,duration,details,trigger
+0.00,caption,0.75,small white 1-word captions top third (I'm/gonna/teach you); prop whiteboard CONTENT->$$$ held to lens,speech: I'm going
+0.75,caption,2.20,STACKED big white 'how to / make / content' builds word-by-word top third,speech: you how to
+0.75,sticker,2.20,red star sticker drifting/spinning around the whiteboard,speech: you how to
+1.75,text_title,1.15,red small typewriter subline 'that actually gets you paid' bottom third,speech: that actually gets
+2.90,cut,0.00,jump cut (same setup),speech: you paid. Welcome
+2.90,zoom,1.33,snap reframe 0.96x -> 1.06x of widest framing (on the cut),speech: you paid. Welcome
+3.00,text_title,1.25,'welcome to' + CREATOR 101 cream condensed serif letter-by-letter reveal (series brand),speech: paid. Welcome to
+4.23,cut,0.00,jump cut (same setup),speech: 101. I've been
+5.25,caption,0.75,two-tier: 'for over' small + '3 years' cream big,speech: over 3 years
+7.00,caption,0.75,ARC text 'that's making me' around head,speech: -time career. That's
+7.03,cut,0.00,jump cut (same setup),speech: career. That's making
+7.75,caption,1.00,STACKED 'a sh*t / ton / of / money' - last word photo-texture fill,speech: me a shit
+8.67,cut,0.00,jump cut (same setup),speech: money. So if
+8.67,zoom,2.30,snap reframe 0.99x -> 1.32x of widest framing (on the cut),speech: money. So if
+9.25,sticker,1.00,falling dollar bills overlay on 'actually get paid',speech: to actually get
+10.90,sfx,0.50,music bed stop-down / drop (earshot),"speech: go viral, class"
+10.97,cut,0.00,jump cut (same setup),"speech: go viral, class"
+10.97,zoom,1.73,snap reframe 1.32x -> 1.56x of widest framing (on the cut),"speech: go viral, class"
+11.75,sticker,0.90,white hand-drawn doodle/constellation overlay animating around head (thinking),"speech: viral, class is"
+12.70,cut,0.00,jump cut (same setup),speech: session. Today's lesson
+12.70,zoom,5.27,snap reframe 1.56x -> 1.08x of widest framing (on the cut),speech: session. Today's lesson
+12.75,text_title,2.00,'Today's lesson:' teal + white typewriter 'How to NOT find your niche',speech: session. Today's lesson
+14.75,sticker,3.00,"Google definition screenshot card w/ tape + pink doodle arrow & cursor, top third",speech: your niche. A
+17.97,cut,0.00,jump cut (same setup),speech: around. But here's
+17.97,zoom,1.27,snap reframe 1.08x -> 1.46x of widest framing (on the cut),speech: around. But here's
+19.23,cut,0.00,jump cut (same setup),speech: it. You are
+19.23,zoom,1.10,snap reframe 1.46x -> 1.02x of widest framing (on the cut),speech: it. You are
+19.50,caption,0.50,two-tier 'you're a / human being',speech: are a human
+20.33,broll_in,0.80,broll: cafe laptop - 'interests/opinions',"speech: multiple interests, opinions"
+20.33,cut,0.00,aroll -> broll,"speech: multiple interests, opinions"
+21.13,broll_in,0.97,broll: piano sea view - '& experiences',speech: opinions and experiences.
+21.13,cut,0.00,broll -> broll,speech: opinions and experiences.
+22.10,cut,0.00,broll -> aroll,speech: experiences. You're literally
+22.75,sticker,0.50,onion cartoon sticker on 'an onion',"speech: like an onion,"
+23.13,cut,0.00,jump cut (same setup),"speech: onion, you have"
+23.13,zoom,0.67,snap reframe 1.11x -> 1.30x of widest framing (on the cut),"speech: onion, you have"
+23.25,sticker,0.50,pink concentric rings (onion layers) behind head on 'layers',speech: you have layers.
+23.80,cut,0.00,jump cut (same setup),speech: layers. Then why
+23.80,zoom,1.13,snap reframe 1.30x -> 1.08x of widest framing (on the cut),speech: layers. Then why
+24.93,cut,0.00,jump cut (same setup),speech: yourself to just
+24.93,zoom,0.37,snap reframe 1.08x -> 1.18x of widest framing (on the cut),speech: yourself to just
+25.30,cut,0.00,jump cut (same setup),speech: just one thing?
+25.57,cut,0.00,jump cut (same setup),speech: one thing? Now
+25.87,cut,0.00,jump cut (same setup),speech: thing? Now that
+27.70,cut,0.00,jump cut (same setup),"speech: everything, too vague."
+27.70,zoom,0.63,snap reframe 1.12x -> 1.23x of widest framing (on the cut),"speech: everything, too vague."
+27.75,caption,0.50,STACKED 'too / vague' huge over face,"speech: everything, too vague."
+28.33,cut,0.00,jump cut (same setup),speech: vague. That's why
+29.75,caption,1.00,cream SERIF '3 content pillars / or umbrellas',speech: three content pillars
+30.77,cut,0.00,jump cut (same setup),speech: pillars umbrella. First
+30.77,transition,0.15,yellow light-leak flash into section header,speech: pillars umbrella. First
+30.77,zoom,1.23,snap reframe 1.27x -> 0.99x of widest framing (on the cut),speech: pillars umbrella. First
+31.00,text_title,1.00,'Pillar 1:' teal + typewriter 'What do you do?',"speech: umbrella. First up,"
+32.00,caption,2.25,scattered list captions accumulate at offset positions (college student? / working a job? / unemployed?),speech: you do? Are
+32.00,cut,0.00,jump cut (same setup),speech: you do? Are
+34.43,cut,0.00,jump cut (same setup),"speech: unemployed? Basically, if"
+34.43,zoom,1.00,snap reframe 1.00x -> 1.28x of widest framing (on the cut),"speech: unemployed? Basically, if"
+35.43,cut,0.00,jump cut (same setup),speech: asks you what
+35.43,zoom,1.90,snap reframe 1.28x -> 1.05x of widest framing (on the cut),speech: asks you what
+35.50,caption,1.00,italic slanted quote caption for reported speech,speech: asks you what
+37.25,text_title,1.75,'Pro tip:' teal + 'use your - age/city/college/profession' last word swaps per beat,speech: tell them? Prodib
+37.33,cut,0.00,jump cut (same setup),speech: them? Prodib use
+37.33,zoom,3.00,snap reframe 1.05x -> 1.18x of widest framing (on the cut),speech: them? Prodib use
+40.33,cut,0.00,jump cut (same setup),speech: context. These also
+42.00,caption,0.75,STACKED 'discover / your / content',speech: help people discover
+43.07,cut,0.00,jump cut (same setup),"speech: content. Example, this"
+44.83,cut,0.00,aroll -> example_frame,speech: in college. A
+44.83,graphic_in,3.24,example_frame: old reel framed on cream paper navy stars,speech: in college. A
+48.07,cut,0.00,example_frame -> aroll,speech: Bangor. If you
+51.37,cut,0.00,aroll -> graphic,speech: job. Few more
+51.37,graphic_in,1.40,graphic: 2x2 content-idea grid card,speech: job. Few more
+52.77,cut,0.00,graphic -> aroll,"speech: screenshot. Second pillar,"
+52.77,transition,0.15,orange light-leak edge burn,"speech: screenshot. Second pillar,"
+53.00,text_title,1.00,'Pillar 2:' teal + typewriter 'Who you are?',"speech: screenshot. Second pillar,"
+54.00,caption,1.10,STACKED 'this / is / HUGE',speech: you are. This
+54.00,cut,0.00,jump cut (same setup),speech: you are. This
+54.00,zoom,1.13,snap reframe 1.23x -> 1.36x of widest framing (on the cut),speech: you are. This
+55.13,cut,0.00,jump cut (same setup),speech: huge. Your parent
+55.13,zoom,0.47,snap reframe 1.36x -> 1.08x of widest framing (on the cut),speech: huge. Your parent
+55.60,broll_in,0.33,broll: food,"speech: parent and food,"
+55.60,cut,0.00,aroll -> broll,"speech: parent and food,"
+55.93,broll_in,0.44,broll: fashion,"speech: and food, fashion,"
+55.93,cut,0.00,broll -> broll,"speech: and food, fashion,"
+56.37,broll_in,0.43,broll: culture,"speech: fashion, culture, your"
+56.37,cut,0.00,broll -> broll,"speech: fashion, culture, your"
+56.80,broll_in,0.47,broll: favourite places,"speech: your favorite places,"
+56.80,cut,0.00,broll -> broll,"speech: your favorite places,"
+57.27,broll_in,0.46,broll: friends,"speech: favorite places, relationships."
+57.27,cut,0.00,broll -> broll,"speech: favorite places, relationships."
+57.73,broll_in,0.50,broll: relationships + PIP facecam,"speech: places, relationships. Anything"
+57.73,cut,0.00,broll -> broll,"speech: places, relationships. Anything"
+57.75,sticker,0.50,facecam PIP rounded square top-right over B-roll,"speech: places, relationships. Anything"
+58.23,cut,0.00,broll -> aroll,speech: relationships. Anything that
+58.77,broll_in,1.00,broll: 'makes you YOU' mall,"speech: that makes you,"
+58.77,cut,0.00,aroll -> broll,"speech: that makes you,"
+59.50,caption,0.25,outline-text 'YOU' over B-roll,"speech: you, you. For"
+59.77,cut,0.00,broll -> aroll,"speech: you. For example,"
+60.30,cut,0.00,aroll -> example_frame,"speech: example, I am"
+60.30,graphic_in,1.17,example_frame: old reel framed,"speech: example, I am"
+61.47,cut,0.00,example_frame -> example_frame,speech: incorporating my culture
+62.87,cut,0.00,example_frame -> aroll,speech: content. Maybe you're
+64.27,broll_in,0.73,broll: pop culture party,"speech: fashion, talking about"
+64.27,cut,0.00,aroll -> broll,"speech: fashion, talking about"
+65.00,broll_in,0.67,broll: travelling plane,"speech: pop culture, traveling."
+65.00,cut,0.00,broll -> broll,"speech: pop culture, traveling."
+65.67,cut,0.00,broll -> aroll,speech: traveling. Because people
+68.90,broll_in,0.93,broll: high tea 'what's inside your brain',speech: .K .A. what's
+68.90,cut,0.00,aroll -> broll,speech: .K .A. what's
+69.83,cut,0.00,broll -> aroll,"speech: your brain. Lastly,"
+69.83,transition,0.15,yellow light-leak flash,"speech: your brain. Lastly,"
+70.00,text_title,1.00,'Pillar 3:' teal + typewriter 'A/B TESTING',"speech: brain. Lastly, A"
+71.27,cut,0.00,jump cut (same setup),speech: testing. Now this
+72.80,cut,0.00,jump cut (same setup),"speech: space. Basically, experiment"
+74.83,cut,0.00,jump cut (same setup),"speech: covered before. Example,"
+74.83,zoom,0.53,snap reframe 1.12x -> 1.04x of widest framing (on the cut),"speech: covered before. Example,"
+75.37,cut,0.00,aroll -> example_frame,"speech: Example, the shenaya"
+75.37,graphic_in,1.30,example_frame: Shanaya trend reel,"speech: Example, the shenaya"
+76.67,cut,0.00,example_frame -> aroll,speech: now. For new
+77.17,broll_in,0.53,broll: visionboard party,"speech: new years, vision"
+77.17,cut,0.00,aroll -> broll,"speech: new years, vision"
+77.70,broll_in,1.13,broll: diwali outfit,"speech: vision board, Diwali"
+77.70,cut,0.00,broll -> broll,"speech: vision board, Diwali"
+78.75,caption,1.00,STACKED 'you / get / the / point / right?' last textured,speech: ideas. You get
+78.83,cut,0.00,broll -> aroll,speech: ideas. You get
+79.77,cut,0.00,jump cut (same setup),"speech: point, right? Now"
+79.77,zoom,2.47,snap reframe 1.22x -> 1.13x of widest framing (on the cut),"speech: point, right? Now"
+79.83,transition,0.15,yellow light-leak flash,speech: right? Now don't
+82.23,cut,0.00,jump cut (same setup),speech: strategy. I would
+85.03,cut,0.00,jump cut (same setup),speech: pillars. Which will
+86.33,cut,0.00,jump cut (same setup),speech: identity. And the
+86.33,zoom,3.13,snap reframe 1.11x -> 0.99x of widest framing (on the cut),speech: identity. And the
+89.47,cut,0.00,jump cut (same setup),speech: works. Well my
+89.47,zoom,1.67,snap reframe 0.99x -> 1.32x of widest framing (on the cut),speech: works. Well my
+91.13,cut,0.00,jump cut (same setup),"speech: it. Remember, you"
+91.13,zoom,3.67,snap reframe 1.32x -> 0.99x of widest framing (on the cut),"speech: it. Remember, you"
+91.50,caption,0.75,STACKED 'you / don't / need / a / niche' last textured,"speech: Remember, you don't"
+93.25,caption,0.50,cream serif 'content pillars' two-tier,speech: need few pointed
+93.75,caption,0.75,ARC 'that gives you room to grow',speech: pillars that gives
+94.80,cut,0.00,jump cut (same setup),speech: to grow. With
+96.25,text_title,2.30,'Next lesson:' teal + typewriter next-episode tease,speech: next lesson. How
+96.57,cut,0.00,jump cut (same setup),speech: next lesson. How
+96.57,zoom,2.07,snap reframe 1.04x -> 1.30x of widest framing (on the cut),speech: next lesson. How
+98.63,cut,0.00,jump cut (same setup),speech: out. Class is
+98.63,zoom,1.82,snap reframe 1.30x -> 1.05x of widest framing (on the cut),speech: out. Class is
+98.75,text_title,1.70,'Class is dismissed.' sign-off,speech: out. Class is
+99.70,transition,0.70,fade to black,speech: is dismissed.

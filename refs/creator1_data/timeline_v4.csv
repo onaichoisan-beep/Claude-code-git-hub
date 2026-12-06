@@ -1,0 +1,104 @@
+time,type,duration,details,trigger
+0.00,caption,1.75,tight selfie hook; 'vision board' pink big + script '& Pretty'; collage photos pop behind head,speech: If your
+1.75,caption,1.20,STACKED white/pink 'You're / probably / doing / it / wrong' + white sparkle stars,"speech: and pretty, you're"
+2.97,cut,0.00,jump cut (same setup),speech: it wrong. It's
+2.97,zoom,2.37,snap reframe 1.66x -> 1.55x of widest framing (on the cut),speech: it wrong. It's
+3.00,caption,1.00,two-tier italic serif 'It's almost' + pink '2027',speech: wrong. It's almost
+4.00,caption,1.60,STACKED 'I / Need / you(red)' then 'to / LOCK IT' pink caps,"speech: so guys, I"
+5.33,cut,0.00,jump cut (same setup),speech: lock it. You're
+5.33,zoom,3.57,snap reframe 1.55x -> 1.18x of widest framing (on the cut),speech: lock it. You're
+5.75,sticker,3.00,"tilted photo stickers pop on each noun: mansion, Porsche, diamond ring, Paris proposal; captions move to bottom third","speech: putting a mansion,"
+8.90,cut,0.00,jump cut (same setup),speech: Paris. I get
+9.50,color_change,1.20,background replaced with Paris/Eiffel 'dream life',speech: okay? We all
+9.50,cut,0.00,aroll -> aroll_composite,speech: okay? We all
+9.50,graphic_in,1.17,aroll_composite: Paris bg replacement,speech: okay? We all
+10.67,cut,0.00,aroll_composite -> aroll,speech: life. But these
+11.50,caption,0.75,italic 'end' + pink 'milestones',speech: end milestones. What
+11.87,cut,0.00,jump cut (same setup),speech: end milestones. What
+11.87,zoom,1.57,snap reframe 0.88x -> 1.04x of widest framing (on the cut),speech: end milestones. What
+12.75,caption,1.00,STACKED 'to / get / there',speech: roadmap to get
+13.43,cut,0.00,jump cut (same setup),speech: there? So let
+14.00,text_title,1.70,typewriter 'How to make a' + angled 'ridiculously boring' + corkboard 'visionboard' sticker,speech: show you how
+15.73,cut,0.00,aroll -> graphic,speech: board that actually
+15.73,graphic_in,1.70,graphic: typewriter card,speech: board that actually
+17.37,transition,0.15,white/yellow flash,speech: your dreams. Step
+17.43,cut,0.00,graphic -> aroll,"speech: dreams. Step one,"
+17.50,text_title,1.75,'Step 1:' pink + italic serif typewriter 'Divide your life into 6 buckets',"speech: dreams. Step one,"
+19.30,cut,0.00,aroll -> graphic,"speech: buckets. Career, finances,"
+19.30,graphic_in,2.77,graphic: life-bucket tags on gingham,"speech: buckets. Career, finances,"
+19.50,sticker,2.50,"6 plaque tags pop ~0.4s apart (Career, Finances...)","speech: buckets. Career, finances,"
+22.07,cut,0.00,graphic -> aroll,"speech: personal growth. Here,"
+23.27,cut,0.00,jump cut (same setup),"speech: pay attention, be"
+23.27,zoom,0.33,snap reframe 1.76x -> 1.16x of widest framing (on the cut),"speech: pay attention, be"
+23.37,transition,0.15,flash,"speech: attention, be ridiculously"
+23.50,text_title,1.50,'Step 2: Be ridiculously specific.',"speech: attention, be ridiculously"
+23.60,cut,0.00,jump cut (same setup),speech: be ridiculously specific.
+24.83,cut,0.00,jump cut (same setup),speech: specific. Don't just
+25.90,cut,0.00,aroll -> graphic,"speech: fit, but what's"
+25.90,graphic_in,2.10,graphic: corkboard bullets sunburst,"speech: fit, but what's"
+26.00,sticker,2.00,weighing scale / flexed arm photo stickers pop on corkboard,"speech: fit, but what's"
+28.00,cut,0.00,graphic -> aroll,"speech: build? Same, don't"
+30.50,sticker,1.10,"landmark stickers (Statue of Liberty, Eiffel, Pisa, Sphinx)",speech: specific on which
+30.53,cut,0.00,aroll -> graphic,speech: specific on which
+30.53,graphic_in,1.10,graphic: typewriter + landmark stickers,speech: specific on which
+31.63,cut,0.00,graphic -> aroll,speech: places. Be as
+32.00,caption,0.75,STACKED 'be / as / detailed / as / f*ck',speech: Be as detailed
+32.93,cut,0.00,jump cut (same setup),"speech: as possible. Now,"
+33.03,transition,0.15,orange light-leak flash,"speech: possible. Now, break"
+33.25,text_title,2.50,'Step 3:' italic typewriter goal line,"speech: Now, break these"
+33.27,cut,0.00,jump cut (same setup),"speech: Now, break these"
+36.10,cut,0.00,jump cut (same setup),speech: days. I'm all
+36.10,zoom,1.80,snap reframe 1.14x -> 0.96x of widest framing (on the cut),speech: days. I'm all
+37.90,cut,0.00,jump cut (same setup),"speech: ambitious, but let's"
+37.90,zoom,1.77,snap reframe 0.96x -> 1.47x of widest framing (on the cut),"speech: ambitious, but let's"
+38.75,color_change,0.75,switch to black & white on 'little realistic too',speech: little realistic too.
+39.67,cut,0.00,jump cut (same setup),speech: too. Like going
+39.67,zoom,2.43,snap reframe 1.47x -> 1.19x of widest framing (on the cut),speech: too. Like going
+40.25,sticker,1.50,'broke college kid' sketch + Porsche sticker pop,speech: from a broke
+42.10,color_change,0.75,B&W tight 208% punch-in silent reaction + music stop,"speech: one year? Yeah,"
+42.10,cut,0.00,jump cut (same setup),"speech: one year? Yeah,"
+42.10,zoom,0.73,snap reframe 1.19x -> 2.08x of widest framing (on the cut),"speech: one year? Yeah,"
+42.55,sfx,0.50,music bed stop-down / drop (earshot),"speech: year? Yeah, we're"
+42.83,cut,0.00,jump cut (same setup),"speech: year? Yeah, we're"
+43.00,caption,1.00,STACKED 'yeah / we're / not / doing / that',"speech: year? Yeah, we're"
+43.10,cut,0.00,jump cut (same setup),"speech: year? Yeah, we're"
+44.13,cut,0.00,jump cut (same setup),"speech: that. Instead, write"
+44.13,zoom,3.80,snap reframe 1.32x -> 1.18x of widest framing (on the cut),"speech: that. Instead, write"
+45.75,sticker,1.00,calendar stickers,speech: take every month
+47.93,cut,0.00,jump cut (same setup),speech: your goals. Last
+47.97,transition,0.15,orange flash,speech: your goals. Last
+48.00,text_title,1.75,'Step 4: Put everything together in Canva',speech: your goals. Last
+48.27,cut,0.00,jump cut (same setup),"speech: goals. Last step,"
+49.77,cut,0.00,aroll -> graphic,speech: in Canva. Pick
+49.77,graphic_in,1.30,graphic: typewriter 'pick any template',speech: in Canva. Pick
+51.07,cut,0.00,graphic -> aroll,speech: template you can
+52.00,sticker,1.80,corkboard sticker over face (instruction),speech: pictures. Maybe write
+53.87,cut,0.00,aroll -> graphic,speech: you're done. Printers
+53.87,graphic_in,1.36,graphic: pinterest laptop on swirl bg,speech: you're done. Printers
+53.87,sticker,1.30,Pinterest logo + laptop screen recording,speech: you're done. Printers
+55.23,cut,0.00,graphic -> aroll,speech: course. I linked
+56.75,caption,1.25,pink 'print it' / 'your wallpaper' alternating white,"speech: last year, printed"
+56.87,cut,0.00,jump cut (same setup),"speech: year, printed to"
+56.87,zoom,1.07,snap reframe 0.98x -> 1.44x of widest framing (on the cut),"speech: year, printed to"
+57.93,cut,0.00,jump cut (same setup),speech: your wallpaper. And
+57.93,zoom,0.83,snap reframe 1.44x -> 1.01x of widest framing (on the cut),speech: your wallpaper. And
+58.77,cut,0.00,aroll -> graphic,"speech: guys, always believe"
+58.77,graphic_in,1.70,graphic: typewriter 'always believe',"speech: guys, always believe"
+60.47,cut,0.00,graphic -> graphic,speech: can happen. My
+60.47,graphic_in,1.43,graphic: beach photo collage,speech: can happen. My
+61.90,cut,0.00,graphic -> graphic,"speech: Bali, getting closer"
+61.90,graphic_in,1.13,graphic: IG profile + photo on swirl bg,"speech: Bali, getting closer"
+63.03,cut,0.00,graphic -> graphic,"speech: to 100K, getting"
+64.03,cut,0.00,graphic -> aroll,"speech: shape, everything I"
+66.20,cut,0.00,jump cut (same setup),"speech: earlier, which has"
+66.20,zoom,1.07,snap reframe 1.00x -> 1.46x of widest framing (on the cut),"speech: earlier, which has"
+66.25,caption,1.00,STACKED 'which / has / actually / happened',"speech: earlier, which has"
+67.27,cut,0.00,jump cut (same setup),"speech: happened. Trust me,"
+67.27,zoom,1.43,snap reframe 1.46x -> 1.04x of widest framing (on the cut),"speech: happened. Trust me,"
+68.00,caption,1.60,STACKED '365 / days / can / change / alot',"speech: me, 365 days"
+68.70,cut,0.00,jump cut (same setup),speech: days can change
+68.70,zoom,0.47,snap reframe 1.04x -> 1.50x of widest framing (on the cut),speech: days can change
+69.17,cut,0.00,jump cut (same setup),speech: change a lot.
+69.70,cut,0.00,jump cut (same setup),speech: lot. Go make
+69.75,sticker,1.50,corkboard sticker CTA 'Go make that visionboard' top,speech: lot. Go make
+70.60,transition,0.70,fade to black,speech: vision board.
