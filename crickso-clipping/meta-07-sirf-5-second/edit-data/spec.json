@@ -1,0 +1,12 @@
+{
+ "clips": {"a": "/tmp/claude-0/-home-user-Claude-code-git-hub/277643db-bb41-5445-b883-1ce6dd8b34cf/scratchpad/meta/40_VID-20261201-WA0004.mp4"},
+ "segments": [["a",0.45,5.75,1.0],["a",5.75,10.95,1.0],["a",10.95,14.20,1.15]],
+ "title": ["sach mein sirf 5 second liye", "laugh"],
+ "captions": [
+  ["a",0.60,2.20,"can i have 5 seconds of your time?"],["a",4.58,5.75,"just 5 seconds"],
+  ["a",11.00,11.95,"jaayein?"],["a",12.08,12.98,"ho gaye, 5 seconds ho gaye"],["a",13.00,14.20,"ab ja sakte hain"]
+ ],
+ "stickers": [["a",6.20,10.95,"eyes"],["a",12.08,14.20,"laugh"]],
+ "sfx": [["a",0.45,"whoosh"],["a",10.95,"pop"],["a",12.08,"ding"]],
+ "bgm_seed": 7
+}
