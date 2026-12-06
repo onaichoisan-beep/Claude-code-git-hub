@@ -119,6 +119,10 @@ run([sys.executable, "-I", f"{HERE}/bgm.py", f"{WD}/bgm.wav", f"{DUR:.3f}", str(
 # ---------- filter graph ----------
 inputs, idx = [], {}
 for k, f in spec["clips"].items(): idx[k] = len(inputs) // 2; inputs += ["-i", f]
+# low-res sources (WhatsApp copies, ~480x640 @ <1 Mbps) get no big punch-ins, a light
+# denoise before the upscale (hides block artefacts) and a light sharpen after it
+lowres = {k: min(int(x) for x in probe(f, "width,height").split(",")[:2]) < 1000 for k, f in spec["clips"].items()}
+ZMAX_LOW = 1.06
 hdr = {k: probe(f, "color_transfer").startswith(("arib-std-b67", "smpte2084")) for k, f in spec["clips"].items()}
 TONEMAP = "zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
 fc, cat = [], ""
@@ -126,10 +130,14 @@ for i, g in enumerate(segs):
     k = idx[g["clip"]]
     v = f"[{k}:v]trim=start={g['a']:.4f}:end={g['b'] + 0.1:.4f},setpts=PTS-STARTPTS"
     if hdr[g["clip"]]: v += "," + TONEMAP
+    lo = lowres[g["clip"]]
+    z = min(g["z"], ZMAX_LOW) if lo else g["z"]
+    if lo: v += ",hqdn3d=1.5:1.5:3:3"
     v += f",scale={VW}:{VH}:force_original_aspect_ratio=increase:flags=lanczos,crop={VW}:{VH}"
-    if g["z"] > 1:
-        cw, ch = int(VW / g["z"]) // 2 * 2, int(VH / g["z"]) // 2 * 2
+    if z > 1:
+        cw, ch = int(VW / z) // 2 * 2, int(VH / z) // 2 * 2
         v += f",crop={cw}:{ch}:{(VW - cw) // 2}:{(VH - ch) // 2},scale={VW}:{VH}:flags=lanczos"
+    if lo: v += ",unsharp=5:5:0.7:5:5:0.0"
     v += f",setsar=1,fps={FPS},trim=end_frame={g['n']},setpts=PTS-STARTPTS,format=yuv420p[v{i}]"
     a = (f"[{k}:a]atrim=start={g['a']:.4f}:end={g['b']:.4f},asetpts=PTS-STARTPTS,aresample={SR},"
          f"aformat=channel_layouts=stereo,afade=t=in:d=0.01,afade=t=out:st={max(g['n']/FPS - 0.015, 0):.4f}:d=0.015[a{i}]")
@@ -137,7 +145,7 @@ for i, g in enumerate(segs):
 fc.append(f"{cat}concat=n={len(segs)}:v=1:a=1[cv][ca]")
 n_in = len(inputs) // 2
 inputs += ["-loop", "1", "-i", title_png(*spec["title"])]; t_in = n_in; n_in += 1
-fc.append(f"[cv]eq=contrast=1.06:saturation=1.15,pad={W}:{H}:0:{TOP}:black[p0]")
+fc.append(f"[cv]eq=contrast=1.03:saturation=1.08,pad={W}:{H}:0:{TOP}:black[p0]")
 fc.append(f"[p0][{t_in}:v]overlay=0:0:shortest=1[p1]")
 last = "p1"
 for j, (clip, a, b, name) in enumerate(spec.get("stickers", [])):
@@ -153,7 +161,7 @@ fc.append("[bgm0][key]sidechaincompress=threshold=0.05:ratio=4:attack=20:release
 fc.append(f"[{x_in}:a]aresample={SR},aformat=channel_layouts=stereo,volume=-4dB[sfx]")
 fc.append(f"[voice][bgm][sfx]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.9,afade=t=out:st={DUR - 0.3:.3f}:d=0.3,aresample={SR}[aout]")
 run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]",
-     "-t", f"{DUR:.3f}", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS),
+     "-t", f"{DUR:.3f}", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS),
      "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
      "-c:a", "aac", "-ar", str(SR), "-b:a", "192k", "-movflags", "+faststart", OUT])
 print(f"wrote {OUT} ({DUR:.2f}s)")
