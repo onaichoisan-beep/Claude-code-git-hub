@@ -1,0 +1,17 @@
+{
+ "clips": {"a": "/tmp/claude-0/-home-user-Claude-code-git-hub/277643db-bb41-5445-b883-1ce6dd8b34cf/scratchpad/meta/50_VID-20261203-WA0007.mp4"},
+ "segments": [["a",1.80,5.00,1.0],["a",7.70,11.10,1.0],["a",14.10,20.10,1.0],["a",20.45,22.75,1.0],
+              ["a",37.90,40.95,1.0],["a",40.95,43.20,1.25]],
+ "title": ["dost ke liye appeal kiya, not out", "sob"],
+ "captions": [
+  ["a",1.92,2.95,"hey, listen listen"],["a",2.98,3.72,"mera dost chapri hai"],["a",3.74,5.00,"aapko kuch bolna chahta hai"],
+  ["a",7.86,9.40,"ye language kaunsi hai?"],["a",9.60,11.10,"kya pata, chapri language"],
+  ["a",14.20,15.60,"date pe chalogi aap?"],["a",16.46,19.20,"date pe... poochh raha hai"],["a",19.36,20.10,"nahi"],
+  ["a",20.58,22.75,"nahi? toh crickso khelo"],
+  ["a",38.02,39.70,"main date pe nahi jaana chahti"],["a",39.72,40.95,"chapriyon ke saath nahi jaati"],
+  ["a",41.34,43.20,"chapriyon ke saath nahi jaati?"]
+ ],
+ "stickers": [["a",2.98,5.00,"eyes"],["a",39.72,43.20,"sob"]],
+ "sfx": [["a",1.80,"whoosh"],["a",19.36,"pop"],["a",39.72,"boom"]],
+ "bgm_seed": 4
+}

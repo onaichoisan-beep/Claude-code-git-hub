@@ -1,0 +1,14 @@
+{
+ "clips": {"a": "/tmp/claude-0/-home-user-Claude-code-git-hub/277643db-bb41-5445-b883-1ce6dd8b34cf/scratchpad/meta/73_VID-20261203-WA0101.mp4"},
+ "segments": [["a",0.60,12.10,1.0],["a",18.45,21.00,1.0],["a",21.00,23.00,1.25]],
+ "title": ["ek bite ka single bhi nahi diya", "sob"],
+ "captions": [
+  ["a",0.68,1.75,"ab dekhna bhai"],["a",1.78,3.40,"is ladki ke kaise maze leta hoon"],["a",3.76,4.50,"aap dekho"],
+  ["a",5.78,6.85,"excuse me yaar"],["a",6.90,8.60,"main apne dost ko"],["a",8.58,9.40,"ek snap bhej du isme se?"],
+  ["a",9.92,12.10,"theek hai, bhej do"],
+  ["a",18.62,19.90,"yaar main ek bite"],["a",19.92,21.00,"le lu isme se?"],["a",21.40,23.00,"nahi!"]
+ ],
+ "stickers": [["a",0.68,3.40,"smirk"],["a",21.40,23.00,"sob"]],
+ "sfx": [["a",0.60,"whoosh"],["a",18.45,"pop"],["a",21.40,"boom"]],
+ "bgm_seed": 5
+}
