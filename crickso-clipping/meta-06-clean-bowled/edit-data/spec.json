@@ -1,0 +1,13 @@
+{
+ "clips": {"a": "/tmp/claude-0/-home-user-Claude-code-git-hub/277643db-bb41-5445-b883-1ce6dd8b34cf/scratchpad/meta/02_IMG_2623.MOV"},
+ "segments": [["a",1.45,9.45,1.0],["a",19.20,21.90,1.0],["a",24.40,26.55,1.0],["a",26.55,28.55,1.2]],
+ "title": ["number maanga, clean bowled", "skull"],
+ "captions": [
+  ["a",1.60,2.45,"excuse me, ladies"],["a",3.86,5.30,"you guys are looking very good"],["a",5.45,6.40,"specially you"],
+  ["a",7.14,9.45,"aap pata hai, is saree mein..."],
+  ["a",24.76,25.60,"snapchat?"],["a",26.16,26.62,"number?"],["a",26.66,27.90,"nahi, we're not interested"],["a",27.98,28.55,"interested?"]
+ ],
+ "stickers": [["a",5.45,6.40,"smirk"],["a",26.66,28.55,"skull"]],
+ "sfx": [["a",1.45,"whoosh"],["a",19.20,"whoosh"],["a",24.76,"pop"],["a",26.66,"boom"]],
+ "bgm_seed": 6
+}
