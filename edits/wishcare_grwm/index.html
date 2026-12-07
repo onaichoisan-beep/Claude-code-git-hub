@@ -4,76 +4,94 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WishCare GRWM edit plan</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a calm editing-suite review sheet: the cut is the hero, the plan reads like an editor's notes.
-   IDEA: the reel on a monitor beside an edit decision list you can mark up.
-   PICTURE: the 9:16 preview with the creator1 overlays rendered live on top.
-   COLOUR and TYPE: charcoal monitor band, paper panel, mint accent taken from the pyjama set; Inter Tight, Instrument Serif in-frame.
-   LAYOUT: monitor and transport left, beat cards with 3 designs and notes right; stacks under 900px. */
-:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#121316);--panel:light-dark(#ffffff,#1b1c21);--ink:light-dark(#17181c,#ecebe6);--mute:light-dark(#62646c,#9a9ca5);--line:light-dark(#dedcd5,#2c2e35);--mon:#141519;--acc:#9ff0dc;--accd:light-dark(#0c7a63,#9ff0dc);--cream:#fffda7;--warn:#d9822b;--bad:#cf3b3b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: an editing-suite review sheet; the cut is the hero, the plan reads like an editor's notes.
+   IDEA: the reel on a monitor beside an edit decision list, each design shown next to the creator1 frame it copies.
+   PICTURE: the 9:16 preview, composited live (cutouts, paper cards, captions) over the re-cut 480p base.
+   COLOUR and TYPE: charcoal monitor band, paper panel, teal #a4efed taken from the pyjama set (same as creator1's v1 accent); Inter + Instrument Serif + Great Vibes in frame.
+   LAYOUT: monitor and transport left, style check + beat cards right; stacks under 900px. */
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:block}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:"Great Vibes";src:url(fonts/great-vibes-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:block}
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#121316);--panel:light-dark(#ffffff,#1b1c21);--ink:light-dark(#17181c,#ecebe6);--mute:light-dark(#5f616a,#9a9ca5);--line:light-dark(#dedcd5,#2c2e35);--mon:#141519;--acc:#a4efed;--accd:light-dark(#0b7471,#a4efed);--cream:#fffda7;--serif:#ebddb3;--navy:#1d2a6b;--warn:#c96f17;--bad:#cf3b3b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
-h1{font-size:clamp(24px,3vw,34px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700;letter-spacing:-.02em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter",system-ui,sans-serif;font-weight:500;overflow-x:clip}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.05;margin:0;text-wrap:balance;font-weight:600;letter-spacing:-.025em}
 .top{padding:18px max(3vw,16px) 6px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
 .top p{margin:0;color:var(--mute);font-size:14px}
 .wrap{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;padding:10px max(3vw,16px) 40px;align-items:start}
 .mon{background:var(--mon);border-radius:14px;padding:14px;color:#ecebe6;position:sticky;top:10px}
-.stage{position:relative;height:min(74vh,760px);aspect-ratio:9/16;max-width:calc(100vw - 60px);margin:0 auto;overflow:hidden;border-radius:6px;background:#000;container-type:size}
-.cam{position:absolute;inset:0}
-.cam video{width:100%;height:100%;object-fit:cover;display:block}
-.ov,.fx{position:absolute;inset:0;pointer-events:none}
-.tx{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;color:#fff;font-weight:600;letter-spacing:-.03em;line-height:1;text-shadow:0 .25cqh 1.2cqh rgba(0,0,0,.35)}
-.cap{font-size:2.5cqh;font-weight:500;top:18.5%}
-.cap.navy{color:#1d2a6e;text-shadow:none;top:10.5%;font-weight:600}
-.sm{font-size:2.5cqh;font-weight:500}.md{font-size:4.8cqh}.lg{font-size:10cqh;font-weight:600}.xl{font-size:14cqh;font-weight:700}
-.acc{color:var(--acc)}.cream{color:var(--cream)}.caps{text-transform:uppercase;letter-spacing:-.02em}
-.serif{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.01em;color:#f3e6bd}
-.script{font-family:"Pinyon Script",cursive;font-weight:400;letter-spacing:0;color:#fff}
-.it{font-style:italic}
-.tex{background:linear-gradient(115deg,#f7d6bf 5%,#c98f6c 35%,#9ff0dc 62%,#f3c5a8 90%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 .3cqh .8cqh rgba(0,0,0,.35))}
-.q{position:absolute;font-style:italic;font-size:3cqh;font-weight:600;color:#fff;text-shadow:0 .2cqh 1cqh rgba(0,0,0,.4);white-space:nowrap}
-.stk{position:absolute;transform:translate(-50%,-50%)}
-.stk svg{width:100%;height:auto;display:block;overflow:visible}
-.pop{animation:pop .2s cubic-bezier(.2,1.6,.4,1)}
-@keyframes pop{from{scale:.3;opacity:0}}
-.drift{animation:drift 3s ease-in-out infinite alternate}
-@keyframes drift{to{translate:0 -1.5cqh;rotate:18deg}}
-.fall{animation:fall 1.4s ease-in infinite}
-@keyframes fall{from{translate:0 -2cqh;opacity:0}20%{opacity:1}to{translate:0 6cqh;opacity:0}}
-.frame{position:absolute;inset:0;background:#f4eedf radial-gradient(#e9e1cc 1px,transparent 1.5px) 0 0/1.6cqh 1.6cqh}
-.frame .ph{position:absolute;left:17.5%;right:17.5%;top:17%;bottom:17%;border:.3cqh dashed #9aa0b8;display:grid;place-items:center;text-align:center;color:#4b5275;font-size:2.2cqh;padding:3cqh;background:#fbf8f0}
-.frame .st{position:absolute;font-size:3cqh;color:#1d2a6e}
-.type b{display:block;font-size:2.6cqh;font-weight:600;color:var(--acc);margin-bottom:.8cqh}
-.type span{font-size:4.6cqh}
-.type .serif{font-size:6.4cqh}
-@media (prefers-reduced-motion:reduce){.pop,.drift,.fall{animation:none}}
+.stage{position:relative;height:min(74vh,760px);aspect-ratio:9/16;max-width:calc(100vw - 60px);margin:0 auto;overflow:hidden;border-radius:6px;background:#000;container-type:size;font-family:"Inter",sans-serif}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:50% 40%}
+#v,#sunv,#mus{display:none}
+.lay{position:absolute;inset:0;pointer-events:none}
+/* in-frame type, sized to the reference: caption glyph box ~2.5% H, two-tier big ~5% H, stack ~11% H */
+.tx{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;color:#fff;line-height:1;letter-spacing:-.02em;text-shadow:0 .2cqh 1.3cqh rgba(0,0,0,.28)}
+.cap{font-size:3.3cqh;font-weight:500;top:18.5%}
+.cap.low{top:66%}.cap.navy{color:var(--navy);text-shadow:none;font-weight:600}
+.lead{font-size:3.1cqh;font-weight:500}
+.big{font-size:6.7cqh;font-weight:600;letter-spacing:-.045em;text-shadow:0 .2cqh 1.6cqh rgba(0,0,0,.34)}
+.stk{font-size:15cqh;font-weight:600;letter-spacing:-.055em;line-height:.9}
+.acc{color:var(--acc)}.cream{color:var(--cream)}.navyt{color:var(--navy);text-shadow:none}
+.serif{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.02em;color:var(--serif)}
+.big.serif{font-size:7.6cqh}
+.itserif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:0;color:#fff}
+.script{font-family:"Great Vibes",cursive;font-weight:400;letter-spacing:0;color:var(--cream);line-height:1.1;text-shadow:0 .2cqh 1.6cqh rgba(0,0,0,.4)}
+.tex{-webkit-background-clip:text;background-clip:text;color:transparent!important;background-size:cover;background-position:center;text-shadow:none;filter:drop-shadow(0 .25cqh .9cqh rgba(0,0,0,.3))}
+.tex-pyj{background-image:url(img/tex_pyj.jpg)}.tex-sun{background-image:url(img/tex_sun.jpg)}.tex-skin{background-image:url(img/tex_skin.jpg)}
+.hd{position:absolute;left:0;right:0;text-align:center}
+.hd b{display:block;font-size:3.1cqh;font-weight:600;color:var(--acc);letter-spacing:-.01em;text-shadow:0 .2cqh 1.2cqh rgba(0,0,0,.25)}
+.hd span{display:inline-block;font-size:4.3cqh;font-weight:500;color:#fff;letter-spacing:-.03em;margin-top:.6cqh;text-shadow:0 .2cqh 1.2cqh rgba(0,0,0,.28);white-space:nowrap}
+.hd.lw b{color:#fff;font-weight:500}
+.hd .serif{font-size:8.4cqh;color:var(--serif);letter-spacing:-.02em;text-shadow:0 .2cqh 1.4cqh rgba(0,0,0,.3)}
+.hd .itserif{font-size:6.2cqh;color:#fff;text-shadow:0 .2cqh 1.8cqh rgba(0,0,0,.5)}
+.hd.navy b{color:var(--navy);text-shadow:none}.hd.navy span{color:var(--navy);text-shadow:none;font-weight:600;font-size:4cqh}
+.ctr{position:absolute;left:0;right:0;text-align:center;color:var(--navy);font-weight:600;letter-spacing:-.05em;line-height:.9}
+.ctr i{display:block;font-style:normal;font-size:16cqh}.ctr small{display:block;font-size:4.2cqh;letter-spacing:-.03em}
+.sk{position:absolute;transform:translate(-50%,-50%)}
+.sk svg,.sk img{width:100%;height:auto;display:block}
+.sk.img img{filter:drop-shadow(0 .6cqh 1.2cqh rgba(0,0,0,.3))}
+.pol{background:#fff;padding:3% 3% 13%;box-shadow:0 .8cqh 2cqh rgba(0,0,0,.28)}
+.pop{animation:pop .16s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{scale:.4;opacity:0}}
+.drift{animation:drift 2.4s ease-in-out infinite alternate}
+@keyframes drift{to{translate:1.5cqh -1.5cqh;rotate:35deg}}
+/* full-frame inserts: cream star paper, framed reel / proof card */
+.card2{position:absolute;inset:0;background:url(img/paper.jpg) center/cover}
+.card2 .frm{position:absolute;left:17.5%;width:65%;top:22%;height:64%;background:#000;box-shadow:0 .6cqh 2cqh rgba(0,0,0,.18);overflow:hidden}
+.card2 .frm video{width:100%;height:100%;object-fit:cover;display:block}
+.card2 .tag{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);font-size:1.7cqh;font-weight:600;background:rgba(255,255,255,.88);color:#333;padding:.4cqh 1.2cqh;border-radius:99px;white-space:nowrap}
+.card2 .nc{position:absolute;left:0;right:0;top:15%;text-align:center;color:var(--navy);font-size:3.1cqh;font-weight:600;letter-spacing:-.02em}
+.card2 .proof{position:absolute;left:22%;width:56%;top:24%;rotate:-3deg;background:#fff;padding:2.2%;box-shadow:0 .8cqh 2cqh rgba(0,0,0,.2)}
+.card2 .proof img{width:100%;display:block}
+.card2 .tape{position:absolute;left:50%;top:-2.2cqh;width:34%;height:4cqh;transform:translateX(-50%) rotate(2deg);background:rgba(240,232,200,.85)}
+.card2 .proof .tag{bottom:auto;top:46%}
+#flash{mix-blend-mode:screen}
 .bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;justify-content:center}
 button{font:inherit;cursor:pointer}
 .b{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:1px solid #33353d;background:#202127;color:#ecebe6;font-size:14px;font-weight:600}
-.b:hover{background:#2a2c33}.b[aria-pressed=true]{background:var(--acc);color:#0d2b24;border-color:var(--acc)}
-.b:focus-visible,.opt:focus-visible,.chip:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.b:hover{background:#2a2c33}.b[aria-pressed=true]{background:var(--acc);color:#0b2e2d;border-color:var(--acc)}
+.b:focus-visible,.opt:focus-visible,.chip:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .tl{position:relative;display:flex;height:34px;margin-top:12px;border-radius:8px;overflow:hidden;background:#202127;cursor:pointer}
 .tl div{border-right:1px solid #141519;display:grid;place-items:center;font-size:12px;color:#aaa;font-weight:600}
-.tl div.on{background:#2f3a37;color:var(--acc)}
+.tl div.on{background:#24403f;color:var(--acc)}
 .ph2{position:absolute;top:0;bottom:0;width:2px;background:var(--cream);pointer-events:none}
 .time{display:flex;justify-content:space-between;font-size:13px;color:#aaa;margin-top:6px;font-variant-numeric:tabular-nums}
 .keys{font-size:12px;color:#8a8c94;text-align:center;margin-top:8px}
 .side{display:grid;gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
 .card.cur{border-color:var(--accd);box-shadow:0 0 0 2px color-mix(in srgb,var(--accd) 30%,transparent)}
-.card h2{font-size:18px;margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.card h2{font-size:18px;margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-weight:600;letter-spacing:-.015em}
 .card h2 small{font-weight:500;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
 .say{margin:6px 0 10px;color:var(--mute);font-size:14px}
 .say i{color:var(--ink)}
-.flag{font-size:12px;color:var(--warn);font-weight:600}
-.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-@media(max-width:1250px){.opts{grid-template-columns:1fr}}
-.opt{text-align:left;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:10px 12px;min-height:44px}
-.opt strong{display:block;font-size:14px}.opt span{font-size:13px;color:var(--mute);display:block;margin-top:3px}
-.opt[aria-pressed=true]{border-color:var(--accd);background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px;min-height:44px;display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:start}
+.opt img{width:54px;height:96px;object-fit:cover;border-radius:6px;display:block}
+.opt strong{display:block;font-size:14px;font-weight:600}.opt em{display:block;font-style:normal;font-size:12px;color:var(--accd);font-weight:600;margin-top:2px}.opt span{font-size:13px;color:var(--mute);display:block;margin-top:3px}
+.opt[aria-pressed=true]{border-color:var(--accd);background:color-mix(in srgb,var(--acc) 18%,transparent)}
 .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
 .chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px;font-weight:600}
 .chip[data-s=ok][aria-pressed=true]{background:#1f8a5b;color:#fff;border-color:#1f8a5b}
@@ -83,29 +101,37 @@ button{font:inherit;cursor:pointer}
 textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;min-height:64px}
 .gen h2{font-size:18px;margin:0 0 4px}
 .save{font-size:13px;color:var(--mute)}
-.pb{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--accd);color:light-dark(#fff,#0d2b24);font-weight:700}
+.pb{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--accd);color:light-dark(#fff,#0b2e2d);font-weight:600}
+details.card summary{cursor:pointer;font-weight:600;font-size:16px;min-height:28px}
+.chk{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.chk th,.chk td{text-align:left;padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}
+.chk th{color:var(--mute);font-weight:600}
+.chk td:last-child{font-variant-numeric:tabular-nums}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;padding:16px;z-index:9}
 .modal.on{display:grid}.modal .card{width:min(640px,100%)}
 .modal textarea{min-height:300px;font-size:14px}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}.mon{position:static}.stage{height:min(70vh,640px)}}
+@media (prefers-reduced-motion:reduce){.pop,.drift{animation:none}}
 </style>
 </head>
 <body>
 <div class="top">
-  <h1>WishCare tinted sunscreen GRWM: edit plan, 0–40 s</h1>
-  <p>Creator1 style · 11 beats · 3 designs each · pick one per beat, mark it, leave notes</p>
+  <h1>WishCare tinted sunscreen GRWM: edit plan, first 38 s</h1>
+  <p>Re-cut and redesigned in creator1's style · 11 beats · 3 designs each, each shown beside the frame of hers it copies</p>
 </div>
 <div class="wrap">
   <section class="mon" aria-label="Preview">
     <div class="stage" id="stage">
-      <div class="cam" id="cam"><video id="v" src="preview480.mp4" playsinline preload="auto"></video></div>
-      <div class="fx" id="tint"></div>
-      <div class="ov" id="ov"></div>
-      <div class="fx" id="flash"></div>
-      <div class="fx" id="fade" style="background:#000;opacity:0"></div>
+      <canvas id="cv" width="480" height="854" aria-label="Edit preview"></canvas>
+      <div class="lay" id="ins"></div>
+      <div class="lay" id="ov"></div>
+      <div class="lay" id="flash"></div>
     </div>
+    <video id="v" src="cut480.mp4" playsinline preload="auto"></video>
+    <video id="sunv" src="sun.mp4" playsinline muted loop preload="auto"></video>
+    <audio id="mus" src="music.mp3" preload="auto"></audio>
     <div class="tl" id="tl" aria-label="Beats timeline"></div>
-    <div class="time"><span id="tc">0.00 s</span><span id="bn">Beat 1</span><span>40.00 s</span></div>
+    <div class="time"><span id="tc">0.00 s</span><span id="bn">Beat 1</span><span>38.00 s</span></div>
     <div class="bar">
       <button class="b" id="pb" title="Previous beat ([)">⏮ Beat</button>
       <button class="b" id="m1" title="Back 1 s (←)">−1s</button>
@@ -119,209 +145,318 @@ textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;margin-top:8px;pad
       <button class="b" id="rp" title="Replay this beat (R)">↺ Beat</button>
       <button class="b" id="lp" aria-pressed="false" title="Loop this beat (L)">Loop beat</button>
       <button class="b" id="sp" title="Speed">1×</button>
-      <button class="b" id="ovb" aria-pressed="true" title="Overlays on/off (O)">Edit on</button>
+      <button class="b" id="ovb" aria-pressed="true" title="Graphics on/off (O)">Graphics on</button>
+      <button class="b" id="mub" aria-pressed="true" title="Music bed on/off (B)">Music on</button>
       <button class="b" id="mu" aria-pressed="false" title="Mute (M)">Sound</button>
       <button class="b" id="oA" title="Design A for this beat (1)">A</button>
       <button class="b" id="oB" title="Design B (2)">B</button>
       <button class="b" id="oC" title="Design C (3)">C</button>
     </div>
-    <div class="keys">space play · ←/→ 1 s · , . frame · [ ] beat · 1 2 3 design · L loop · O edit on/off</div>
+    <div class="keys">space play · ←/→ 1 s · , . frame · [ ] beat · 1 2 3 design · L loop · O graphics · B music · M mute</div>
   </section>
   <section class="side">
     <div class="card gen">
       <h2>General notes</h2>
       <div class="save" id="sv">Notes save in this browser.</div>
-      <textarea id="gen" placeholder="Anything about the whole edit: colours, fonts, pacing, music, what to keep from the original…"></textarea>
+      <textarea id="gen" placeholder="Anything about the whole edit: pacing, colour, fonts, music, captions…"></textarea>
       <div class="row"><button class="pb" id="cp">Copy all notes for Claude</button><span class="save">Paste them into the chat, or just tell me "read my notes".</span></div>
     </div>
+    <details class="card">
+      <summary>Style check: this cut against creator1's rules</summary>
+      <table class="chk">
+        <thead><tr><th>Her rule</th><th>Hers</th><th>This cut</th></tr></thead>
+        <tbody>
+          <tr><td>Mean shot length</td><td>1.50–1.71 s</td><td>1.52 s (25 shots in 38 s)</td></tr>
+          <tr><td>Cuts per minute</td><td>35–40</td><td>39</td></tr>
+          <tr><td>Snap reframes, wide/tight, no animated zoom</td><td>median 1.18×, +10–50%</td><td>1.15–1.35× on 13 of 24 cuts, every ~2.9 s</td></tr>
+          <tr><td>First 15 s slower for titles</td><td>2.0–2.6 s shots</td><td>1.7 s shots</td></tr>
+          <tr><td>Pauses removed, first word at 0.00</td><td>yes</td><td>yes: 4 gaps cut (2.8 s total)</td></tr>
+          <tr><td>Captions always on, 1–3 words, white, ~19% from top</td><td>yes</td><td>yes, word-synced</td></tr>
+          <tr><td>One accent from the outfit + cream</td><td>v1 teal #a4efed</td><td>teal #a4efed from the pyjama + cream #fffda7</td></tr>
+          <tr><td>Warm grade (R−B)</td><td>+37 to +47</td><td>about +40 after grade (was −8 to +35)</td></tr>
+          <tr><td>Music bed under voice</td><td>6–10 dB under, −14 LUFS</td><td>7.8 dB under, −14.7 LUFS</td></tr>
+          <tr><td>Fade to black at the end</td><td>~0.6 s</td><td>0.6 s</td></tr>
+        </tbody>
+      </table>
+    </details>
     <div id="beats" class="side"></div>
   </section>
 </div>
 <div class="modal" id="md" role="dialog" aria-modal="true" aria-label="Notes text"><div class="card"><h2>Your notes</h2><p class="save">Copy didn't go through here: select all and copy.</p><textarea id="mdt" readonly></textarea><div class="row"><button class="pb" id="mdc">Close</button></div></div></div>
 <script>
 {
-// ---------- captions (Whisper; 31-40 s auto-translated from Hindi) ----------
-const CAPS=[[0,"this makeup"],[.48,"is done by"],[1.04,"only 3"],[1.58,"products."],[2.5,""],[3.22,"hi everyone,"],[4.14,"welcome to another"],[5.06,"get ready with me."],[6.14,"apne ear stack se"],[7.98,"bore ho chuki hoon."],[8.96,"we are going to"],[9.64,"change my"],[10.14,"ear piercing stack."],[11.22,"outfit ke liye"],[11.8,"obviously"],[12.38,"the most colourful"],[13.52,"palette I have,"],[14.58,"black."],[15.06,"Delhi wapas aate hi"],[16.22,"jo mujhe"],[16.84,"garmi ke thapede"],[17.82,"pade hai."],[18.28,"bohot zyada"],[18.98,"garmi hai."],[19.54,"you know that"],[20.14,"I just live on"],[21.1,"skin tint."],[21.62,"I am a"],[22.12,"skin tint girly."],[22.94,"this is the skin tint"],[23.86,"I am using."],[24.4,"this is from"],[24.88,"WishCare"],[25.4,"Daily Tinted"],[26.24,"Fluid Sunscreen."],[27.56,"ye maine abhi"],[28.16,"recently order"],[29.06,"kiya tha."],[29.46,"my shade"],[30.2,"is M203."],[31,"if you start"],[33.6,"applying skin tint"],[35.1,"once,"],[35.8,"you can't bear"],[37.2,"the heat of the sun"],[38.9,"and the foundation"]];
+const END=38;
+// ---------- words on the edit timeline (Whisper; 29.8–38 s from a Hindi pass, written in Hinglish) ----------
+const WORDS=[["This",0.0,0.14],["makeup",0.14,0.48],["is",0.48,0.64],["done",0.64,0.86],["by",0.86,1.04],["only",1.04,1.3],["3",1.3,1.58],["products.",1.58,2.0],["Hi",2.12,2.24],["everyone,",2.24,2.66],["welcome",2.68,2.98],["to",2.98,3.18],["another",3.18,3.6],["get",3.6,3.86],["ready",3.86,4.12],["with",4.12,4.34],["me.",4.34,4.46],["Apne",4.68,4.98],["ear",4.98,5.46],["stack",5.46,5.8],["se",5.8,6.26],["bore",6.26,6.7],["ho",6.7,6.9],["chuki",6.9,7.1],["hoon.",7.1,7.22],["We",7.24,7.3],["are",7.28,7.5],["going",7.5,7.64],["to",7.64,7.92],["change",7.92,8.04],["my",8.04,8.42],["ear",8.42,8.7],["piercing",8.7,9.04],["stack.",9.04,9.4],["Outfit",9.5,9.84],["ke",9.84,10.0],["liye",10.0,10.08],["obviously",10.08,10.66],["the",10.66,10.96],["most",10.96,11.28],["colourful",11.28,11.8],["palette",11.8,12.12],["I",12.12,12.38],["have,",12.38,12.78],["black.",12.86,13.24],["Delhi",13.34,13.54],["wapas",13.54,13.98],["aate",13.98,14.34],["hi",14.34,14.5],["jo",14.5,14.78],["mujhe",14.78,15.12],["garmi",15.12,15.46],["ke",15.46,15.66],["thapede",15.66,16.1],["pade",16.1,16.38],["hai.",16.38,16.48],["Bohot",16.56,16.92],["zyada",16.92,17.26],["garmi",17.26,17.7],["hai.",17.7,17.8],["You",17.82,17.92],["know",17.92,18.16],["that",18.16,18.42],["I",18.42,18.72],["just",18.72,18.94],["live",18.94,19.1],["on",19.1,19.38],["skin",19.38,19.66],["tint.",19.66,19.76],["I",19.9,20.02],["am",20.02,20.22],["a",20.22,20.4],["skin",20.4,20.64],["tint",20.64,20.82],["girly.",20.82,21.16],["This",21.22,21.4],["is",21.4,21.56],["the",21.56,21.72],["skin",21.72,22.0],["tint",22.0,22.14],["I",22.14,22.32],["am",22.32,22.38],["using.",22.36,22.6],["This",22.68,22.86],["is",22.86,23.0],["from",23.0,23.16],["WishCare",23.16,23.68],["Daily",23.68,24.02],["Tinted",24.02,24.52],["Fluid",24.52,24.82],["Sunscreen.",24.82,25.66],["Ye",25.84,26.0],["maine",26.0,26.24],["abhi",26.24,26.44],["recently",26.44,26.96],["order",26.96,27.34],["kiya",27.34,27.6],["tha.",27.6,27.74],["My",27.74,28.16],["shade",28.16,28.48],["is",28.48,28.72],["M203.",28.72,29.73],["Ek",29.82,30.02],["baar",30.02,30.37],["skin",30.39,30.67],["tints",30.67,31.13],["lagane",31.13,31.55],["lag",31.55,31.77],["jaoge",31.77,32.09],["na,",32.09,32.27],["uske",32.27,32.69],["baad",32.69,32.97],["you",32.97,33.33],["cannot",33.33,33.73],["bear",33.73,34.01],["foundation.",34.01,34.67],["Garmi",34.67,35.17],["hoti",35.17,35.53],["hai",35.53,35.65],["na",35.65,35.79],["bahar",35.79,36.17],["ki,",36.22,36.36],["foundation",36.36,36.96],["stick",36.96,37.22],["nahi",37.22,37.46],["kar",37.46,37.6],["sakte.",37.6,37.94]];
+// running captions: 1-3 words, break on punctuation or a gap; lower case as spoken except names
+const KEEP=new Set(["I","Delhi","WishCare","Daily","Tinted","Fluid","Sunscreen.","M203."]);
+const CUTS=[1.04,2.1,4.47,6.26,7.24,9.48,12.83,13.31,15.12,16.45,17.85,19.78,21.18,22.36,23.68,25.73,26.96,27.78,28.51,29.8,31.55,32.97,34.37,36.22];
+const CAPS=(()=>{const groups=[];let g=null;
+  WORDS.forEach(([w,s,e],i)=>{const shot=CUTS.filter(c=>c<=s+.02).length;const txt=(KEEP.has(w)?w:w.toLowerCase()).replace(/[.,]$/,"");
+    if(!g||g.shot!==shot||/[.,]$/.test(WORDS[i-1][0])){g={shot,w:[]};groups.push(g)}g.w.push([txt,s,e])});
+  const out=[];groups.forEach(gr=>{const n=gr.w.length,k=Math.ceil(n/3);let i=0;for(let c=0;c<k;c++){const m=Math.round((n-i)/(k-c));const part=gr.w.slice(i,i+m);i+=m;out.push({t:part[0][1],e:part[part.length-1][2],txt:part.map(x=>x[0]).join(" ")})}});
+  return out.map((c,i)=>[c.t,c.txt,Math.min(out[i+1]?out[i+1].t:END,c.e+.5)])})();
+const wt=w=>{const x=WORDS.find(([a,s])=>a.replace(/[.,]$/,"").toLowerCase()===w);return x?x[1]:0};
 // ---------- event helpers ----------
-const S=(a,b,y,l)=>({k:"S",a,b,y,l}),T=(a,b,y,s,big,bt,c)=>({k:"T",a,b,y,s,big,bt,c:c||""}),A=(a,b,y,txt)=>({k:"A",a,b,y,txt}),
-W=(a,b,y,lab,txt,c)=>({k:"W",a,b,y,lab,txt,c:c||""}),Z=(a,b,s,ox,oy)=>({k:"Z",a,b,s,ox,oy}),BW=(a,b)=>({k:"BW",a,b}),F=a=>({k:"F",a,b:a+.17}),
-H=(a,b)=>({k:"H",a,b}),K=(a,b,kind,x,y,w,r,txt,c)=>({k:"K",a,b,kind,x,y,w,r:r||0,txt:txt||"",c:c||""}),N=(a,b,y,f,t,c,suf)=>({k:"N",a,b,y,f,t,c,suf}),
-TI=(a,b)=>({k:"TI",a,b}),FD=(a,b)=>({k:"FD",a,b}),NV=(a,b)=>({k:"NV",a,b}),Q=(a,b,x,y,txt,r)=>({k:"Q",a,b,x,y,txt,r});
-// ---------- the plan ----------
+const H=(a,b)=>({k:"H",a,b}),LOW=(a,b)=>({k:"LOW",a,b}),NV=(a,b)=>({k:"NV",a,b}),
+S=(a,b,y,l)=>({k:"S",a,b,y,l}),                                   // stacked build: lines [[text,t,cls]]
+T=(a,b,y,lead,big,bt,c)=>({k:"T",a,b,y,lead,big,bt,c:c||""}),     // two-tier: small lead, big tier at bt
+A=(a,b,cx,cy,r,w)=>({k:"A",a,b,cx,cy,r,w}),                        // arc around the head: [[word,t]]
+W=(a,b,y,lab,txt,c,lc)=>({k:"W",a,b,y,lab,txt,c:c||"",lc:lc||""}), // label + typewriter
+K=(a,b,kind,x,y,w,r,c)=>({k:"K",a,b,kind,x,y,w,r:r||0,c:c||""}),   // sticker
+N=(a,b,y,f,t,suf)=>({k:"N",a,b,y,f,t,suf}),                        // counter
+BG=(a,b,kind)=>({k:"BG",a,b,kind}),                                // background swap behind the live cutout
+RC=(a,b,kind,lines)=>({k:"RC",a,b,kind,lines}),                    // receipts card on star paper
+BW=(a,b)=>({k:"BW",a,b}),Z=(a,b,s,ox,oy)=>({k:"Z",a,b,s,ox,oy}),F=a=>({k:"F",a,b:a+.17}),MD=(a,b)=>({k:"MD",a,b});
+const R=(f,label)=>({img:`ref/${f}.jpg`,label});
+// ---------- the plan: 11 beats on the new 38 s cut ----------
 const BEATS=[
-{n:"Hook",a:0,b:3.6,say:"This makeup is done by only 3 products.",o:[
- {t:"Stacked build",d:"Huge white 'only / 3 / products' builds word by word; '3' in mint, 'products' texture-filled; sparkles; 112% snap punch-in on 'only'.",e:[H(.95,3.55),S(1.04,3.55,15,[["only",1.04,"lg cream"],["3",1.3,"xl acc"],["products",1.58,"lg tex"]]),K(1.3,3.5,"spark",17,14,9),K(1.45,3.5,"spark",82,31,7),Z(1.04,3.6,1.12,50,35)]},
- {t:"Counter + 3 slots",d:"Animated counter 1→3 'products' in cream at top; three numbered product slots pop at the bottom on '3 products' (they fill in later beats).",e:[H(1.04,3.55),N(1.04,3.55,14,1,3,"xl cream"," products"),K(1.3,3.55,"slot",25,76,19,-4,"1"),K(1.45,3.55,"slot",50,78,19,2,"2"),K(1.6,3.55,"slot",75,76,19,5,"3")]},
- {t:"Arc + two-tier",d:"'this makeup is done by' curves around her head, then 'only / 3 products' (mint, big); a red star drifts; 125% punch-in on '3'.",e:[H(0,3.55),A(0,1.02,26,"this makeup is done by"),T(1.04,3.55,16,"only","3 products",1.3,"acc"),K(.3,3.5,"star",78,28,10,0,"","drift"),Z(1.3,3.6,1.25,50,30)]}]},
-{n:"GRWM intro",a:3.6,b:5.93,say:"Hi everyone, welcome to another get ready with me.",o:[
- {t:"Series card",d:"Light-leak flash on the cut, then 'welcome to' + 'get ready with me' in a cream serif letter-by-letter reveal (the CREATOR 101 move).",e:[F(3.6),H(4.14,5.9),W(4.14,5.9,17,"welcome to","get ready with me","serif")]},
- {t:"Two-tier + sparkles",d:"Running captions, then 'another / get ready with me' with the second line big in mint; two sparkle doodles pop.",e:[H(5.06,5.9),T(5.06,5.9,17,"another","get ready with me",5.3,"acc"),K(5.3,5.9,"spark",20,13,8),K(5.4,5.9,"spark",80,25,6)]},
- {t:"Lesson label",d:"Mint label 'Today's look:' + white typewriter '3 products · new ear stack', so the video has a promise up front.",e:[H(4.14,5.9),W(4.14,5.9,17,"Today's look:","3 products · new ear stack")]}]},
-{n:"Bored of the ear stack",a:5.93,b:8.97,say:"Apne ear stack se bore ho chuki hoon.",o:[
- {t:"Hoops + stacked",d:"Gold hoop stickers pop beside her ear on 'ear stack'; then 'bore / ho chuki / hoon' stacked, last word textured.",e:[K(6.44,7.9,"hoop",72,45,12),K(6.62,7.9,"hoop",83,55,8),H(7.98,8.95),S(7.98,8.95,14,[["bore",7.98,"lg"],["ho chuki",8.42,"lg"],["hoon",8.82,"lg tex"]])]},
- {t:"B&W bored beat",d:"Black & white + 130% silent-ish punch-in on 'bore ho chuki hoon', italic caption; drop the music bed here.",e:[BW(7.98,8.95),Z(7.98,8.95,1.3,42,35),H(7.98,8.95),T(7.98,8.95,16,"apne ear stack se","bore ho chuki hoon",8.2,"it")]},
- {t:"Arrow call-out",d:"Hand-drawn arrow points at the ear while 'apne / ear stack se' sits two-tier; snap 118% punch-in on 'bore'.",e:[H(6.14,7.95),K(6.44,7.9,"arrow",58,40,22,-20),T(6.44,7.9,17,"apne","ear stack se",6.44,"acc"),Z(7.98,8.97,1.18,50,40)]}]},
-{n:"Change the stack",a:8.97,b:11.2,say:"We are going to change my ear piercing stack.",o:[
- {t:"Section header",d:"Light-leak flash, then mint 'Step 1:' + white typewriter 'change the ear stack' (section header move).",e:[F(8.96),H(9,11.1),W(9,11.1,17,"Step 1:","change the ear stack")]},
- {t:"Two-tier + earring row",d:"'change my / ear piercing stack' (mint big line); three hoop stickers pop in a row, one per beat.",e:[H(9.64,11.1),T(9.64,11.1,17,"change my","ear piercing stack",10.14,"acc"),K(10.14,11.1,"hoop",35,70,10),K(10.42,11.1,"hoop",50,72,10),K(10.6,11.1,"hoop",65,70,10)]},
- {t:"Stacked build",d:"'change / my ear / stack' built huge over her, last word textured; 115% punch-in.",e:[H(9.64,11.1),S(9.64,11.1,15,[["change",9.64,"lg"],["my ear",10.14,"lg"],["stack",10.76,"lg tex"]]),Z(9.64,11.2,1.15,50,35)]}]},
-{n:"Outfit: black",a:11.2,b:15.03,say:"Outfit ke liye obviously the most colourful palette I have, black.",o:[
- {t:"Palette joke",d:"'the most / colourful palette' (cream); rainbow swatch strip pops; on 'black.' the strip turns all black and 'black.' lands huge.",e:[H(12.38,15),T(12.38,14.5,17,"the most","colourful palette",12.68,"cream"),K(12.68,14.55,"palette",50,72,46),S(14.58,15.03,20,[["black.",14.58,"xl"]]),K(14.58,15.03,"blackpal",50,72,46)]},
- {t:"B&W punchline",d:"Italic two-tier for the setup, then B&W + 130% punch-in with 'BLACK.' in caps on the payoff.",e:[H(11.8,15),T(11.8,14.5,17,"obviously","the most colourful palette I have",12.38,"it"),BW(14.58,15.03),Z(14.58,15.03,1.3,50,30),S(14.58,15,20,[["BLACK.",14.58,"xl caps"]])]},
- {t:"Scattered list",d:"Tilted 'pink? / blue? / yellow?' pile up around her (adds words she doesn't say), then mint 'black.' lands big.",e:[H(11.8,15),Q(12.38,14.55,14,20,"pink?",-8),Q(12.68,14.55,62,25,"blue?",6),Q(13,14.55,24,31,"yellow?",4),S(14.58,15,20,[["black.",14.58,"xl acc"]])]}]},
-{n:"Delhi heat",a:15.03,b:19.57,say:"Delhi wapas aate hi jo mujhe garmi ke thapede pade hai. Bohot zyada garmi hai.",note:"The original already has a B&W + fire-emoji moment at 18.2–19.6 s; all three keep it.",o:[
- {t:"Heat tint + stack",d:"Warm orange heat wash + sun sticker; 'garmi ke / thapede' (cream); then 'bohot / zyada / garmi' stacked low, under the fire.",e:[TI(15.06,18.15),K(15.06,18.1,"sun",78,13,20),H(16.84,18.15),T(16.84,18.15,17,"garmi ke","thapede",17.38,"cream"),H(18.28,19.55),S(18.28,19.55,58,[["bohot",18.28,"lg"],["zyada",18.64,"lg"],["garmi",18.98,"lg tex"]])]},
- {t:"Temperature counter",d:"A thermometer sticker and a counter climbing 38→46 °C in the lower third; 'bohot zyada / garmi hai' (mint) low at the end.",e:[N(15.06,18.15,60,38,46,"xl cream","°C"),K(15.06,18.15,"thermo",80,62,9),H(18.28,19.55),T(18.28,19.55,62,"bohot zyada","garmi hai",18.98,"acc")]},
- {t:"Arc + punch-in",d:"'garmi ke thapede pade hai' curves around her head with a 125% punch-in; keep the original fire beat with an italic caption.",e:[H(16.84,18.1),A(16.84,18.1,26,"garmi ke thapede pade hai"),Z(17.38,18.17,1.25,50,30),H(18.28,19.55),T(18.28,19.55,64,"","bohot zyada garmi hai",18.28,"it")]}]},
-{n:"Skin tint girly",a:19.57,b:22.9,say:"You know that I just live on skin tint. I am a skin tint girly.",o:[
- {t:"Serif + script",d:"'I just live on / skin tint' in the cream serif, then 'I am a / skin tint girly' with the second line in script; sparkles.",e:[H(20.14,22.85),T(20.14,21.6,17,"I just live on","skin tint",21.1,"serif"),T(21.62,22.85,17,"I am a","skin tint girly",22.12,"script"),K(22.12,22.85,"spark",22,14,8),K(22.2,22.85,"spark",80,24,6)]},
- {t:"Stacked build",d:"'I am a / skin tint / girly' stacked (mint middle, script last); 120% punch-in.",e:[H(21.62,22.85),S(21.62,22.85,14,[["I am a",21.62,"lg"],["skin tint",22.12,"lg acc"],["girly",22.54,"xl script"]]),Z(21.62,22.9,1.2,50,35)]},
- {t:"Receipts insert",d:"Cream star-paper card with one of your old skin-tint reels framed in the middle (placeholder), navy caption above.",e:[K(20.14,22.85,"frame",0,0,100,0,"your old skin-tint reel or photo goes here"),NV(20.14,22.85)]}]},
-{n:"Product reveal",a:22.9,b:27.5,say:"This is the skin tint I am using. This is from WishCare Daily Tinted Fluid Sunscreen.",o:[
- {t:"Product title",d:"Flash on the bottle close-up, then 'WishCare' label + 'Daily Tinted Fluid Sunscreen' cream serif typewriter; sparkles by the bottle.",e:[F(22.9),H(24.4,27.45),W(24.88,27.45,14,"WishCare","Daily Tinted Fluid Sunscreen","serif"),K(25,27.45,"spark",26,44,8),K(25.2,27.45,"spark",76,52,6)]},
- {t:"Word tags",d:"'this is from / WishCare' (cream) on top; tilted paper tags pop one per word: daily, tinted, fluid, sunscreen.",e:[H(24.4,27.45),T(24.4,27.45,14,"this is from","WishCare",24.88,"cream"),K(25.4,27.45,"tag",28,62,26,-6,"daily"),K(25.74,27.45,"tag",70,58,28,5,"tinted"),K(26.24,27.45,"tag",32,74,24,4,"fluid"),K(26.54,27.45,"tag",66,79,34,-4,"sunscreen")]},
- {t:"Stacked + punch",d:"'daily / tinted / fluid / sunscreen' stacked (mint, textured last); 115% punch-in.",e:[H(25.4,27.45),S(25.4,27.45,11,[["daily",25.4,"lg"],["tinted",25.74,"lg acc"],["fluid",26.24,"lg"],["sunscreen",26.54,"lg tex"]]),Z(24.4,27.5,1.15,50,40)]}]},
-{n:"Order + shade",a:27.5,b:31,say:"Ye maine abhi recently order kiya tha. My shade is M203.",o:[
- {t:"Receipts + swatch",d:"Order screenshot framed on star paper (placeholder) for 'recently order kiya tha'; then 'my shade is / M203' + skin-tone swatch sticker.",e:[K(27.56,29.4,"frame",0,0,100,0,"your order screenshot goes here"),NV(27.56,29.4),H(29.46,31),T(29.46,31,17,"my shade is","M203",30.44,"cream"),K(30.44,31,"swatch",78,32,15,0,"M203")]},
- {t:"Shade strip",d:"Mint 'shade:' + typewriter 'M203'; a strip of shades pops with M203 circled.",e:[H(29.46,31),W(29.46,31,17,"shade:","M203"),K(29.88,31,"shades",50,72,64)]},
- {t:"Two-tier + arrow",d:"'my shade is / M203' (mint) with a hand-drawn arrow to the bottle on the close-up.",e:[H(29.46,31),T(29.46,31,15,"my shade is","M203",30.2,"acc"),K(30.23,31,"arrow",30,42,22,30)]}]},
-{n:"Why skin tint",a:31,b:37.5,say:"(Hindi, auto-translated) If you start applying skin tint once, you can't bear the heat…",flag:true,o:[
- {t:"Section header",d:"Flash, mint 'Why skin tint?' + typewriter 'foundation won't stick in this heat', then running captions.",e:[F(31),H(31,33.5),W(31,33.5,17,"Why skin tint?","foundation won't stick in this heat")]},
- {t:"B&W sarcastic beat",d:"On 'you can't bear…': B&W + 130% punch-in and 'you / can't / bear it' stacked; music drop.",e:[BW(35.8,37.4),Z(35.8,37.4,1.3,50,30),H(35.8,37.4),S(35.8,37.4,15,[["you",35.8,"lg"],["can't",36.46,"lg"],["bear it",36.86,"lg tex"]])]},
- {t:"Melting drops",d:"Foundation-coloured drops slide down beside her face; 'in this / heat' (cream) two-tier.",e:[K(35.8,37.4,"drop",28,30,6,0,"","fall"),K(36,37.4,"drop",70,36,5,0,"","fall"),H(35.8,37.4),T(35.8,37.4,17,"in this","heat",36.5,"cream")]}]},
-{n:"Blend",a:37.5,b:40,say:"(Hindi, auto-translated) …of the sun, and the foundation…",flag:true,o:[
- {t:"Glow sparkles",d:"Sparkles pop on the cheek as she blends; running captions only.",e:[K(37.6,39.9,"spark",30,42,8),K(37.8,39.9,"spark",70,50,6),K(38,39.9,"spark",52,30,7),FD(39.4,40)]},
- {t:"Stacked + fade",d:"'foundation / can't / stick' stacked (textured last), then fade.",e:[H(38.9,39.95),S(38.9,39.95,14,[["foundation",38.9,"lg"],["can't",39.3,"lg"],["stick",39.6,"lg tex"]]),FD(39.5,40)]},
- {t:"Next-part tease",d:"Mint 'Next:' + typewriter 'the 3 products, step by step' as a retention tease, then fade.",e:[F(38.8),H(38.9,40),W(38.9,40,17,"Next:","the 3 products, step by step"),FD(39.6,40)]}]}
+{n:"Hook",a:0,b:2.1,say:"This makeup is done by only 3 products.",o:[
+ {t:"Stacked title",ref:R("v1_1_0","v1 0:01 · 'how to / make / content'"),d:"Small captions, then 'only / 3 / products' builds huge, word by word, over the punch-in; 'products' filled with your pyjama stripes; a teal star drifts.",
+  e:[H(1.04,2.1),S(1.04,2.1,13,[["only",1.04,""],["3",1.3,""],["products",1.58,"tex tex-pyj"]]),K(1.04,2.1,"star",80,13,9,0,"drift")]},
+ {t:"Accent label + cream title",ref:R("v2_0_5","v2 0:00 · 'Oct income ₹10,18,000'"),d:"Teal typewriter 'this makeup is done by', then a big cream 'only 3 products' with white sparkle doodles.",
+  e:[H(0,2.1),W(0,2.1,15,"","this makeup is done by","acc"),T(1.04,2.1,21.5,"","only 3 products",1.04,"cream"),K(1.3,2.1,"spark",14,20,7),K(1.4,2.1,"spark",86,27,5),K(1.5,2.1,"spark",80,18,4)]},
+ {t:"Paper hook + counter",ref:R("v3_1_5","v3 0:01 · counter on star paper"),d:"On the punch-in the room swaps to cream star paper with you cut out live; a navy counter rolls to '3 products'; the bottle pops in as a tilted photo.",
+  e:[BG(1.04,2.1,"paper"),H(1.04,2.1),N(1.04,2.1,7,0,3,"products"),K(1.04,2.1,"nstar",14,9,5),K(1.04,2.1,"nstar",88,12,4),K(1.04,2.1,"nstar",9,63,4),K(1.04,2.1,"nstar",91,58,5),K(1.3,2.1,"pol:prod",80,40,24,8)]}]},
+{n:"Welcome",a:2.1,b:4.47,say:"Hi everyone, welcome to another get ready with me.",o:[
+ {t:"Series card",ref:R("v1_3_5","v1 0:03 · 'welcome to CREATOR 101'"),d:"'welcome to another' in small white, then 'get ready with me' types in letter by letter in the cream condensed serif: her CREATOR 101 move.",
+  e:[H(2.68,4.47),W(2.68,4.47,16.5,"welcome to another","get ready with me","serif","w")]},
+ {t:"Arc + two-tier",ref:R("v1_7_25","v1 0:07 · arc text around the head"),d:"'welcome to' curves around your head, then 'another / get ready with me' with the second tier big in cream.",
+  e:[H(2.68,4.47),A(2.68,3.18,28.1,31,8.5,[["welcome",2.68],["to",2.98]]),T(3.18,4.47,17,"another","get ready with me",3.6,"cream")]},
+ {t:"Today's-lesson label",ref:R("v1_13_25","v1 0:12 · 'Today's lesson:'"),d:"Captions for 'hi everyone', then a teal label 'today's GRWM:' with a white typewriter '3 products, new ear stack' as the promise.",
+  e:[H(2.68,4.47),W(2.68,4.47,16.5,"today's GRWM:","3 products, new ear stack")]}]},
+{n:"Bored of my ear stack",a:4.47,b:7.24,say:"Apne ear stack se bore ho chuki hoon.",o:[
+ {t:"Stack, textured last word",ref:R("v1_8_0","v1 0:07 · 'a sh*t / ton'"),d:"Captions on the ear close-up, then on the 1.3× punch-in 'bore / ho chuki / hoon' stacks over your face, last word in pyjama texture.",
+  e:[H(6.26,7.24),S(6.26,7.24,14,[["bore",6.26,""],["ho chuki",6.7,""],["hoon",7.1,"tex tex-pyj"]])]},
+ {t:"B&W + music drop",ref:R("v4_42_25","v4 0:42 · B&W silent reaction"),d:"'bore ho chuki hoon' drops to black and white with an extra punch-in and the music cut out: her reality-check beat.",
+  e:[BW(6.26,7.24),Z(6.26,7.24,1.12,50,32),MD(6.2,7.24)]},
+ {t:"Photo sticker, captions drop",ref:R("v4_6_5","v4 0:06 · photo stickers pop on nouns"),d:"On 'ear stack' a tilted photo of your ear pops top-right and captions move to the lower third; then 'bore ho chuki hoon' lands big in cream.",
+  e:[K(4.98,6.26,"pol:ear",68,22,40,6),LOW(4.47,6.26),H(6.26,7.24),T(6.26,7.24,17,"","bore ho chuki hoon",6.26,"cream")]}]},
+{n:"Step 1: the ear stack",a:7.24,b:9.48,say:"We are going to change my ear piercing stack.",o:[
+ {t:"Flash + section header",ref:R("v1_31_25","v1 0:31 · flash → 'Pillar 1:'"),d:"Yellow light-leak flash on the cut, then teal 'Step 1:' and a white typewriter 'change my ear stack'.",
+  e:[F(7.24),H(7.24,9.48),W(7.3,9.48,16.5,"Step 1:","change my ear stack")]},
+ {t:"Lined-paper card",ref:R("v3_25_5","v3 0:25 · 'NUMBER 1:' card"),d:"Flash, then the room turns into blue lined notebook paper with you cut out live; navy 'STEP 1:' up top, 'change my' white + 'ear stack' cream over you.",
+  e:[F(7.24),BG(7.24,8.7,"lined"),H(7.24,8.7),W(7.24,8.7,20,"","STEP 1:","navy"),T(7.92,8.7,52,"","change my",7.92,""),T(8.42,8.7,59,"","ear stack",8.42,"cream")]},
+ {t:"Two-tier, teal",ref:R("v2_6_5","v2 0:06 · 'just through / brand deals'"),d:"Plain captions, then 'change my / ear piercing stack' with the big tier in teal.",
+  e:[H(7.92,9.48),T(7.92,9.48,17,"change my","ear piercing stack",8.42,"acc")]}]},
+{n:"Outfit: black",a:9.48,b:13.31,say:"Outfit ke liye obviously the most colourful palette I have, black.",o:[
+ {t:"B&W reality check",ref:R("v4_39_25","v4 0:39 · B&W 'little / realistic / too'"),d:"'the most / colourful palette' two-tier in cream; on 'black.' the frame drops to B&W, music cuts, and 'black.' lands huge in teal.",
+  e:[H(10.66,13.31),T(10.66,12.83,17,"the most","colourful palette",11.28,"cream"),BW(12.83,13.31),MD(12.8,13.31),S(12.86,13.31,30,[["black.",12.86,"acc"]])]},
+ {t:"Colour-alternating stack",ref:R("v2_13_75","v2 0:13 · 'Christmas / came / early / in my'"),d:"'the / most / colourful / palette' stacks white, teal, cream, then 'black.' replaces it alone in white.",
+  e:[H(10.66,13.31),S(10.66,12.83,11,[["the most",10.66,""],["colourful",11.28,"acc"],["palette",11.8,"cream"],["I have",12.12,""]]),S(12.86,13.31,30,[["black.",12.86,""]])]},
+ {t:"Arc + two-tier",ref:R("v2_20_0","v2 0:19 · arc 'let's talk about'"),d:"'outfit ke liye' curves around your head, 'obviously' as a caption, then 'the most colourful / palette I have' and a big cream 'black.'",
+  e:[H(9.5,10.08),A(9.5,10.08,28.1,37,10,[["outfit",9.5],["ke",9.84],["liye",10.0]]),H(10.66,13.31),T(10.66,12.83,17,"the most colourful","palette I have",11.8,"cream"),T(12.86,13.31,17,"","black.",12.86,"cream")]}]},
+{n:"Delhi heat",a:13.31,b:17.85,say:"Delhi wapas aate hi jo mujhe garmi ke thapede pade hai. Bohot zyada garmi hai.",note:"Your original B&W + fire-emoji shot (16.45–17.85 s) stays in all three.",o:[
+ {t:"Literal background swap",ref:R("v2_55_5","v2 0:55 · clouds on 'my soul left my body'"),d:"On 'garmi ke thapede' the room behind you becomes a blazing orange sun (live cutout), with 'garmi ke / thapede' two-tier in cream.",
+  e:[BG(15.12,16.45,"sun"),H(15.12,16.45),T(15.12,16.45,17,"garmi ke","thapede pade hai",15.66,"cream")]},
+ {t:"Stack, sun-textured",ref:R("v3_13_0","v3 0:12 · 'both / wanna / make / money'"),d:"'garmi ke / thapede / pade hai' stacks huge over the tight shot; last line filled with the sun texture.",
+  e:[H(15.12,16.45),S(15.12,16.45,13,[["garmi ke",15.12,""],["thapede",15.66,""],["pade hai",16.1,"tex tex-sun"]])]},
+ {t:"Arc + two-tier",ref:R("v2_32_5","v2 0:32 · arc 'worked in my favour'"),d:"'delhi wapas aate hi' curves around your head, then 'garmi ke / thapede pade hai' with the big tier in teal.",
+  e:[H(13.34,14.5),A(13.34,14.5,28.1,30,8.5,[["delhi",13.34],["wapas",13.54],["aate",13.98],["hi",14.34]]),H(15.12,16.45),T(15.12,16.45,17,"garmi ke","thapede pade hai",15.66,"acc")]}]},
+{n:"Skin tint girly",a:17.85,b:21.18,say:"You know that I just live on skin tint. I am a skin tint girly.",o:[
+ {t:"Receipts frame",ref:R("v1_45_5","v1 0:44 · old reel framed on star paper"),d:"Cream star paper with an earlier reel framed in the middle (your hook selfie stands in; swap in an old skin-tint reel) and navy captions above, phrase by phrase.",
+  e:[RC(18.42,19.78,"reel",[["I just live on",18.42],["skin tint",19.38]])]},
+ {t:"Stack + script word",ref:R("v4_1_5","v4 0:01 · 'aesthetic & Pretty' script"),d:"'I am a / skin tint' stacks, then 'girly' in cream calligraphy under it.",
+  e:[H(19.9,21.18),S(19.9,21.18,13,[["I am a",19.9,""],["skin tint",20.4,""],["girly",20.82,"script"]])]},
+ {t:"Cream serif concept",ref:R("v1_30_0","v1 0:29 · '3 content pillars' serif"),d:"'skin tint' swaps into the cream condensed serif as a concept name; then 'I am a / skin tint girly' with the big tier in teal.",
+  e:[H(19.38,19.8),T(19.38,19.8,17,"","skin tint",19.38,"serif"),H(19.9,21.18),T(19.9,21.18,17,"I am a","skin tint girly",20.4,"acc")]}]},
+{n:"Product reveal",a:21.18,b:25.73,say:"This is the skin tint I am using. This is from WishCare Daily Tinted Fluid Sunscreen.",o:[
+ {t:"Product sticker + two-tier",ref:R("v3_8_75","v3 0:08 · logo sticker under the caption"),d:"On 'WishCare' the bottle cutout pops in beside you and stays; 'daily tinted / fluid sunscreen' two-tier in cream.",
+  e:[K(23.16,25.73,"img:bottle",15,33,17,-8),H(23.68,25.73),T(23.68,25.73,17,"daily tinted","fluid sunscreen",24.52,"cream")]},
+ {t:"Stack, textured last word",ref:R("v3_3_75","v3 0:03 · 'any / brand / deals'"),d:"'daily / tinted / fluid / sunscreen' stacks word by word; 'sunscreen' filled with the tint on your cheek.",
+  e:[H(23.68,25.73),S(23.68,25.73,10,[["daily",23.68,""],["tinted",24.02,""],["fluid",24.52,""],["sunscreen",24.82,"tex tex-skin"]])]},
+ {t:"Paper composite",ref:R("v2_27_0","v2 0:25 · cutout on paper + thumbnails"),d:"Room swaps to cream star paper, you stay live; the bottle pops in large beside you; navy 'WishCare' label with a typewriter product name.",
+  e:[BG(23.68,25.73,"paper"),H(23.68,25.73),W(23.68,25.73,9,"WishCare","Daily Tinted Fluid Sunscreen","navy"),K(23.75,25.73,"img:bottle",20,52,30,-10),K(23.68,25.73,"nstar",88,22,4),K(23.68,25.73,"nstar",10,24,4),K(23.68,25.73,"nstar",90,80,5)]}]},
+{n:"Order + shade",a:25.73,b:29.8,say:"Ye maine abhi recently order kiya tha. My shade is M203.",o:[
+ {t:"Proof card on paper",ref:R("v2_17_75","v2 0:17 · 'here's some proof' card"),d:"On 'recently order kiya tha' a taped proof card on star paper (placeholder: swap in your order screenshot), navy captions above; then 'my shade is / M203' in cream.",
+  e:[RC(26.44,27.74,"proof",[["recently order",26.44],["kiya tha",27.34]]),H(28.16,29.8),T(28.16,29.8,17,"my shade is","M203",28.72,"cream")]},
+ {t:"Two-tier + sparkles",ref:R("v2_5_25","v2 0:05 · 'crossed / ₹10,00,000'"),d:"Plain captions, then 'my shade is / M203' with the big tier in teal and sparkle doodles on the bottle close-up.",
+  e:[H(27.74,29.8),T(27.74,29.8,17,"my shade is","M203",28.72,"acc"),K(28.72,29.8,"spark",24,21,6),K(28.8,29.8,"spark",78,25,5)]},
+ {t:"Label + italic serif",ref:R("v4_17_75","v4 0:17 · 'Step 1:' + italic serif"),d:"Teal 'my shade:' label with 'M203' typed in italic serif in the lower third of the bottle close-up.",
+  e:[H(28.16,29.8),W(28.16,29.8,77,"my shade:","M203","itserif")]}]},
+{n:"Why skin tint",a:29.8,b:34.37,say:"Ek baar skin tints lagane lag jaoge na, uske baad you cannot bear foundation.",o:[
+ {t:"Flash + section header",ref:R("v4_33_0","v4 0:33 · orange flash → 'Step 3:'"),d:"Light-leak flash on the cut, then teal 'Step 2:' + typewriter 'skin tint over foundation'; captions resume after.",
+  e:[F(29.8),H(29.8,31.55),W(29.86,31.55,16.5,"Step 2:","skin tint over foundation")]},
+ {t:"Stack, textured last word",ref:R("v4_43_25","v4 0:43 · 'yeah / we're / not / doing / that'"),d:"'you / cannot / bear / foundation' stacks over you; 'foundation' filled with the tint texture.",
+  e:[H(32.97,34.37),S(32.97,34.37,10,[["you",32.97,""],["cannot",33.33,""],["bear",33.73,""],["foundation",34.01,"tex tex-skin"]])]},
+ {t:"B&W + music drop",ref:R("v3_33_5","v3 0:33 · B&W 'I'll wait for the answer'"),d:"'you cannot bear foundation' in black and white with an extra punch-in and the music cut: the sarcastic beat.",
+  e:[BW(32.97,34.37),Z(32.97,34.37,1.15,50,30),MD(32.9,33.7)]}]},
+{n:"Foundation won't stick",a:34.37,b:38,say:"Garmi hoti hai na bahar ki, foundation stick nahi kar sakte.",o:[
+ {t:"Stacked punchline + fade",ref:R("v1_91_75","v1 1:31 · 'you / don't / need / a / niche'"),d:"Captions while you blend, then 'foundation / stick / nahi kar / sakte' stacks; fade to black.",
+  e:[H(36.36,38),S(36.36,38,10,[["foundation",36.36,""],["stick",36.96,""],["nahi kar",37.22,""],["sakte",37.6,"tex tex-skin"]])]},
+ {t:"Arc + two-tier + fade",ref:R("v1_94_0","v1 1:33 · arc 'that gives you room'"),d:"'garmi hoti hai na' curves around your head, then 'foundation / stick nahi kar sakte' with the big tier in cream; fade.",
+  e:[H(34.67,35.79),A(34.67,35.79,26,30,13,[["garmi",34.67],["hoti",35.17],["hai",35.53],["na",35.65]]),H(36.36,38),T(36.36,38,17,"foundation","stick nahi kar sakte",36.96,"cream")]},
+ {t:"Next-part tease + fade",ref:R("v1_96_75","v1 1:36 · 'Next lesson:' typed"),d:"Captions keep running up top; teal 'next:' + typewriter '3 products, step by step' in the lower third; fade.",
+  e:[W(36.36,38,64,"next:","3 products, step by step")]}]}
 ];
+const GLOBAL=[MD(37.4,38)];
 const L=["A","B","C"],ID=BEATS.map((b,i)=>"b"+(i+1));
 // ---------- state ----------
+const KEY="wc-plan-v2",DOC="review/notes-v2";
 let st={choice:{},status:{},notes:{},general:""};
-try{const s=JSON.parse(localStorage.getItem("wc-plan")||"null");if(s)st=Object.assign(st,s)}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
 const ch=i=>st.choice[ID[i]]??0;
-// ---------- stickers ----------
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const SVG={
-spark:()=>`<svg viewBox="-10 -10 20 20"><path d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" fill="#fff"/></svg>`,
-star:()=>`<svg viewBox="-10 -10 20 20"><path d="M0-9.5 2.6-3.2 9.4-2.9 4.1 1.4 5.9 8 0 4.3-5.9 8-4.1 1.4-9.4-2.9-2.6-3.2Z" fill="#d4242f"/></svg>`,
-hoop:()=>`<svg viewBox="0 0 20 24"><circle cx="10" cy="14" r="8" fill="none" stroke="#e7c36a" stroke-width="2.6"/><circle cx="10" cy="14" r="8" fill="none" stroke="#fff5cf" stroke-width=".7" stroke-dasharray="6 40"/><circle cx="10" cy="4" r="2" fill="#e7c36a"/></svg>`,
-sun:()=>`<svg viewBox="-12 -12 24 24"><g stroke="#ffb229" stroke-width="1.6" stroke-linecap="round">${[...Array(10)].map((_,i)=>`<line x1="0" y1="-8" x2="0" y2="-11" transform="rotate(${i*36})"/>`).join("")}</g><circle r="6" fill="#ffcb3d"/><circle r="6" fill="none" stroke="#ff8a1f" stroke-width="1"/></svg>`,
-thermo:()=>`<svg viewBox="0 0 10 30"><rect x="3" y="1" width="4" height="21" rx="2" fill="#fff"/><rect x="4" y="6" width="2" height="17" fill="#e8402a"/><circle cx="5" cy="25" r="4" fill="#e8402a" stroke="#fff" stroke-width="1"/></svg>`,
-slot:t=>`<svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" rx="4" fill="#fff8e8" stroke="#fff" /><rect x="1" y="1" width="18" height="18" rx="4" fill="none" stroke="#9ff0dc" stroke-width="1.2" stroke-dasharray="2 1.5"/><text x="10" y="13.5" text-anchor="middle" font-size="9" font-weight="700" fill="#2b6f61" font-family="Inter Tight">${esc(t)}</text></svg>`,
-palette:()=>`<svg viewBox="0 0 50 10">${["#ff6b8a","#ffb34a","#ffe066","#5fd39a","#5aa9ff"].map((c,i)=>`<rect x="${i*10+.5}" y=".5" width="9" height="9" rx="2" fill="${c}" stroke="#fff" stroke-width=".6"/>`).join("")}</svg>`,
-blackpal:()=>`<svg viewBox="0 0 50 10">${[0,1,2,3,4].map(i=>`<rect x="${i*10+.5}" y=".5" width="9" height="9" rx="2" fill="#111" stroke="#fff" stroke-width=".6"/>`).join("")}</svg>`,
-arrow:()=>`<svg viewBox="0 0 40 24"><path d="M2 20C10 4 24 2 34 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M27 4 35 8 29 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-tag:t=>`<svg viewBox="0 0 40 14"><rect x="1" y="1" width="38" height="12" rx="2" fill="#f7efe0" stroke="#d8c8a8" stroke-width=".5"/><circle cx="5" cy="7" r="1.2" fill="#c7b38c"/><text x="21" y="9.6" text-anchor="middle" font-size="7" font-weight="600" fill="#2a2a2a" font-family="Inter Tight">${esc(t)}</text></svg>`,
-swatch:t=>`<svg viewBox="0 0 24 30"><circle cx="12" cy="12" r="10" fill="#c89070" stroke="#fff" stroke-width="1.5"/><text x="12" y="28" text-anchor="middle" font-size="5.5" font-weight="700" fill="#fff" font-family="Inter Tight">${esc(t)}</text></svg>`,
-shades:()=>`<svg viewBox="0 0 64 16">${["#e6b89a","#d6a383","#c89070","#b07a5a"].map((c,i)=>`<circle cx="${8+i*16}" cy="7" r="6" fill="${c}" stroke="#fff" stroke-width=".8"/><text x="${8+i*16}" y="15.6" text-anchor="middle" font-size="3.2" fill="#fff" font-family="Inter Tight" font-weight="600">M20${i+1}</text>`).join("")}<ellipse cx="40" cy="7" rx="8" ry="7.6" fill="none" stroke="#9ff0dc" stroke-width="1.1"/></svg>`,
-drop:()=>`<svg viewBox="0 0 10 14"><path d="M5 0C7 5 9 7 9 9.5A4 4 0 0 1 1 9.5C1 7 3 5 5 0Z" fill="#c89070" stroke="#fff" stroke-width=".6"/></svg>`
-};
-// ---------- expand chosen designs into overlay items ----------
+const STAR=c=>`<svg viewBox="-10 -10 20 20"><path d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" fill="${c}"/></svg>`;
+const STAR5=c=>`<svg viewBox="-10 -10 20 20"><path d="M0-9.5 2.6-3.2 9.4-2.9 4.1 1.4 5.9 8 0 4.3-5.9 8-4.1 1.4-9.4-2.9-2.6-3.2Z" fill="${c}"/></svg>`;
+function sticker(e){
+  if(e.kind==="star")return STAR("#a4efed");
+  if(e.kind==="spark")return STAR("#fff");
+  if(e.kind==="nstar")return STAR5("#1d2a6b");
+  if(e.kind.startsWith("img:"))return `<img src="img/${e.kind.slice(4)}.png" alt="">`;
+  if(e.kind.startsWith("pol:"))return `<div class="pol"><img src="img/${e.kind.slice(4)}.jpg" alt=""></div>`;
+  return "";
+}
+// ---------- build the chosen designs into timed items ----------
 let items=[],fx=[];
 function build(){
-  items=[];fx=[];
+  items=[];fx=[...GLOBAL];
   BEATS.forEach((bt,i)=>{bt.o[ch(i)].e.forEach((e,j)=>{const id=`${i}-${ch(i)}-${j}`;
-    if(e.k==="S"){let y=e.y;e.l.forEach(([txt,t,c],m)=>{items.push({id:id+"-"+m,a:t,b:e.b,html:`<div class="tx ${c}" style="top:${y}%">${esc(txt)}</div>`});y+=/xl/.test(c)?13.5:10.5})}
-    else if(e.k==="T"){if(e.s)items.push({id:id+"a",a:e.a,b:e.b,html:`<div class="tx sm" style="top:${e.y}%">${esc(e.s)}</div>`});items.push({id:id+"b",a:e.bt,b:e.b,html:`<div class="tx md ${e.c}" style="top:${e.y+(e.s?3.2:0)}%">${esc(e.big)}</div>`})}
-    else if(e.k==="Q")items.push({id,a:e.a,b:e.b,html:`<div class="q" style="left:${e.x}%;top:${e.y}%;rotate:${e.r}deg">${esc(e.txt)}</div>`});
-    else if(e.k==="K"){if(e.kind==="frame")items.push({id,a:e.a,b:e.b,html:`<div class="frame">${[[8,8],[86,12],[10,88],[84,90],[90,50]].map(([x,y])=>`<span class="st" style="left:${x}%;top:${y}%">✦</span>`).join("")}<div class="ph">${esc(e.txt)}</div></div>`});
-      else items.push({id,a:e.a,b:e.b,html:`<div class="stk" style="left:${e.x}%;top:${e.y}%;width:${e.w}%;rotate:${e.r}deg"><div class="${e.c}">${SVG[e.kind](e.txt)}</div></div>`})}
-    else if(e.k==="A"){const w=e.txt.split(" ");items.push({id,a:e.a,b:e.b,dyn:t=>{const n=Math.min(w.length,1+Math.floor((t-e.a)/((e.b-e.a)*.7/w.length)));return `<svg viewBox="0 0 100 60" style="position:absolute;left:0;top:${e.y-14}%;width:100%;overflow:visible"><path id="arc${id}" d="M14 46A36 30 0 0 1 86 46" fill="none"/><text font-size="5.6" font-weight="600" fill="#fff" font-family="Inter Tight" text-anchor="middle" style="filter:drop-shadow(0 .3px 1px rgba(0,0,0,.5))"><textPath href="#arc${id}" startOffset="50%">${esc(w.slice(0,n).join(" "))}</textPath></text></svg>`}})}
-    else if(e.k==="W"){items.push({id,a:e.a,b:e.b,dyn:t=>{const dur=Math.min(1.1,(e.b-e.a)*.55),n=Math.ceil(e.txt.length*Math.min(1,(t-e.a-.15)/dur));return `<div class="tx type" style="top:${e.y}%"><b>${esc(e.lab)}</b><span class="${e.c}">${esc(e.txt.slice(0,Math.max(0,n)))}</span></div>`}})}
-    else if(e.k==="N"){items.push({id,a:e.a,b:e.b,dyn:t=>{const p=Math.min(1,(t-e.a)/.7),v=Math.round(e.f+(e.t-e.f)*(1-(1-p)**3));return `<div class="tx ${e.c}" style="top:${e.y}%">${v}<span style="font-size:.35em;font-weight:600">${esc(e.suf)}</span></div>`}})}
+    if(e.k==="S"){let y=e.y;e.l.forEach(([txt,t,c],m)=>{items.push({id:id+"-"+m,a:t,b:e.b,fit:1,lay:"ov",html:`<div class="tx stk ${c}" style="top:${y}%">${esc(txt)}</div>`});y+=/script/.test(c)?10:12.2})}
+    else if(e.k==="T"){if(e.lead)items.push({id:id+"a",a:e.a,b:e.b,lay:"ov",html:`<div class="tx lead" style="top:${e.y}%">${esc(e.lead)}</div>`});
+      items.push({id:id+"b",a:e.bt,b:e.b,fit:1,lay:"ov",html:`<div class="tx big ${e.c}" style="top:${e.y+(e.lead?3.6:0)}%">${esc(e.big)}</div>`})}
+    else if(e.k==="K")items.push({id,a:e.a,b:e.b,lay:"ov",html:`<div class="sk ${e.kind.split(":")[0]} ${e.c}" style="left:${e.x}%;top:${e.y}%;width:${e.w}%;rotate:${e.r}deg">${sticker(e)}</div>`});
+    else if(e.k==="A")items.push({id,a:e.a,b:e.b,lay:"ov",dyn:t=>{const ws=e.w.filter(([,s])=>s<=t+.02).map(([w])=>w).join(" ");
+      return `<svg viewBox="0 0 56.25 100" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><path id="arc${id}" d="M${e.cx-e.r} ${e.cy}A${e.r} ${e.r} 0 0 1 ${e.cx+e.r} ${e.cy}" fill="none"/><text font-size="3.2" font-weight="500" fill="#fff" font-family="Inter" letter-spacing="-.05" text-anchor="middle" style="filter:drop-shadow(0 .2px .8px rgba(0,0,0,.35))"><textPath href="#arc${id}" startOffset="50%">${esc(ws)}</textPath></text></svg>`}});
+    else if(e.k==="W")items.push({id,a:e.a,b:e.b,lay:"ov",dyn:t=>{const dur=Math.min(1,(e.b-e.a)*.55),n=Math.ceil(e.txt.length*Math.min(1,Math.max(0,t-e.a-.12)/dur));
+      return `<div class="hd ${e.c==="navy"?"navy":""} ${e.lc==="w"?"lw":""}" style="top:${e.y}%">${e.lab?`<b>${esc(e.lab)}</b>`:""}<span class="${e.c==="navy"?"":e.c==="acc"?"acc":e.c}">${esc(e.txt.slice(0,n))||"&nbsp;"}</span></div>`}});
+    else if(e.k==="N")items.push({id,a:e.a,b:e.b,lay:"ov",dyn:t=>{const p=Math.min(1,(t-e.a)/.5),v=Math.round(e.f+(e.t-e.f)*(1-(1-p)**3));return `<div class="ctr" style="top:${e.y}%"><i>${v}</i><small>${esc(e.suf)}</small></div>`}});
+    else if(e.k==="RC")items.push({id,a:e.a,b:e.b,lay:"ins",rc:e.kind,dyn:t=>{let cap="";for(const [x,s] of e.lines)if(s<=t+.02)cap=x;return cap},
+      html:`<div class="card2"><div class="nc"></div>${[[9,9],[88,13],[8,90],[90,88],[93,50],[6,48]].map(([x,y])=>`<div class="sk" style="left:${x}%;top:${y}%;width:${x%2?4:5}%">${STAR5("#1d2a6b")}</div>`).join("")}
+        ${e.kind==="reel"?`<div class="frm"><video src="selfie.mp4" muted loop playsinline></video><div class="tag">placeholder: your old skin-tint reel</div></div>`:`<div class="proof"><div class="tape"></div><img src="img/prod.jpg" alt=""><div class="tag">placeholder: your order screenshot</div></div>`}</div>`});
     else fx.push(e);
   })});
 }
+// ---------- canvas compositor: base cut left half, person mask right half ----------
+const $=s=>document.getElementById(s),v=$("v"),sunv=$("sunv"),cv=$("cv"),ctx=cv.getContext("2d"),ov=$("ov"),ins=$("ins"),stage=$("stage"),live=new Map();
+const mk=()=>{const c=document.createElement("canvas");c.width=480;c.height=854;return c},c1=mk(),c2=mk(),x1=c1.getContext("2d"),x2=c2.getContext("2d");
+const IMG={};["paper","lined"].forEach(k=>{IMG[k]=new Image();IMG[k].src=`img/${k}.jpg`;IMG[k].onload=()=>draw()});
+let showFx=true;
+function bgSource(kind){if(kind==="sun")return sunv;return IMG[kind]}
+function draw(){
+  const t=v.currentTime;const bg=showFx&&fx.find(e=>e.k==="BG"&&t>=e.a&&t<e.b);
+  if(v.readyState<2)return;
+  if(!bg){ctx.globalCompositeOperation="source-over";ctx.drawImage(v,0,0,480,854,0,0,480,854);return}
+  // person = frame × mask ; background × (1 − mask) ; add
+  x1.globalCompositeOperation="source-over";x1.drawImage(v,0,0,480,854,0,0,480,854);
+  x1.globalCompositeOperation="multiply";x1.drawImage(v,480,0,480,854,0,0,480,854);
+  x2.globalCompositeOperation="source-over";x2.fillStyle="#fff";x2.fillRect(0,0,480,854);
+  x2.globalCompositeOperation="difference";x2.drawImage(v,480,0,480,854,0,0,480,854);
+  x2.globalCompositeOperation="multiply";const src=bgSource(bg.kind);
+  if(src&&(src.complete||src.readyState>=2))x2.drawImage(src,0,0,480,854);else{x2.fillStyle="#f4eee0";x2.fillRect(0,0,480,854)}
+  ctx.globalCompositeOperation="source-over";ctx.drawImage(c2,0,0);
+  ctx.globalCompositeOperation="lighter";ctx.drawImage(c1,0,0);ctx.globalCompositeOperation="source-over";
+}
+// fit a stacked / big line inside 82% of the frame width
+function fit(el){const tx=el.firstElementChild;if(!tx)return;const max=stage.clientWidth*.84;tx.style.fontSize="";const w=tx.offsetWidth;
+  if(w>max){const fs=parseFloat(getComputedStyle(tx).fontSize);tx.style.fontSize=(fs*max/w)+"px"}}
+// ---------- music ----------
+const mus=$("mus");let actx=null,gain=null,musicOn=true;
+function initAudio(){if(actx)return;try{actx=new (window.AudioContext||window.webkitAudioContext)();const s=actx.createMediaElementSource(mus);gain=actx.createGain();s.connect(gain).connect(actx.destination)}catch(e){actx=null}}
+function musicLevel(t){const drop=fx.find(e=>e.k==="MD"&&t>=e.a&&t<e.b);return musicOn&&!v.muted&&!drop?1:0}
+function syncMusic(){const t=v.currentTime,lv=musicLevel(t);
+  if(gain){gain.gain.setTargetAtTime(lv,actx.currentTime,.03)}else{mus.volume=lv}
+  if(v.paused){if(!mus.paused)mus.pause();return}
+  if(Math.abs(mus.currentTime-t)>.12)mus.currentTime=t;
+  mus.playbackRate=v.playbackRate;if(mus.paused)mus.play().catch(()=>{})}
 // ---------- render loop ----------
-const $=s=>document.getElementById(s),v=$("v"),ov=$("ov"),cam=$("cam"),live=new Map();let showFx=true;
-const beatAt=t=>Math.max(0,BEATS.findIndex(b=>t>=b.a&&t<b.b)===-1?BEATS.length-1:BEATS.findIndex(b=>t>=b.a&&t<b.b));
+const beatAt=t=>{const i=BEATS.findIndex(b=>t>=b.a&&t<b.b);return i<0?BEATS.length-1:i};
 function render(){
   const t=v.currentTime,on=x=>t>=x.a&&t<x.b,act=k=>showFx&&fx.find(e=>e.k===k&&on(e));
+  draw();
   const want=new Set();
   if(showFx)for(const it of items)if(on(it)){want.add(it.id);let el=live.get(it.id);
-    if(!el){el=document.createElement("div");el.className="pop";el.style.cssText="position:absolute;inset:0";live.set(it.id,el);ov.appendChild(el);if(!it.dyn)el.innerHTML=it.html}
-    if(it.dyn){const h=it.dyn(t);if(el._h!==h){el.innerHTML=h;el._h=h}}}
+    if(!el){el=document.createElement("div");el.className="pop";el.style.cssText="position:absolute;inset:0";live.set(it.id,el);(it.lay==="ins"?ins:ov).appendChild(el);
+      if(it.html){el.innerHTML=it.html;if(it.fit)fit(el);const vid=el.querySelector("video");if(vid){vid.currentTime=0;vid.play().catch(()=>{})}}}
+    if(it.dyn){const h=it.dyn(t);if(it.rc){const nc=el.querySelector(".nc");if(nc.textContent!==h)nc.textContent=h}else if(el._h!==h){el.innerHTML=h;el._h=h}}}
   want.add("cap");
   for(const [id,el] of live)if(!want.has(id)){el.remove();live.delete(id)}
   // running caption
-  let cap="";if(!act("H"))for(const [ct,tx] of CAPS)if(ct<=t)cap=tx;
-  let ce=live.get("cap");if(!ce){ce=document.createElement("div");live.set("cap",ce);ov.appendChild(ce)}
-  const nv=!!act("NV"),cls="tx cap"+(nv?" navy":"");if(ce.className!==cls)ce.className=cls;if(ce.textContent!==cap)ce.textContent=cap;
-  if(ce.parentNode!==ov||ov.lastChild!==ce)ov.appendChild(ce);
-  const z=act("Z");cam.style.transform=z?`scale(${z.s})`:"";cam.style.transformOrigin=z?`${z.ox}% ${z.oy}%`:"";
-  cam.style.filter=act("BW")?"grayscale(1) contrast(1.06)":"";
-  $("tint").style.background=act("TI")?"linear-gradient(180deg,rgba(255,120,30,.30),rgba(255,190,70,.12) 60%,rgba(255,120,30,.22))":"";
-  const f=act("F");$("flash").style.background=f?`radial-gradient(circle at 25% 30%,rgba(255,240,190,${1-Math.abs(t-f.a-.07)/.1}),rgba(255,180,80,${.7-Math.abs(t-f.a-.07)/.14}) 45%,transparent 80%)`:"";
-  const d=act("FD");$("fade").style.opacity=d?Math.min(1,(t-d.a)/(d.b-d.a)):0;
+  let cap="";const card=showFx&&items.some(it=>it.rc&&on(it));
+  if(!act("H")&&!card)for(const [s,txt,e] of CAPS)if(s<=t+.01&&t<e)cap=txt;
+  let ce=live.get("cap");if(!ce){ce=document.createElement("div");live.set("cap",ce)}
+  const cls="tx cap"+(act("LOW")?" low":"")+(act("BG")?" navy":"");if(ce.className!==cls)ce.className=cls;if(ce.textContent!==cap)ce.textContent=cap;
+  if(ov.lastChild!==ce)ov.appendChild(ce);
+  // camera fx
+  const z=act("Z");cv.style.transform=z?`scale(${z.s})`:"";cv.style.transformOrigin=z?`${z.ox}% ${z.oy}%`:"";
+  cv.style.filter=act("BW")?"grayscale(1) contrast(1.08)":"";
+  const f=act("F"),fl=$("flash");
+  if(f){const p=(t-f.a)/(f.b-f.a),a=Math.sin(Math.PI*Math.min(1,p));fl.style.background=`radial-gradient(120% 90% at 22% 28%,rgba(255,252,232,${a}) 0,rgba(255,222,150,${.95*a}) 38%,rgba(255,168,70,${.75*a}) 72%,rgba(255,120,40,${.5*a}) 100%)`}else fl.style.background="";
+  const fo=Math.max(0,Math.min(1,(t-(END-.6))/.6));ov.style.opacity=ins.style.opacity=1-fo;
+  if(!sunv.paused!==!!(act("BG")&&act("BG").kind==="sun")){if(act("BG"))sunv.play().catch(()=>{});else sunv.pause()}
+  syncMusic();
   // ui
   const bi=beatAt(t);$("tc").textContent=t.toFixed(2)+" s";$("bn").textContent=`Beat ${bi+1}: ${BEATS[bi].n} · ${L[ch(bi)]}`;
-  $("ph").style.left=(t/40*100)+"%";
+  $("ph").style.left=(t/END*100)+"%";
   if(bi!==curB){curB=bi;markCur()}
-  if(loop&&!v.paused){const b=BEATS[loopB];if(t>=b.b-.02||t<b.a-.1){v.currentTime=b.a}}
-  if(t>=39.98&&!v.paused){v.pause()}
+  if(loop&&!v.paused){const b=BEATS[loopB];if(t>=b.b-.02||t<b.a-.1)v.currentTime=b.a}
+  if(t>=END-.03&&!v.paused)v.pause();
 }
 let curB=-1,loop=false,loopB=0;
 function tick(){render();if(!v.paused)requestAnimationFrame(tick)}
 v.addEventListener("play",()=>{$("play").textContent="❚❚ Pause";requestAnimationFrame(tick)});
 v.addEventListener("pause",()=>{$("play").textContent="▶ Play";render()});
-v.addEventListener("seeked",render);v.addEventListener("loadeddata",render);
+v.addEventListener("seeked",render);v.addEventListener("loadeddata",render);sunv.addEventListener("loadeddata",render);
 // ---------- controls ----------
-const seek=t=>{v.currentTime=Math.max(0,Math.min(39.95,t));render()};
-const playPause=()=>{if(v.paused){if(v.currentTime>=39.9)v.currentTime=0;v.play().catch(()=>{})}else v.pause()};
+const seek=t=>{v.currentTime=Math.max(0,Math.min(END-.05,t));render()};
+const playPause=()=>{initAudio();if(actx&&actx.state==="suspended")actx.resume();if(v.paused){if(v.currentTime>=END-.1)v.currentTime=0;v.play().catch(()=>{})}else v.pause()};
 const goBeat=d=>{const i=Math.max(0,Math.min(BEATS.length-1,beatAt(v.currentTime)+d));loopB=i;seek(BEATS[i].a)};
-const replay=()=>{const i=beatAt(v.currentTime);loopB=i;seek(BEATS[i].a);v.play().catch(()=>{})};
+const playFrom=i=>{loopB=i;seek(BEATS[i].a);initAudio();if(actx&&actx.state==="suspended")actx.resume();v.play().catch(()=>{})};
 const pick=(i,o)=>{st.choice[ID[i]]=o;save();build();live.forEach(el=>el.remove());live.clear();drawCards();render()};
 $("play").onclick=playPause;$("m1").onclick=()=>seek(v.currentTime-1);$("p1").onclick=()=>seek(v.currentTime+1);
 $("fb").onclick=()=>{v.pause();seek(v.currentTime-1/30)};$("ff").onclick=()=>{v.pause();seek(v.currentTime+1/30)};
-$("pb").onclick=()=>goBeat(-1);$("nb").onclick=()=>goBeat(1);$("rp").onclick=replay;
+$("pb").onclick=()=>goBeat(-1);$("nb").onclick=()=>goBeat(1);$("rp").onclick=()=>playFrom(beatAt(v.currentTime));
 $("lp").onclick=()=>{loop=!loop;loopB=beatAt(v.currentTime);$("lp").setAttribute("aria-pressed",loop)};
 const SP=[1,.5,.75,1.5];let spi=0;$("sp").onclick=()=>{spi=(spi+1)%SP.length;v.playbackRate=SP[spi];$("sp").textContent=SP[spi]+"×"};
-$("ovb").onclick=()=>{showFx=!showFx;$("ovb").setAttribute("aria-pressed",showFx);$("ovb").textContent=showFx?"Edit on":"Original";render()};
-$("mu").onclick=()=>{v.muted=!v.muted;$("mu").setAttribute("aria-pressed",v.muted);$("mu").textContent=v.muted?"Muted":"Sound"};
+$("ovb").onclick=()=>{showFx=!showFx;$("ovb").setAttribute("aria-pressed",showFx);$("ovb").textContent=showFx?"Graphics on":"Graphics off";render()};
+$("mub").onclick=()=>{musicOn=!musicOn;$("mub").setAttribute("aria-pressed",musicOn);$("mub").textContent=musicOn?"Music on":"Music off";render()};
+$("mu").onclick=()=>{v.muted=!v.muted;$("mu").setAttribute("aria-pressed",v.muted);$("mu").textContent=v.muted?"Muted":"Sound";render()};
 ["oA","oB","oC"].forEach((b,o)=>$(b).onclick=()=>pick(beatAt(v.currentTime),o));
 document.addEventListener("keydown",e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const k=e.key;
   const m={" ":playPause,ArrowLeft:()=>seek(v.currentTime-1),ArrowRight:()=>seek(v.currentTime+1),",":()=>{v.pause();seek(v.currentTime-1/30)},".":()=>{v.pause();seek(v.currentTime+1/30)},
-  "[":()=>goBeat(-1),"]":()=>goBeat(1),r:replay,l:()=>$("lp").click(),o:()=>$("ovb").click(),m:()=>$("mu").click(),"1":()=>pick(beatAt(v.currentTime),0),"2":()=>pick(beatAt(v.currentTime),1),"3":()=>pick(beatAt(v.currentTime),2)}[k.length===1?k.toLowerCase():k];
+  "[":()=>goBeat(-1),"]":()=>goBeat(1),r:()=>$("rp").click(),l:()=>$("lp").click(),o:()=>$("ovb").click(),b:()=>$("mub").click(),m:()=>$("mu").click(),
+  "1":()=>pick(beatAt(v.currentTime),0),"2":()=>pick(beatAt(v.currentTime),1),"3":()=>pick(beatAt(v.currentTime),2)}[k.length===1?k.toLowerCase():k];
   if(m){e.preventDefault();m()}});
-// timeline
-$("tl").innerHTML=BEATS.map((b,i)=>`<div style="width:${(b.b-b.a)/40*100}%" title="${esc(b.n)}">${i+1}</div>`).join("")+`<span class="ph2" id="ph"></span>`;
-$("tl").onclick=e=>{const r=$("tl").getBoundingClientRect();seek((e.clientX-r.left)/r.width*40)};
+$("tl").innerHTML=BEATS.map((b,i)=>`<div style="width:${(b.b-b.a)/END*100}%" title="${esc(b.n)}">${i+1}</div>`).join("")+`<span class="ph2" id="ph"></span>`;
+$("tl").onclick=e=>{const r=$("tl").getBoundingClientRect();seek((e.clientX-r.left)/r.width*END)};
 // ---------- beat cards ----------
 const SL={ok:"OK",change:"Change",no:"Not okay"};
 function drawCards(){
-  $("beats").innerHTML=BEATS.map((b,i)=>`<article class="card" id="c${i}"><h2>${i+1}. ${esc(b.n)} <small>${b.a.toFixed(1)}–${b.b.toFixed(1)} s</small></h2>
-  <p class="say">She says: <i>${esc(b.say)}</i>${b.flag?`<br><span class="flag">Hindi audio: caption text is a machine translation. Tell me the exact words in the notes.</span>`:""}${b.note?`<br>${esc(b.note)}`:""}</p>
-  <div class="opts">${b.o.map((o,j)=>`<button class="opt" data-i="${i}" data-o="${j}" aria-pressed="${ch(i)===j}"><strong>${L[j]}. ${esc(o.t)}</strong><span>${esc(o.d)}</span></button>`).join("")}</div>
+  $("beats").innerHTML=BEATS.map((b,i)=>`<article class="card" id="c${i}"><h2>${i+1}. ${esc(b.n)} <small>${b.a.toFixed(2)}–${b.b.toFixed(2)} s</small></h2>
+  <p class="say">She says: <i>${esc(b.say)}</i>${b.note?`<br>${esc(b.note)}`:""}</p>
+  <div class="opts">${b.o.map((o,j)=>`<button class="opt" data-i="${i}" data-o="${j}" aria-pressed="${ch(i)===j}"><img src="${o.ref.img}" alt="Creator1 frame: ${esc(o.ref.label)}" loading="lazy"><div><strong>${L[j]}. ${esc(o.t)}</strong><em>Her move: ${esc(o.ref.label)}</em><span>${esc(o.d)}</span></div></button>`).join("")}</div>
   <div class="row">${Object.keys(SL).map(s=>`<button class="chip" data-i="${i}" data-s="${s}" aria-pressed="${st.status[ID[i]]===s}">${SL[s]}</button>`).join("")}<button class="go" data-i="${i}">▶ Watch this beat</button></div>
   <textarea data-i="${i}" placeholder="What to change in beat ${i+1}…"></textarea></article>`).join("");
   document.querySelectorAll("#beats textarea").forEach(ta=>{ta.value=st.notes[ID[+ta.dataset.i]]||"";ta.oninput=()=>{st.notes[ID[+ta.dataset.i]]=ta.value;save()}});
   curB=-1;markCur();
 }
 $("beats").addEventListener("click",e=>{const o=e.target.closest(".opt"),c=e.target.closest(".chip"),g=e.target.closest(".go");
-  if(o){pick(+o.dataset.i,+o.dataset.o);loopB=+o.dataset.i;seek(BEATS[+o.dataset.i].a);v.play().catch(()=>{})}
+  if(o){pick(+o.dataset.i,+o.dataset.o);playFrom(+o.dataset.i)}
   if(c){const id=ID[+c.dataset.i];st.status[id]=st.status[id]===c.dataset.s?"":c.dataset.s;save();c.parentNode.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",st.status[id]===x.dataset.s))}
-  if(g){loopB=+g.dataset.i;seek(BEATS[+g.dataset.i].a);v.play().catch(()=>{})}});
+  if(g)playFrom(+g.dataset.i)});
 function markCur(){const i=beatAt(v.currentTime);document.querySelectorAll("#beats .card").forEach((c,j)=>c.classList.toggle("cur",j===i));
   [...$("tl").children].forEach((d,j)=>d.classList&&d.classList.toggle("on",j===i));
   ["oA","oB","oC"].forEach((b,o)=>$(b).setAttribute("aria-pressed",ch(i)===o))}
 // ---------- notes: save + copy ----------
 $("gen").value=st.general||"";$("gen").oninput=()=>{st.general=$("gen").value;save()};
 let db=null,tmr=null,busy=false,again=false;
-function save(){try{localStorage.setItem("wc-plan",JSON.stringify(st))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
   if(!db){$("sv").textContent="Saved in this browser.";return}
   $("sv").textContent="Saving…";clearTimeout(tmr);tmr=setTimeout(push,700)}
 async function push(){if(busy){again=true;return}busy=true;
-  try{await db.doc("review/notes").set({state:JSON.stringify(st),updated:new Date().toLocaleString()});$("sv").textContent="Saved. Claude can read these notes."}
+  try{await db.doc(DOC).set({state:JSON.stringify(st),updated:new Date().toLocaleString()});$("sv").textContent="Saved. Claude can read these notes."}
   catch(e){$("sv").textContent="Couldn't save online; kept in this browser. Use Copy."}
   busy=false;if(again){again=false;push()}}
-function summary(){return ["Edit plan notes: WishCare GRWM 0–40 s (creator1 style)","","General: "+(st.general||"—"),"",...BEATS.map((b,i)=>{const id=ID[i],o=b.o[ch(i)];
+function summary(){return ["Edit plan notes: WishCare GRWM 0–38 s (creator1 style, v2)","","General: "+(st.general||"—"),"",...BEATS.map((b,i)=>{const id=ID[i],o=b.o[ch(i)];
   return `Beat ${i+1} ${b.n} (${b.a}–${b.b}s): design ${L[ch(i)]} "${o.t}" · ${SL[st.status[id]]||"no status"}${st.notes[id]?"\n  Note: "+st.notes[id]:""}`})].join("\n")}
 $("cp").onclick=async()=>{const s=summary();try{await navigator.clipboard.writeText(s);$("cp").textContent="Copied ✓";setTimeout(()=>$("cp").textContent="Copy all notes for Claude",1600)}catch(e){$("mdt").value=s;$("md").classList.add("on");$("mdt").select()}};
 $("mdc").onclick=()=>$("md").classList.remove("on");
-build();drawCards();render();
+build();drawCards();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{["600 20px Inter","500 20px Inter","20px 'Instrument Serif'","italic 20px 'Instrument Serif'","20px 'Great Vibes'"].forEach(f=>document.fonts&&document.fonts.load(f));render()});
+render();
 (async()=>{try{if(!window.claude?.use)return;const d=await claude.use("db");if(!d)return;
   const to=setTimeout(()=>{$("sv").textContent="Online notes not reachable yet; saving in this browser."},10000);
-  const snap=await d.doc("review/notes").get();clearTimeout(to);db=d;
+  const snap=await d.doc(DOC).get();clearTimeout(to);db=d;
   if(snap.exists){const r=JSON.parse(snap.data().state||"{}");st=Object.assign({choice:{},status:{},notes:{},general:""},r);$("gen").value=st.general||"";build();live.forEach(el=>el.remove());live.clear();drawCards();render()}
   $("sv").textContent="Notes save online. Claude can read them."}catch(e){$("sv").textContent="Saved in this browser."}})();
 }
