@@ -6,7 +6,7 @@ The spec's TEXTS list holds text blocks: dict(style=..., t0=start, t1=end, y=0-1
 Styles:
   punch      big condensed caps, lines pop in; lines listed in hl= get a yellow highlight bar      (lines=[...], hl=[...])
   notes      phone Notes-app card, text typed in with a cursor                                     (text="a\\nb")
-  imessage   chat: contact name, typing dots, their grey bubble, optional blue reply              (name=, text=, reply=)
+  imessage   chat: name, typing dots, grey bubbles, blue reply or 'Seen'   (name=, text= or msgs=[(sender,text,at)], reply=, seen=, heart=)
   soft       clean white lines fading in one after another                                         (lines=[...])
   typewriter typed letter by letter in a typewriter font                                            (text=)
   strike     lines appear, the last one is crossed out in red and corrected in yellow                (lines=[...], fix=)
@@ -131,25 +131,32 @@ def bubble(text, mine):
     im.alpha_composite(ti, (32 - 30, (h - ti.height) // 2)); return im
 
 def s_imessage(fr, b, r, cy):
+    """Chat: contact/group header, typing dots, incoming bubbles (optional sender labels), optional blue reply or 'Seen'."""
     k = ease(r / 0.25)
     av = Image.new("RGBA", (110, 110), (0, 0, 0, 0)); ImageDraw.Draw(av).ellipse((0, 0, 109, 109), fill=(160, 166, 180, 255))
     ini = text_img(b["name"][0].upper(), F("Inter-Bold.ttf", 54), shadow=False); av.alpha_composite(ini, ((110 - ini.width) // 2, (110 - ini.height) // 2 - 3))
     top = cy - 250
-    put(fr, av, FW / 2, top, k); put(fr, text_img(b["name"] + " ❤️", F("Inter-Medium.ttf", 40)), FW / 2, top + 95, k)
-    L = 110
-    if 0.25 <= r < 0.8:   # typing dots
+    put(fr, av, FW / 2, top, k); put(fr, text_img(b["name"] + (" ❤️" if b.get("heart", True) else ""), F("Inter-Medium.ttf", 40)), FW / 2, top + 95, k)
+    L = 110; y = top + 170
+    msgs = b.get("msgs") or [(None, b["text"], 0.8)]
+    if 0.25 <= r < msgs[0][2]:   # typing dots
         dots = rounded(150, 84, 42, (233, 233, 235, 255)); d = ImageDraw.Draw(dots)
         for i in range(3):
             on = (int(r * 6) % 3) == i; c = (120, 120, 125) if on else (175, 175, 180)
             d.ellipse((30 + i * 34, 30 - (5 if on else 0), 52 + i * 34, 52 - (5 if on else 0)), fill=c)
-        fr.alpha_composite(dots, (L, int(top + 170)))
-    if r >= 0.8:
-        bu = bubble(b["text"], False); x = ease((r - 0.8) / 0.18); sc = 0.85 + 0.15 * x
-        put(fr, bu, L + bu.width * sc / 2, top + 170 + bu.height / 2, x, sc)
-        y2 = top + 170 + bu.height + 40
-        if b.get("reply") and r >= b.get("reply_at", 1.5):
-            rb = bubble(b["reply"], True); x2 = ease((r - b.get("reply_at", 1.5)) / 0.18)
-            put(fr, rb, FW - L - rb.width / 2, y2 + rb.height / 2, x2, 0.85 + 0.15 * x2)
+        fr.alpha_composite(dots, (L, int(y)))
+    for who, txt, at in msgs:
+        if r < at: break
+        x = ease((r - at) / 0.18); sc = 0.85 + 0.15 * x
+        if who:
+            lab = text_img(who, F("Inter-Bold.ttf", 36)); put(fr, lab, L + lab.width / 2 - 24, y + 4, x); y += 48
+        bu = bubble(txt, False); put(fr, bu, L + bu.width * sc / 2, y + bu.height / 2, x, sc); y += bu.height + 22
+    y += 18
+    if b.get("reply") and r >= b.get("reply_at", 1.5):
+        rb = bubble(b["reply"], True); x2 = ease((r - b.get("reply_at", 1.5)) / 0.18)
+        put(fr, rb, FW - L - rb.width / 2, y + rb.height / 2, x2, 0.85 + 0.15 * x2)
+    if b.get("seen") and r >= b.get("seen_at", 2.0):
+        sn = text_img(b["seen"], F("Inter-Bold.ttf", 36)); put(fr, sn, FW - L - sn.width / 2 + 30, y + 10, ease((r - b.get("seen_at", 2.0)) / 0.3))
 
 def s_soft(fr, b, r, cy):
     f = fitF("Inter-Medium.ttf", 60, b["lines"]); lh = int(f.size * 1.4); n = len(b["lines"]); y0 = cy - (n - 1) * lh / 2
