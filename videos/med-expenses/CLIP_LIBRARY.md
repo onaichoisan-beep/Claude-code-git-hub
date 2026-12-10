@@ -17,7 +17,7 @@ Sources: Drive folder "money spent" (old clips + `NEW_Dec`) and the new 2nd-year
 | `me-shadow-in-coat-1` | A | 0 | 4.4 s | IMG_7890 (newbrolls2nd year) | your shadow in the coat, great "becoming a doctor" shot |
 | `me-shadow-in-coat-2` | A | 0 | 4.6 s | IMG_7891 (newbrolls2nd year) | same, people walking at top |
 | `me-hill-walk-selfie-landscape` | B | 0 | 9.3 s | IMG_2281 (B.RoLLs) | landscape |
-| `me-presentation-podium-portrait` | B | 0 | 24.2 s | bc1a3ac4 (CollegeNMCH) | used often |
+| `me-presentation-podium-portrait` | C | 23 | 24.2 s | bc1a3ac4 (CollegeNMCH) | OVERUSED (23x) |
 | `me-selfie-under-tree` | B | 0 | 1.9 s | IMG_7892 (newbrolls2nd year) | short face selfie, eye level |
 | `me-pov-walking-feet-tiles` | B | 2 | 6.3 s | walkinginapron ((top)) |  |
 | `me-helmet-ride-selfie` | B | 4 | 9.0 s | IMG_7604 (NEW_Dec) |  |
@@ -28,7 +28,7 @@ Sources: Drive folder "money spent" (old clips + `NEW_Dec`) and the new 2nd-year
 | `me-standing-lab-bench-hero` | B | 21 | 24.7 s | MeinLAB ((top)) | OVERUSED (21x), rest it |
 | `me-lowangle-coat-under-trees-dup` | C | 0 | 4.7 s | Goodclip ((top)) | OVERUSED; same shot as IMG_9328 |
 | `me-night-selfie-black-tee` | C | 0 | 4.1 s | IMG_8161 (B.RoLLs) |  |
-| `me-selfie-sun-lowangle` | C | 0 | 4.8 s | 26EEAFDA (B.RoLLs) | chin-up |
+| `me-selfie-sun-lowangle` | C | 1 | 4.8 s | 26EEAFDA (B.RoLLs) | chin-up |
 | `me-tilted-coat-selfie-2` | C | 0 | 5.2 s | IMG_8913 (B.RoLLs) |  |
 | `me-walking-selfie-lowangle-1` | C | 0 | 9.5 s | IMG_7922 (newbrolls2nd year) | chin-up angle |
 | `me-walking-selfie-lowangle-2` | C | 0 | 12.2 s | IMG_7923 (newbrolls2nd year) | chin-up; 9.5-12 s face is OK |
@@ -50,7 +50,7 @@ Sources: Drive folder "money spent" (old clips + `NEW_Dec`) and the new 2nd-year
 | `hospital-empty-ward-beds` | A | 0 | 2.8 s | IMG_7844 (newbrolls2nd year) | clean, empty ward, steady |
 | `hospital-building-sunny-pan` | B | 0 | 6.2 s | IMG_7893 (newbrolls2nd year) |  |
 | `hospital-campus-white-building-crowd` | B | 0 | 1.8 s | IMG_7839 (newbrolls2nd year) | hospital front, busy |
-| `hospital-crowded-ward-students` | B | 0 | 3.3 s | 5C9521A2 (NEW_Dec) |  |
+| `hospital-crowded-ward-students` | B | 2 | 3.3 s | 5C9521A2 (NEW_Dec) |  |
 | `hospital-building-golden-hour` | B | 4 | 4.6 s | IMG_7606 (NEW_Dec) |  |
 | `hospital-corridor-batch-crowd` | B | 4 | 4.6 s | IMG_7611 (NEW_Dec) |  |
 | `hospital-campus-pan-landscape` | B | 6 | 7.0 s | IMG_7608 (NEW_Dec) |  |
@@ -68,10 +68,10 @@ Sources: Drive folder "money spent" (old clips + `NEW_Dec`) and the new 2nd-year
 | `lab-lighting-spirit-lamp-wide` | A | 0 | 19.2 s | IMG_7976 (newbrolls2nd year) | 19 s biochem practical, flame |
 | `lab-pouring-into-testtube` | A | 0 | 11.5 s | IMG_7978 (newbrolls2nd year) |  |
 | `lab-testtube-over-flame-2` | A | 0 | 8.1 s | IMG_7984 (newbrolls2nd year) | close, steady |
-| `lab-testtube-rack-colours` | A | 0 | 4.3 s | 67168F2A (CollegeNMCH) | never used; colourful test tubes |
+| `lab-testtube-rack-colours` | A | 2 | 4.3 s | 67168F2A (CollegeNMCH) | colourful test tubes; used 2x |
 | `lab-burning-paper-flame` | B | 0 | 3.9 s | IMG_7979 (newbrolls2nd year) |  |
 | `lab-hall-pan` | B | 0 | 5.9 s | IMG_7987 (newbrolls2nd year) |  |
-| `lab-hall-walk-to-bench` | B | 0 | 3.8 s | 5D64FC48 (CollegeNMCH) | shaky |
+| `lab-hall-walk-to-bench` | B | 1 | 3.8 s | 5D64FC48 (CollegeNMCH) | shaky |
 | `lab-reagent-bottle-in-hand` | B | 0 | 5.2 s | IMG_7982 (newbrolls2nd year) |  |
 | `lab-spirit-lamp-topview` | B | 0 | 3.7 s | IMG_7977 (newbrolls2nd year) |  |
 | `lab-testtube-holder-close` | B | 0 | 7.1 s | IMG_7985 (newbrolls2nd year) |  |
@@ -138,7 +138,7 @@ Sources: Drive folder "money spent" (old clips + `NEW_Dec`) and the new 2nd-year
 | `campus-building-pan-2` | B | 0 | 3.9 s | IMG_7865 (newbrolls2nd year) |  |
 | `campus-building-trees-sun` | B | 0 | 6.6 s | IMG_7930 (newbrolls2nd year) |  |
 | `campus-buildings-driveway` | B | 0 | 1.9 s | IMG_7855 (newbrolls2nd year) | short |
-| `campus-night-lit-college` | B | 0 | 2.2 s | E56BD187 (CollegeNMCH) |  |
+| `campus-night-lit-college` | C | 13 | 2.2 s | E56BD187 (CollegeNMCH) | OVERUSED (13x) |
 | `campus-old-building-trees` | B | 0 | 4.3 s | IMG_7871 (newbrolls2nd year) | old heritage building |
 | `campus-palm-tilt-to-building` | B | 0 | 3.7 s | IMG_7904 (newbrolls2nd year) |  |
 | `campus-playground-evening-pan` | B | 0 | 3.4 s | 8D7244A6 (newbrolls2nd year) | motion blur mid-pan |
@@ -158,7 +158,7 @@ Sources: Drive folder "money spent" (old clips + `NEW_Dec`) and the new 2nd-year
 | Name | Rating | Used | Length | Original | Notes |
 |---|---|---|---|---|---|
 | `sunset-over-field` | A | 0 | 6.2 s | IMG_7872 (newbrolls2nd year) | steady orange sunset, very cinematic |
-| `trip-sunset-dam-lake-pan` | A | 0 | 10.6 s | F1D19DE4 (B.RoLLs) | never used; sunset, lake, hills |
+| `trip-sunset-dam-lake-pan` | B | 8 | 10.6 s | F1D19DE4 (B.RoLLs) | sunset, lake, hills; used 8x |
 | `sky-birds-over-roof` | B | 0 | 2.8 s | IMG_7952 (newbrolls2nd year) |  |
 | `nature-tree-leaves` | C | 0 | 2.9 s | IMG_7990 (newbrolls2nd year) |  |
 | `sky-building-bird` | C | 0 | 4.1 s | IMG_7951 (newbrolls2nd year) |  |
@@ -173,7 +173,7 @@ Sources: Drive folder "money spent" (old clips + `NEW_Dec`) and the new 2nd-year
 | `pov-walking-down-stairs` | B | 0 | 3.9 s | IMG_7936 (newbrolls2nd year) |  |
 | `ride-arriving-college-building` | B | 0 | 2.3 s | IMG_7854 (newbrolls2nd year) | arriving on scooter |
 | `ride-lane-pink-houses` | B | 0 | 2.7 s | IMG_7836 (newbrolls2nd year) | POV ride through a lane |
-| `ride-night-campus-lights` | B | 0 | 6.1 s | 2A473245 (CollegeNMCH) |  |
+| `ride-night-campus-lights` | B | 6 | 6.1 s | 2A473245 (CollegeNMCH) |  |
 | `ride-pillion-behind-helmet-traffic` | B | 0 | 4.8 s | IMG_7837 (newbrolls2nd year) | morning ride to college |
 | `ride-pillion-friend-in-coat` | B | 0 | 2.8 s | IMG_7840 (newbrolls2nd year) | friend in coat riding |
 | `road-sun-flare-auto-pan` | B | 0 | 4.9 s | IMG_7895 (newbrolls2nd year) |  |
@@ -200,7 +200,7 @@ Sources: Drive folder "money spent" (old clips + `NEW_Dec`) and the new 2nd-year
 | `canteen-plate-in-hand` | B | 0 | 3.7 s | IMG_7856 (newbrolls2nd year) | canteen snack in hand |
 | `common-room-bookshelves-sofa` | B | 0 | 4.0 s | IMG_7846 (newbrolls2nd year) | classmate with backpack on sofa |
 | `event-night-ground-crowd` | C | 0 | 7.0 s | 52ACFBD0 (newbrolls2nd year) | dark; girls in the foreground |
-| `food-momos-friends` | C | 0 | 2.0 s | FFC484C5 (B.RoLLs) | OVERUSED |
+| `food-momos-friends` | C | 2 | 2.0 s | FFC484C5 (B.RoLLs) | OVERUSED |
 | `event-physiocon-conference-hall` | C | 13 | 16.7 s | IMG_0752 (CollegeNMCH) | OVERUSED (13x) |
 
 ## Never use
@@ -213,7 +213,7 @@ Sources: Drive folder "money spent" (old clips + `NEW_Dec`) and the new 2nd-year
 | `avoid-girl-featured-3` | C | 0 | 5.9 s | IMG_1065 (CollegeNMCH) |  |
 | `avoid-lab-girl-featured` | C | 0 | 4.1 s | IMG_4319 (B.RoLLs) |  |
 | `avoid-other-guy-selfie` | C | 0 | 6.8 s | 2FC33FFA (CollegeNMCH) |  |
-| `avoid-other-guy-sunglasses` | C | 0 | 2.3 s | 0E716FE9 (CollegeNMCH) |  |
+| `avoid-other-guy-sunglasses` | C | 1 | 2.3 s | 0E716FE9 (CollegeNMCH) |  |
 | `avoid-other-person` | C | 0 | 4.6 s | IMG_2124 (B.RoLLs) |  |
 | `avoid-rain-road-girl-umbrella` | C | 0 | 1.6 s | IMG_2135 (B.RoLLs) | girl featured |
 | `avoid-sideways-group` | C | 0 | 4.5 s | IMG_8972 (B.RoLLs) |  |

@@ -6,7 +6,7 @@ avoid-girl-featured-2,IMG_4317,IMG_4317.MOV,B.RoLLs,8.1,C,0,
 avoid-girl-featured-3,IMG_1065,IMG_1065.MOV,CollegeNMCH,5.9,C,0,
 avoid-lab-girl-featured,IMG_4319,IMG_4319.MOV,B.RoLLs,4.1,C,0,
 avoid-other-guy-selfie,2FC33FFA-BE7D-4670-AEFB-E34F389202DB,2FC33FFA-BE7D-4670-AEFB-E34F389202DB.mp4,CollegeNMCH,6.8,C,0,
-avoid-other-guy-sunglasses,0E716FE9-9370-4C47-A6C7-E6854FE8EBCB,0E716FE9-9370-4C47-A6C7-E6854FE8EBCB.mp4,CollegeNMCH,2.3,C,0,
+avoid-other-guy-sunglasses,0E716FE9-9370-4C47-A6C7-E6854FE8EBCB,0E716FE9-9370-4C47-A6C7-E6854FE8EBCB.mp4,CollegeNMCH,2.3,C,1,
 avoid-other-person,IMG_2124,IMG_2124.MOV,B.RoLLs,4.6,C,0,
 avoid-rain-road-girl-umbrella,IMG_2135,IMG_2135.MOV,B.RoLLs,1.6,C,0,girl featured
 avoid-rooftop-group-jump,IMG_9246,IMG_9246.MOV,CollegeNMCH,51.6,C,2,never use
@@ -19,7 +19,7 @@ campus-buildings-courtyard,IMG_6262,IMG_6262.MOV,CollegeNMCH,2.6,B,9,used 9x
 campus-buildings-driveway,IMG_7855,IMG_7855.MOV,newbrolls2nd year,1.9,B,0,short
 campus-college-sign-building,IMG_6261,IMG_6261.MOV,CollegeNMCH,2.4,C,10,OVERUSED
 campus-golden-hour-building,IMG_7954,IMG_7954.MOV,newbrolls2nd year,5.9,A,0,
-campus-night-lit-college,E56BD187-34C6-451D-AA4E-0B03F0C9EF80,E56BD187-34C6-451D-AA4E-0B03F0C9EF80.mp4,CollegeNMCH,2.2,B,0,
+campus-night-lit-college,E56BD187-34C6-451D-AA4E-0B03F0C9EF80,E56BD187-34C6-451D-AA4E-0B03F0C9EF80.mp4,CollegeNMCH,2.2,C,13,OVERUSED (13x)
 campus-old-building-trees,IMG_7871,IMG_7871.MOV,newbrolls2nd year,4.3,B,0,old heritage building
 campus-palm-lane-evening,IMG_7941,IMG_7941.MOV,newbrolls2nd year,4.2,A,0,
 campus-palm-lane-short,IMG_7940,IMG_7940.MOV,newbrolls2nd year,1.1,C,0,"1 s, face edge"
@@ -40,7 +40,7 @@ common-room-bookshelves-sofa,IMG_7846,IMG_7846.MOV,newbrolls2nd year,4.0,B,0,cla
 corridor-batch-walking-ahead,IMG_7860,IMG_7860.MOV,newbrolls2nd year,2.2,B,0,students in coats walking down a corridor
 event-night-ground-crowd,52ACFBD0-377E-4510-8620-F003046DBEDE,52ACFBD0-377E-4510-8620-F003046DBEDE.mp4,newbrolls2nd year,7.0,C,0,dark; girls in the foreground
 event-physiocon-conference-hall,IMG_0752,IMG_0752.MOV,CollegeNMCH,16.7,C,13,OVERUSED (13x)
-food-momos-friends,FFC484C5-4CE0-405A-97A2-A4D347384B5D,FFC484C5-4CE0-405A-97A2-A4D347384B5D.mp4,B.RoLLs,2.0,C,0,OVERUSED
+food-momos-friends,FFC484C5-4CE0-405A-97A2-A4D347384B5D,FFC484C5-4CE0-405A-97A2-A4D347384B5D.mp4,B.RoLLs,2.0,C,2,OVERUSED
 friends-batch-walk-in-coats,IMG_6393,IMG_6393.MOV,CollegeNMCH,4.3,B,2,
 friends-group-walk-selfie-landscape,IMG_8977,IMG_8977.MOV,B.RoLLs,9.6,B,0,landscape; includes girls
 friends-lab-partners-standing,IMG_4318,IMG_4318.MOV,B.RoLLs,14.8,C,13,OVERUSED
@@ -54,7 +54,7 @@ hospital-campus-white-building-crowd,IMG_7839,IMG_7839.MOV,newbrolls2nd year,1.8
 hospital-corridor-batch-crowd,IMG_7611,IMG_7611.mov,NEW_Dec,4.6,B,4,
 hospital-corridor-walk,IMG_7609,IMG_7609.mov,NEW_Dec,3.7,C,12,used 12x
 hospital-crowded-corridor-classmate,IMG_7898,IMG_7898.MOV,newbrolls2nd year,2.4,C,0,"another person's face, patients"
-hospital-crowded-ward-students,5C9521A2-1919-48E2-9EE6-7000822216C9,5C9521A2-1919-48E2-9EE6-7000822216C9.mov,NEW_Dec,3.3,B,0,
+hospital-crowded-ward-students,5C9521A2-1919-48E2-9EE6-7000822216C9,5C9521A2-1919-48E2-9EE6-7000822216C9.mov,NEW_Dec,3.3,B,2,
 hospital-empty-ward-beds,IMG_7844,IMG_7844.MOV,newbrolls2nd year,2.8,A,0,"clean, empty ward, steady"
 hospital-opd-crowd-shed,IMG_7847,IMG_7847.MOV,newbrolls2nd year,2.0,C,0,"patients' faces, needs blur"
 hospital-ward-blurred,WARD_blurred,WARD_blurred.mp4,NEW_Dec,0.9,B,9,patients blurred
@@ -64,7 +64,7 @@ junk-blurry-walk,IMG_4359,IMG_4359.MOV,B.RoLLs,3.8,C,0,
 lab-bench-glowing-box-batch,IMG_7981,IMG_7981.MOV,newbrolls2nd year,5.1,A,0,"warm light, batch behind"
 lab-burning-paper-flame,IMG_7979,IMG_7979.MOV,newbrolls2nd year,3.9,B,0,
 lab-hall-pan,IMG_7987,IMG_7987.MOV,newbrolls2nd year,5.9,B,0,
-lab-hall-walk-to-bench,5D64FC48-2FF9-49ED-BE3A-9D856C66A865,5D64FC48-2FF9-49ED-BE3A-9D856C66A865.mp4,CollegeNMCH,3.8,B,0,shaky
+lab-hall-walk-to-bench,5D64FC48-2FF9-49ED-BE3A-9D856C66A865,5D64FC48-2FF9-49ED-BE3A-9D856C66A865.mp4,CollegeNMCH,3.8,B,1,shaky
 lab-lighting-spirit-lamp-wide,IMG_7976,IMG_7976.MOV,newbrolls2nd year,19.2,A,0,"19 s biochem practical, flame"
 lab-pouring-into-testtube,IMG_7978,IMG_7978.MOV,newbrolls2nd year,11.5,A,0,
 lab-reagent-bottle-in-hand,IMG_7982,IMG_7982.MOV,newbrolls2nd year,5.2,B,0,
@@ -72,7 +72,7 @@ lab-spirit-lamp-topview,IMG_7977,IMG_7977.MOV,newbrolls2nd year,3.7,B,0,
 lab-testtube-holder-close,IMG_7985,IMG_7985.MOV,newbrolls2nd year,7.1,B,0,
 lab-testtube-over-flame-1,IMG_7983,IMG_7983.MOV,newbrolls2nd year,3.1,B,0,
 lab-testtube-over-flame-2,IMG_7984,IMG_7984.MOV,newbrolls2nd year,8.1,A,0,"close, steady"
-lab-testtube-rack-colours,67168F2A-0939-4897-B704-9B520EE276D5,67168F2A-0939-4897-B704-9B520EE276D5.mp4,CollegeNMCH,4.3,A,0,never used; colourful test tubes
+lab-testtube-rack-colours,67168F2A-0939-4897-B704-9B520EE276D5,67168F2A-0939-4897-B704-9B520EE276D5.mp4,CollegeNMCH,4.3,A,2,colourful test tubes; used 2x
 lecture-batch-blue-chairs,IMG_7937,IMG_7937.MOV,newbrolls2nd year,5.6,A,0,use 0-4.5 s
 lecture-batch-in-coats-from-back,IMG_7902,IMG_7902.MOV,newbrolls2nd year,4.0,A,0,full lecture hall of coats
 lecture-blackboard-class,IMG_6451,IMG_6451.MOV,CollegeNMCH,3.9,B,0,girls in front row
@@ -99,11 +99,11 @@ me-night-selfie-lowangle,IMG_9308,IMG_9308.MOV,B.RoLLs,5.5,C,1,
 me-pov-walking-feet-coat,IMG_7896,IMG_7896.MOV,newbrolls2nd year,4.8,A,0,POV of your feet and coat walking
 me-pov-walking-feet-tiles,walkinginapron,walkinginapron.MOV,(top),6.3,B,2,
 me-presentation-podium-landscape,IMG_9858,IMG_9858.MOV,B.RoLLs,26.5,C,13,OVERUSED
-me-presentation-podium-portrait,bc1a3ac4-397c-4427-8517-b78ad3ecad5f,bc1a3ac4-397c-4427-8517-b78ad3ecad5f.mp4,CollegeNMCH,24.2,B,0,used often
+me-presentation-podium-portrait,bc1a3ac4-397c-4427-8517-b78ad3ecad5f,bc1a3ac4-397c-4427-8517-b78ad3ecad5f.mp4,CollegeNMCH,24.2,C,23,OVERUSED (23x)
 me-rooftop-alone-big-sky,IMG_9242,IMG_9242.MOV,B.RoLLs,24.7,B,7,used 7x
 me-rooftop-alone-big-sky,IMG_9242,IMG_9242.MOV,CollegeNMCH,24.7,B,7,used 7x
 me-rooftop-selfie-sideways,IMG_9247,IMG_9247.MOV,B.RoLLs,6.8,C,8,
-me-selfie-sun-lowangle,26EEAFDA-23E4-44AB-8F20-FB9CDE77E894,26EEAFDA-23E4-44AB-8F20-FB9CDE77E894.mp4,B.RoLLs,4.8,C,0,chin-up
+me-selfie-sun-lowangle,26EEAFDA-23E4-44AB-8F20-FB9CDE77E894,26EEAFDA-23E4-44AB-8F20-FB9CDE77E894.mp4,B.RoLLs,4.8,C,1,chin-up
 me-selfie-under-tree,IMG_7892,IMG_7892.MOV,newbrolls2nd year,1.9,B,0,"short face selfie, eye level"
 me-shadow-in-coat-1,IMG_7890,IMG_7890.MOV,newbrolls2nd year,4.4,A,0,"your shadow in the coat, great ""becoming a doctor"" shot"
 me-shadow-in-coat-2,IMG_7891,IMG_7891.MOV,newbrolls2nd year,4.6,A,0,"same, people walking at top"
@@ -127,7 +127,7 @@ ride-auto-selfie-sideways,IMG_9200,IMG_9200.MOV,B.RoLLs,13.0,C,6,OVERUSED
 ride-entering-college-gate,IMG_7838,IMG_7838.MOV,newbrolls2nd year,1.4,A,0,"short (1.4 s), great ""arrival"" shot"
 ride-foggy-bridge,IMG_8965,IMG_8965.MOV,B.RoLLs,11.5,C,11,OVERUSED
 ride-lane-pink-houses,IMG_7836,IMG_7836.MOV,newbrolls2nd year,2.7,B,0,POV ride through a lane
-ride-night-campus-lights,2A473245-E4BC-418D-A856-C4627F41E497,2A473245-E4BC-418D-A856-C4627F41E497.mp4,CollegeNMCH,6.1,B,0,
+ride-night-campus-lights,2A473245-E4BC-418D-A856-C4627F41E497,2A473245-E4BC-418D-A856-C4627F41E497.mp4,CollegeNMCH,6.1,B,6,
 ride-pillion-behind-helmet-traffic,IMG_7837,IMG_7837.MOV,newbrolls2nd year,4.8,B,0,morning ride to college
 ride-pillion-friend-in-coat,IMG_7840,IMG_7840.MOV,newbrolls2nd year,2.8,B,0,friend in coat riding
 road-sun-flare-auto-pan,IMG_7895,IMG_7895.MOV,newbrolls2nd year,4.9,B,0,
@@ -148,5 +148,5 @@ study-late-night-me-reading,IMG_0959,IMG_0959.MOV,B.RoLLs,14.1,C,19,OVERUSED (19
 study-notes-writing-ipad,IMG_1480,IMG_1480.MOV,B.RoLLs,8.0,C,10,OVERUSED
 study-pharma-notes-ipad,IMG_7555,IMG_7555.mov,NEW_Dec,6.3,C,12,used 12x
 sunset-over-field,IMG_7872,IMG_7872.MOV,newbrolls2nd year,6.2,A,0,"steady orange sunset, very cinematic"
-trip-sunset-dam-lake-pan,F1D19DE4-876F-4DC0-B938-B7B5397806FC,F1D19DE4-876F-4DC0-B938-B7B5397806FC.mp4,B.RoLLs,10.6,A,0,"never used; sunset, lake, hills"
+trip-sunset-dam-lake-pan,F1D19DE4-876F-4DC0-B938-B7B5397806FC,F1D19DE4-876F-4DC0-B938-B7B5397806FC.mp4,B.RoLLs,10.6,B,8,"sunset, lake, hills; used 8x"
 walk-feet-on-road-sideways,IMG_7869,IMG_7869.MOV,newbrolls2nd year,4.1,C,0,recorded sideways

@@ -144,7 +144,7 @@ for i, s in enumerate(SHOTS):
                 if s.get("smooth"):
                     trf = out + ".trf"
                     run(["ffmpeg", "-loglevel", "error", "-y"] + span + ["-vf", ",".join(pre) + f",vidstabdetect=shakiness=6:accuracy=15:result={trf}", "-f", "null", "-"])
-                    mid = f",vidstabtransform=input={trf}:smoothing=20:optzoom=2:zoomspeed=0.15:interpol=bicubic"
+                    mid = f",vidstabtransform=input={trf}:smoothing={s.get("smoothing", 20)}:optzoom=2:zoomspeed=0.15:interpol=bicubic"
                 else:
                     mid = ""
                 run(["ffmpeg", "-loglevel", "error", "-y"] + span + ["-vf", ",".join(pre) + mid + "," + post] + ENC + ["-t", str(d), out])
@@ -155,7 +155,7 @@ for i, s in enumerate(SHOTS):
             if s.get("smooth"):   # two-pass gimbal-style stabilisation (vid.stab), minimal adaptive crop
                 trf = out + ".trf"; span = ["-ss", str(sin), "-t", f"{d * sp + 0.2:.3f}", "-i", src]
                 run(["ffmpeg", "-loglevel", "error", "-y"] + span + ["-vf", ",".join(vf) + f",vidstabdetect=shakiness=6:accuracy=15:result={trf}", "-f", "null", "-"])
-                run(["ffmpeg", "-loglevel", "error", "-y"] + span + ["-vf", ",".join(vf) + f",vidstabtransform=input={trf}:smoothing=20:optzoom=2:zoomspeed=0.15:interpol=bicubic,unsharp=5:5:0.5"]
+                run(["ffmpeg", "-loglevel", "error", "-y"] + span + ["-vf", ",".join(vf) + f",vidstabtransform=input={trf}:smoothing={s.get("smoothing", 20)}:optzoom=2:zoomspeed=0.15:interpol=bicubic,unsharp=5:5:0.5"]
                     + ENC + ["-t", str(d), out])
             else:
                 run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(sin), "-i", src, "-vf", ",".join(vf)] + ENC + ["-t", str(d), out])
