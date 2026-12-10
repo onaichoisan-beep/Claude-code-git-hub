@@ -24,6 +24,10 @@ EOF
 # 3. Footage from the creator's Google Drive folder (~1.5 GB)
 cd "$S/assets"
 /opt/alab/bin/gdown --folder --continue "https://drive.google.com/drive/folders/1evPdvN3AHBinl2gRElAAk-G63sEwpc_7" || true
+# 3b. New 2nd-year B-rolls (separate Drive folder), placed next to the old clips so the editor finds them
+mkdir -p "$S/assets/_new" && cd "$S/assets/_new"
+/opt/alab/bin/gdown --folder --continue "https://drive.google.com/drive/folders/1fqdEIq-4qI-3cpnVY7e2RuhUmEDxFiBQ" || true
+for d in "$S/assets/_new"/*/; do [ -d "$d" ] && cp -rn "$d" "$S/assets/money spent/"; done
 
 echo "Ready. Scratch dir: $S"
 echo "Render: /opt/alab/bin/python -I videos/med-expenses/textedit.py <edit.py> \"$S/assets/money spent\" \"$S/edit\" out.mp4"

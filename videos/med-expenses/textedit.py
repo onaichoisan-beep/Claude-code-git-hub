@@ -29,7 +29,22 @@ FW, FH, FPS = 1080, 1920, 30
 NAME = os.path.splitext(os.path.basename(SPEC))[0]
 random.seed(11)
 
+def _aliases():
+    # clip_names.csv maps descriptive names (e.g. "lab-testtube-over-flame-2") to the original file names (IMG_7984)
+    import csv
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clip_names.csv")
+    return {r["new_name"]: r["original"] for r in csv.DictReader(open(p))} if os.path.exists(p) else {}
+ALIAS = _aliases()
+
 def find(stem):
+    try: return _find(stem)
+    except FileNotFoundError:
+        if stem in ALIAS: return _find(ALIAS[stem])
+        back = [n for n, o in ALIAS.items() if o.startswith(stem)]      # files already renamed in Drive
+        if back: return _find(back[0])
+        raise
+
+def _find(stem):
     for f in sorted(os.listdir(A)):                      # top-level clips first (your own picks)
         if f.startswith(stem) and os.path.isfile(os.path.join(A, f)): return os.path.join(A, f)
     for fo in ["NEW_Dec", "B.RoLLs", "CollegeNMCH", "Food"] + sorted(d for d in os.listdir(A) if os.path.isdir(os.path.join(A, d)) and d not in ("NEW_Dec", "B.RoLLs", "CollegeNMCH", "Food")):
