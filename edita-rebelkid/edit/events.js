@@ -1,0 +1,13 @@
+global.window=global;require('../builder/data.js');require('../builder/designs.js');
+const ch=require('./choices.json'),FPS=30,V=i=>Math.round(WORDS[i].s*FPS);
+BEATS.forEach((b,i)=>{b.f0=i?Math.max(0,Math.round(WORDS[b.a].s*FPS)-1):0});
+const ev=[];
+BEATS.forEach((B,bi)=>{const D=B.d[+ch.sel[bi]||0];
+  if((D.fx||[]).includes('leak'))ev.push({f:B.f0+3,t:'leak',bi});
+  if((D.fx||[]).includes('bw'))ev.push({f:B.f0+1,t:'bw',bi});
+  D.L.forEach(L=>{const a=L.k==='tier'?(L.s?L.s[0]:L.g[0]):L.k==='tilt'?L.w[0]:L.a;
+    if(L.k==='card')ev.push({f:Math.max(B.f0,V(a)),t:'card',bi});
+    if(L.k==='stk')ev.push({f:V(a)+1,t:'pop',bi});
+    if(L.k==='tier'&&L.caps)ev.push({f:V(L.g[0])+1,t:'tap',bi});
+  });});
+console.log(JSON.stringify(ev.sort((a,b)=>a.f-b.f)));
