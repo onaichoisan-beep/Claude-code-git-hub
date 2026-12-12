@@ -74,7 +74,7 @@ window.KIT = (() => {
     let h = '';
     const vis = at => (at == null || t >= ts(at) - 0.001);
     const e = p.x_ || {};
-    if (e.pill && vis(e.pill.at)) {
+    if (e.pill && e.pill.t && vis(e.pill.at)) {
       const z = e.pill.z || 100;
       h += `<div class="pill" style="left:${e.pill.x}px;top:${e.pill.y}px;font-size:${z}px;transform:translateX(-50%)">${esc(e.pill.t)}</div>`;
     }
