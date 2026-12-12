@@ -1,0 +1,70 @@
+=== frame 105
+  white y  184- 282 h  98  x  314- 741 w  428 cx  527  col #fffbf3
+  white y 1450-1467 h  16  x  378- 410 w   32 cx  394  col #fcf5f1
+  white y 1882-1920 h  38  x  194- 812 w  618 cx  502  col #f0e6e6
+  red   y  864- 882 h  18  x  508- 584 w   75 cx  546  col #9d303e
+  red   y  884- 897 h  14  x  495- 586 w   92 cx  541  col #7c232e
+=== frame 135
+  white y  288- 518 h 230  x  522- 560 w   38 cx  541  col #ffffff
+  white y  744- 766 h  22  x  447- 616 w  170 cx  532  col #f9efef
+  white y  855-1089 h 234  x  206- 876 w  670 cx  541  col #fffefe
+  white y 1736-1920 h 184  x    0-1078 w 1078 cx  539  col #f1e6e7
+  red   y  892- 922 h  30  x  502- 588 w   86 cx  545  col #992e39
+  red   y 1428-1664 h 236  x  302- 771 w  470 cx  536  col #c7000d
+=== frame 150
+  white y  201- 282 h  81  x  488- 570 w   82 cx  529  col #fffaf0
+  white y 1528-1550 h  21  x  662- 693 w   32 cx  677  col #f6eae4
+  pink  y  286- 453 h 166  x  130- 962 w  831 cx  546  col #fcd4fd
+  red   y  856- 951 h  94  x   52- 608 w  555 cx  330  col #893229
+=== frame 345
+  white y  326- 378 h  52  x  412- 532 w  120 cx  472  col #fff9f0
+  white y 1179-1209 h  30  x  618- 669 w   51 cx  644  col #fdf3eb
+  white y 1212-1242 h  30  x  597- 664 w   68 cx  631  col #f8f1e8
+  white y 1500-1888 h 388  x    0-1078 w 1078 cx  539  col #f8f1ef
+  pink  y  363- 470 h 106  x  218- 868 w  651 cx  543  col #fad5f8
+=== frame 465
+  white y  448- 578 h 129  x  128- 585 w  458 cx  356  col #fffcfa
+  white y  591- 760 h 170  x  638- 932 w  294 cx  784  col #fffcf8
+  white y 1497-1920 h 423  x    0-1078 w 1078 cx  539  col #f8f4f5
+  pink  y 1311-1420 h 110  x  176- 903 w  728 cx  539  col #fcd3f8
+  red   y  860- 873 h  14  x  420- 562 w  142 cx  491  col #b43549
+=== frame 570
+  white y 1125-1149 h  24  x  626- 662 w   36 cx  644  col #fef5f3
+  white y 1155-1248 h  93  x  579- 690 w  111 cx  634  col #fbf3ef
+  white y 1490-1920 h 430  x    0-1078 w 1078 cx  539  col #f5f1f1
+  pink  y  300- 358 h  58  x  450- 633 w  183 cx  542  col #f8d4ef
+  red   y  870- 882 h  12  x  420- 558 w  138 cx  489  col #8d252e
+=== frame 900
+  white y  288- 520 h 232  x  386- 706 w  321 cx  546  col #fffffe
+  white y 1236-1248 h  12  x  592- 674 w   81 cx  633  col #faf2e9
+  white y 1264-1278 h  14  x  585- 674 w   88 cx  629  col #faeee9
+  white y 1280-1335 h  56  x  585- 692 w  106 cx  638  col #fdf3eb
+  white y 1418-1430 h  12  x  132- 592 w  460 cx  362  col #e6e4ed
+  white y 1610-1634 h  24  x  722- 820 w   99 cx  771  col #efe1db
+  white y 1635-1920 h 285  x    0-1078 w 1078 cx  539  col #f5efee
+  pink  y  838-1131 h 292  x   46-1032 w  986 cx  539  col #fccdf9
+=== frame 2085
+  white y   81- 315 h 234  x  308- 772 w  465 cx  540  col #fffefd
+  white y  842-1016 h 174  x  309- 771 w  462 cx  540  col #fffefd
+  white y 1418-1761 h 344  x  202- 777 w  574 cx  490  col #fffefe
+  pink  y  424- 720 h 296  x  234- 849 w  615 cx  542  col #fccdfa
+  pink  y 1125-1420 h 296  x   64-1020 w  956 cx  542  col #fccdfa
+  red   y  746- 824 h  78  x  336- 556 w  220 cx  446  col #9a3b2c
+=== frame 330
+  white y  408- 471 h  63  x  400- 686 w  285 cx  543  col #fffaf3
+  white y 1180-1203 h  22  x  627- 694 w   68 cx  661  col #fff5eb
+  white y 1214-1242 h  28  x  604- 670 w   66 cx  638  col #f9eee9
+  white y 1502-1911 h 410  x    0-1078 w 1078 cx  539  col #f8f0ef
+  red   y  842- 855 h  14  x  440- 573 w  134 cx  506  col #962c2f
+=== frame 1215
+  white y  534- 945 h 411  x   94- 504 w  410 cx  299  col #ffffff
+  white y 1317-1398 h  81  x  244- 836 w  591 cx  540  col #fffaf6
+  white y 1464-1485 h  21  x   96- 438 w  342 cx  267  col #fbf5ed
+  white y 1659-1920 h 261  x    0-1011 w 1011 cx  506  col #f4e9e8
+  red   y  894- 920 h  26  x  478- 542 w   63 cx  510  col #8a2332
+=== frame 1735
+  white y 1296-1530 h 234  x  552- 790 w  238 cx  671  col #fff7ee
+  pink  y  322- 430 h 108  x  171- 914 w  742 cx  542  col #fad7f7
+  red   y  704- 722 h  18  x  336- 642 w  306 cx  489  col #84372a
+  red   y  754- 794 h  39  x  334- 570 w  236 cx  452  col #8f3b2c
+  red   y  836- 858 h  22  x  498- 572 w   74 cx  535  col #982332
