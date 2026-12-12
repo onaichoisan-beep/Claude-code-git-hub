@@ -172,32 +172,29 @@ footer .mailto{text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
 
 
 /* problem → solution */
-.vs{padding-block:0 clamp(8px,2vw,20px)}
-.vs h2{font-size:clamp(28px,3.6vw,42px);color:var(--cobalt);margin-bottom:18px}
-.vs-head,.vs-row{display:grid;grid-template-columns:1fr 56px 1fr;align-items:stretch;gap:12px}
-.vs-head{font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--cobalt);margin-bottom:8px;padding-inline:4px}
-.vs-head span:last-child{color:var(--ink)}
-.vs-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.vs-prob,.vs-sol{display:flex;align-items:center;gap:12px;border-radius:18px;padding:16px 18px;min-width:0;font-size:clamp(15px,1.6vw,18px);line-height:1.35}
-.vs-prob{background:var(--white);border:2px dashed rgba(27,42,99,.35);color:rgba(27,42,99,.62)}
-.vs-strike{background:linear-gradient(#E0567A,#E0567A) 0 58%/var(--strike,100%) 2.5px no-repeat;transition:background-size .6s ease}
-.vs-sol{background:var(--cobalt);color:var(--butter);font-family:var(--display);font-weight:700;box-shadow:6px 6px 0 var(--pink);transition:transform .25s}
-.vs-x,.vs-tick{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font:800 15px var(--body)}
-.vs-x{border:2px solid rgba(224,86,122,.55);color:#C9435F}
-.vs-tick{background:var(--pink);color:var(--cobalt)}
-.vs-arrow{align-self:center;justify-self:center;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--pink);color:var(--cobalt);font:800 22px var(--body);border:2.5px solid var(--cobalt);transition:transform .25s}
-.vs-row:hover .vs-sol{transform:translate(-3px,-3px) rotate(-.6deg)}
-.vs-row:hover .vs-arrow{transform:translateX(4px)}
-.js-anim .vs-row:not(.seen) .vs-strike{--strike:0%}
-.js-anim .vs-row:not(.seen) .vs-sol{transform:translateX(14px);opacity:.35}
-.js-anim .vs-sol{transition:transform .5s cubic-bezier(.2,.9,.3,1.2) .25s,opacity .5s ease .25s}
+.vs{padding-block:0 clamp(12px,2.5vw,28px)}
+.vs h2{font-size:clamp(28px,3.6vw,42px);color:var(--cobalt);margin-bottom:20px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+.cmp-cell{display:flex;align-items:center;gap:12px;padding:18px 24px;min-width:0;font-size:clamp(14px,1.5vw,17px);line-height:1.4}
+.cmp-p{background:var(--white);color:rgba(27,42,99,.7);border-inline:1px solid rgba(27,42,99,.14)}
+.cmp-s{background:var(--cobalt);color:var(--white);font-weight:500}
+.cmp-p:not(.cmp-h){border-top:1px solid rgba(27,42,99,.1)}
+.cmp-s:not(.cmp-h){border-top:1px solid rgba(255,253,247,.14)}
+.cmp-h{font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;padding-block:16px 14px}
+.cmp-p.cmp-h{color:rgba(27,42,99,.55);border-top:1px solid rgba(27,42,99,.14);border-radius:16px 16px 0 0}
+.cmp-s.cmp-h{color:var(--pink);border-radius:16px 16px 0 0}
+.cmp-cell:nth-last-child(2){border-radius:0 0 16px 16px;border-bottom:1px solid rgba(27,42,99,.14)}
+.cmp-cell:last-child{border-radius:0 0 16px 16px}
+.cmp-p:not(.cmp-h)::before{content:"";flex:none;width:8px;height:2px;background:rgba(27,42,99,.35);border-radius:2px}
+.ck{flex:none;width:20px;height:20px}
+.ck circle{fill:var(--pink)}
+.ck path{stroke:var(--cobalt)}
 @media (max-width:640px){
-  .vs-head{display:flex;gap:8px;margin-bottom:12px}
-  .vs-head span:nth-child(2)::before{content:"→"}
-  .vs-row{grid-template-columns:1fr;gap:8px}
-  .vs-arrow{transform:rotate(90deg);width:38px;height:38px;font-size:18px}
-  .vs-row:hover .vs-arrow{transform:rotate(90deg)}
-  .vs-list{gap:22px}
+  .cmp{column-gap:8px}
+  .cmp-cell{padding:14px 12px;gap:8px;align-items:flex-start}
+  .cmp-h{font-size:10.5px;letter-spacing:.1em}
+  .cmp-p:not(.cmp-h)::before{margin-top:.7em;width:6px}
+  .ck{width:17px;height:17px;margin-top:1px}
 }
 
 @media (max-width:760px){
@@ -252,31 +249,20 @@ footer .mailto{text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
     </div>
   </div>
 
-  <div class="wrap vs" aria-labelledby="vs-title">
+  <div class="wrap vs">
     <h2 id="vs-title">Swap the shoot for this.</h2>
-    <div class="vs-head" aria-hidden="true"><span>Their problem</span><span></span><span>Your solution</span></div>
-    <ul class="vs-list">
-      <li class="vs-row">
-        <div class="vs-prob"><span class="vs-x" aria-hidden="true">✕</span><span class="vs-strike">Model shoots cost ₹30k–1L</span></div>
-        <span class="vs-arrow" aria-hidden="true">→</span>
-        <div class="vs-sol"><span class="vs-tick" aria-hidden="true">✓</span><span>AI models, a fraction of the cost</span></div>
-      </li>
-      <li class="vs-row">
-        <div class="vs-prob"><span class="vs-x" aria-hidden="true">✕</span><span class="vs-strike">Weeks of planning per drop</span></div>
-        <span class="vs-arrow" aria-hidden="true">→</span>
-        <div class="vs-sol"><span class="vs-tick" aria-hidden="true">✓</span><span>Videos in 3–5 days</span></div>
-      </li>
-      <li class="vs-row">
-        <div class="vs-prob"><span class="vs-x" aria-hidden="true">✕</span><span class="vs-strike">Same boring flat-lay photos</span></div>
-        <span class="vs-arrow" aria-hidden="true">→</span>
-        <div class="vs-sol"><span class="vs-tick" aria-hidden="true">✓</span><span>Cinematic Reels that stop the scroll</span></div>
-      </li>
-      <li class="vs-row">
-        <div class="vs-prob"><span class="vs-x" aria-hidden="true">✕</span><span class="vs-strike">Ads stop working fast</span></div>
-        <span class="vs-arrow" aria-hidden="true">→</span>
-        <div class="vs-sol"><span class="vs-tick" aria-hidden="true">✓</span><span>Fresh variations every week</span></div>
-      </li>
-    </ul>
+    <div class="cmp" role="table" aria-labelledby="vs-title">
+      <div class="cmp-cell cmp-p cmp-h" role="columnheader">Their problem</div>
+      <div class="cmp-cell cmp-s cmp-h" role="columnheader">Your solution</div>
+      <div class="cmp-cell cmp-p" role="cell">Model shoots cost ₹30k–1L</div>
+      <div class="cmp-cell cmp-s" role="cell"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.4l3 3 6-6.6" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI models, a fraction of the cost</span></div>
+      <div class="cmp-cell cmp-p" role="cell">Weeks of planning per drop</div>
+      <div class="cmp-cell cmp-s" role="cell"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.4l3 3 6-6.6" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Videos in 3–5 days</span></div>
+      <div class="cmp-cell cmp-p" role="cell">Same boring flat-lay photos</div>
+      <div class="cmp-cell cmp-s" role="cell"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.4l3 3 6-6.6" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cinematic Reels that stop the scroll</span></div>
+      <div class="cmp-cell cmp-p" role="cell">Ads stop working fast</div>
+      <div class="cmp-cell cmp-s" role="cell"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.4l3 3 6-6.6" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fresh variations every week</span></div>
+    </div>
   </div>
 
   <svg class="marquee" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
@@ -414,13 +400,6 @@ $("#m-close").addEventListener("click", closeVideo);
 modal.addEventListener("click", e => { if (e.target === modal) closeVideo(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeVideo(); });
 
-
-/* problem → solution: strike the problem, slide in the fix as each row scrolls into view */
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-  document.documentElement.classList.add("js-anim");
-  const vsIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("seen"); vsIO.unobserve(e.target); } }), { threshold: 0.6 });
-  document.querySelectorAll(".vs-row").forEach((r, i) => { r.style.transitionDelay = (i * 80) + "ms"; vsIO.observe(r); });
-}
 
 /* highlight the nav tab for the section on screen */
 const tabs = [...document.querySelectorAll(".tab")];
