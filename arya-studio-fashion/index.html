@@ -125,7 +125,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* ---------- CONTACT ---------- */
 .contact{background:var(--butter)}
-.contact .wrap{padding-block:clamp(36px,6vw,64px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,56px);align-items:start}
+.contact .wrap{padding-block:clamp(36px,6vw,64px);display:grid;grid-template-columns:1fr;gap:clamp(24px,5vw,56px);align-items:start}
 .contact h2{font-size:clamp(36px,5vw,58px);color:var(--cobalt)}
 .contact-main{display:grid;gap:18px;min-width:0;justify-items:start}
 .contact-main > p{margin:0;max-width:48ch}
@@ -260,15 +260,6 @@ footer .mailto{text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
         </div>
       </div>
     </div>
-    <div class="steps">
-      <h3>How a project runs</h3>
-      <ol>
-        <li><span><b>Send your product</b>Flat-lays or product photos, fit notes and a reference video or two.</span></li>
-        <li><span><b>First cut in 24 hours</b>Your pieces on models, styled and in motion, with music, rendered at 1080×1920.</span></li>
-        <li><span><b>2 revisions included</b></span></li>
-        <li><span><b>Final files</b>Delivered ready to upload, plus hook variants if you're testing.</span></li>
-      </ol>
-    </div>
   </div>
 </section>
 </main>
@@ -307,9 +298,9 @@ footer .mailto{text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
 const VIDEOS = [
   { title:"Off-duty OOTD", client:"Streetwear concept", type:"Apparel", pattern:"pat-stripe", src:"videos/ootd.mp4", poster:"videos/posters/ootd.jpg", desc:"Full look on a model against a brick wall, with natural movement and pose changes." },
   { title:"Slow Tide Club tee", client:"Kaafi", type:"Apparel", pattern:"pat-gingham", src:"videos/slow-tide-tee.mp4", poster:"videos/posters/slow-tide-tee.jpg", desc:"Graphic tee on-model: front print, fabric close-up and the brand label." },
-  { title:"450 GSM hoodies", client:"Dhund Studios", type:"Apparel", pattern:"pat-wave", src:"videos/dhund-hoodie.mp4", poster:"videos/posters/dhund-hoodie.jpg", desc:"Hoodie drop in a misty forest, the model switching colourways mid-walk." },
-  { title:"Soft days only", client:"NOUVE", type:"Apparel", pattern:"pat-dots", src:"videos/nouve-soft-days.mp4", poster:"videos/posters/nouve-soft-days.jpg", desc:"Everyday street look: slogan top, smoothie in hand, easy movement." },
-  { title:"Painted Pair clogs", client:"Painted Pair", type:"Footwear", pattern:"pat-check", src:"videos/painted-pair.mp4", poster:"videos/posters/painted-pair.jpg", desc:"Clog colourways swapped on the same foot, in a clean studio setup." }
+  { title:"450 GSM hoodies", client:"Concept", type:"Apparel", pattern:"pat-wave", src:"videos/dhund-hoodie.mp4", poster:"videos/posters/dhund-hoodie.jpg", desc:"Hoodie drop in a misty forest, the model switching colourways mid-walk." },
+  { title:"Soft days only", client:"Concept", type:"Apparel", pattern:"pat-dots", src:"videos/nouve-soft-days.mp4", poster:"videos/posters/nouve-soft-days.jpg", desc:"Everyday street look: slogan top, smoothie in hand, easy movement." },
+  { title:"Painted Pair clogs", client:"Concept", type:"Footwear", pattern:"pat-check", src:"videos/painted-pair.mp4", poster:"videos/posters/painted-pair.jpg", desc:"Clog colourways swapped on the same foot, in a clean studio setup." }
 ];
 
 const $ = s => document.querySelector(s);
