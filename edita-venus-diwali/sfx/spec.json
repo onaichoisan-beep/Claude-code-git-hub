@@ -1,0 +1,6 @@
+{"sounds": [
+ {"name": "whoosh", "want": "a soft warm whoosh, a broom's stroke, not harsh", "sound": "whoosh/sweep", "n": 3},
+ {"name": "paper", "want": "a sheet of paper sliding in", "sound": "slide/paper", "n": 3},
+ {"name": "pop", "want": "a soft low rounded thump when a sticker appears", "sound": "thump/door", "n": 4},
+ {"name": "tick", "want": "a soft low wooden tick, not bright", "n": 4}
+]}
