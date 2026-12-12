@@ -37,10 +37,11 @@ V['pink_scrapbook']=dict(
  bg='<div style="position:absolute;inset:0;'+ging+'"></div>'+torn+
  '<div style="position:absolute;left:70px;top:236px;font:150px DS;color:#fff;text-shadow:6px 7px 0 #3a2430;letter-spacing:-.01em">Edited</div>'+
  '<div style="position:absolute;left:640px;top:520px;font:120px DS;color:#fff;text-shadow:5px 6px 0 #3a2430">Raw</div>'+
- '<div style="position:absolute;left:70px;top:430px;width:560px;height:996px;background:#fff;box-shadow:0 18px 40px #3a243040;transform:rotate(-1.5deg)"></div>'+
- '<div style="position:absolute;left:84px;width:816px;top:1450px;text-align:center;white-space:nowrap;font:58px DS;color:#fff;text-shadow:5px 6px 0 #3a2430">The difference editing makes</div>',
- fg=star(590,410,110,'#F59BC4',14)+star(40,1330,90,'#FBE07A',-12)+ostar(880,1340,80,'#C9577F',10)+ostar(500,250,70,'#C9577F',-8),
- panels=[('after',90,450,520,924,0),('before',640,690,300,533,18)])
+ '<div style="position:absolute;left:70px;top:430px;width:540px;height:960px;background:#fff;box-shadow:0 18px 40px #3a243040;transform:rotate(-1.5deg)"></div>'+
+ '<div style="position:absolute;left:84px;width:816px;top:1408px;text-align:center;white-space:nowrap;font:56px DS;color:#fff;text-shadow:5px 6px 0 #3a2430">The difference editing makes</div>'+
+ '<div style="position:absolute;left:84px;width:816px;top:1484px;text-align:center;font:600 30px I;letter-spacing:.08em;color:#3a2430">DM FOR EDITS LIKE THIS</div>',
+ fg=star(590,410,110,'#F59BC4',14)+star(40,1300,90,'#FBE07A',-12)+ostar(880,1290,80,'#C9577F',10)+ostar(500,250,70,'#C9577F',-8),
+ panels=[('after',90,450,500,889,0),('before',640,690,300,533,18)])
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/opt/pw-browsers/chromium');pg=await b.new_page(viewport={'width':1080,'height':1920})
@@ -52,9 +53,11 @@ async def main():
     await b.close()
 asyncio.run(main())
 DUR=float(sys.argv[1]) if len(sys.argv)>1 else 15
-SRC={'before':'src/rebelkid.mp4','after':'Video/rebelkid reel v1.mp4'}
+SUF=sys.argv[2] if len(sys.argv)>2 else ''
+ONLY=sys.argv[3].split(',') if len(sys.argv)>3 else list(V)
+SRC={'before':'aroll/rough_edit.mp4','after':'Video/rebelkid reel v1.mp4'}
 os.makedirs('Video',exist_ok=True)
-for k,v in V.items():
+for k,v in [(k,V[k]) for k in ONLY]:
     ins=['-loop','1','-i','ba/%s_bg.png'%k];fc=[];last='[0:v]';n=1
     for (src,x,y,w,h,r) in v['panels']:
         m=np.zeros((h,w),np.uint8);cv2.rectangle(m,(r,0),(w-1-r,h-1),255,-1);cv2.rectangle(m,(0,r),(w-1,h-1-r),255,-1)
@@ -67,7 +70,7 @@ for k,v in V.items():
     ins+=['-loop','1','-i','ba/%s_fg.png'%k]
     fc.append('%s[%d:v]overlay=0:0,format=yuv420p[out]'%(last,n))
     aidx=[i for i,pnl in enumerate(v['panels']) if pnl[0]=='after'][0]*2+1
-    out='Video/before-after %s.mp4'%k.replace('_',' ')
+    out='Video/before-after %s%s.mp4'%(k.replace('_',' '),SUF)
     if os.path.exists(out): print('exists, skip',out);continue
     subprocess.run(['ffmpeg','-v','error','-y',*ins,'-filter_complex',';'.join(fc),'-map','[out]','-map','%d:a'%aidx,'-t',str(DUR),
       '-af','afade=t=out:st=%s:d=0.6'%(DUR-0.6),'-r','30','-c:v','libx264','-crf','16','-preset','slow','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart',out],check=True)
