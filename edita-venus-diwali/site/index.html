@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reel style builder</title>
+<meta name="claude:search" content="A reel style builder for a vertical talking-head video: the clip is split into beats on the speaker's own sentences, and each beat shows three caption and graphics designs side by side as live 9:16 previews. Pick a design per beat, edit words, fonts, colours, sizes, positions, frame and brand elements, then play the whole reel. Looks like a striped-paper editing desk with bold word-by-word captions, similar to a CapCut style template picker.">
+<style>
+@font-face{font-family:IT;src:url(fonts/intertightwght700.woff2)}
+@font-face{font-family:SG;src:url(fonts/sigmar.woff2)}
+@font-face{font-family:LC;src:url(fonts/librecaslondisplay.woff2)}
+@font-face{font-family:GV;src:url(fonts/greatvibes.woff2)}
+@font-face{font-family:MS;src:url(fonts/montserratwght900.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#F8F5F3,#14161a);--band:light-dark(#C0CED8,#22303b);--ink:light-dark(#151515,#f3efe9);--mut:light-dark(#5b6168,#a5abb2);--card:light-dark(#ffffff,#1d2026);--line:light-dark(#d9dde2,#2c3138);--acc:#EFCD49;--accInk:#151515}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 IT,system-ui,sans-serif;overflow-x:clip}
+header{background:repeating-linear-gradient(90deg,var(--band) 0 48px,var(--bg) 48px 72px);padding:18px max(16px,3vw) 14px}
+header .in{background:var(--card);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 18px;border-radius:4px;box-shadow:0 1px 0 var(--line)}
+h1{font:400 36px/1.05 SG,IT,sans-serif;margin:0;letter-spacing:-.02em}
+h1 em{font:400 44px/1 GV,cursive;font-style:normal}
+.sub{color:var(--mut);font-size:15px;flex:1 1 280px}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button.pri{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #6d8fb0;outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:18px;padding:16px max(16px,3vw) 40px;max-width:1500px;margin:0 auto}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+nav{display:flex;flex-direction:column;gap:6px}
+@media(max-width:860px){nav{flex-direction:row;overflow-x:auto;padding-bottom:6px}nav button{flex:none}}
+nav button{border-radius:6px;text-align:left;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 12px}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav small{opacity:.7;font-size:13px}
+nav .pk{font:400 16px SG,sans-serif;min-width:22px;text-align:center}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.bar .say{flex:1 1 300px;font-size:17px}
+.bar .say b{font-weight:700}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:620px){.stages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.opt{flex:0 0 78%;scroll-snap-align:start}}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:8px;cursor:pointer}
+.opt.on{border-color:var(--ink)}
+.opt h3{margin:0 0 6px;font:400 18px SG,sans-serif;display:flex;justify-content:space-between;align-items:center}
+.opt h3 span{font:13px IT,sans-serif;color:var(--mut)}
+.opt p{margin:6px 2px 0;font-size:13px;color:var(--mut);line-height:1.35}
+.vw{position:relative;aspect-ratio:9/16;overflow:hidden;background:#000;border-radius:4px}
+.stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;background:#000}
+.stage .bg{position:absolute;inset:0}
+.stage .bg.stripes{background:repeating-linear-gradient(90deg,#F8F5F3 0 24px,#C0CED8 24px 72px)}
+.stage .bg.paper{background-color:#F8F0E0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='400'%3E%3Cpath d='M48 0c-6 60 6 110 -2 170s8 120 0 230' fill='none' stroke='%23A9B2CF' stroke-width='3'/%3E%3C/svg%3E");background-size:96px 400px}
+.stage .tw{position:absolute;width:46px;height:46px;background:#FAF8AD;opacity:0;-webkit-mask:var(--sp) center/contain no-repeat;mask:var(--sp) center/contain no-repeat}
+.stage .frame{position:absolute;inset:0;transform-origin:540px 960px}
+.stage .frame.framed{outline:5px solid #F8F5F3}
+.stage video{width:100%;height:100%;object-fit:cover;display:block}
+.stage .ov{position:absolute;inset:0;pointer-events:none}
+.blk{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;line-height:.86}
+.ln{display:block}
+.tk{text-shadow:0 3px 12px rgba(0,0,0,.45);display:inline-block}
+.tk.script{line-height:1}
+.tk .si{position:relative;display:inline-block}
+.tk .si::after{content:"";position:absolute;left:50%;top:-.05em;width:.42em;height:.42em;transform:translateX(-50%);background:currentColor;-webkit-mask:var(--sp) center/contain no-repeat;mask:var(--sp) center/contain no-repeat;box-shadow:none}
+.tk .sk{display:inline-block;width:.3em;height:.3em;margin-left:.02em;background:currentColor;-webkit-mask:var(--sp) center/contain no-repeat;mask:var(--sp) center/contain no-repeat;vertical-align:-.02em}
+.title{position:absolute;left:0;right:0;text-align:center;text-shadow:0 3px 12px rgba(0,0,0,.45)}
+.pill{position:absolute;background:#EFCD49;color:#151515;font-family:MS,sans-serif;letter-spacing:-.03em;padding:.18em .42em .16em;line-height:1}
+.star{position:absolute;display:flex;align-items:center;font-family:SG,sans-serif;color:#FAF8AD;letter-spacing:-.03em;white-space:nowrap;text-shadow:0 3px 12px rgba(0,0,0,.45)}
+.star svg{width:1.15em;height:1.15em;margin-right:-.42em;margin-top:-.4em;position:relative;z-index:0}
+.star span{position:relative;z-index:1}
+.stk{position:absolute;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.stk.ph{border:6px dashed rgba(255,255,255,.85);border-radius:18px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.18)}
+.stk.ph span{font:700 30px IT,sans-serif;color:#fff;text-align:center;transform:rotate(-90deg);white-space:nowrap}
+.arw{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.card{position:absolute;background:#fff;border-radius:34px;padding:34px 44px;font:700 52px/1.25 IT,sans-serif;color:#151515;letter-spacing:-.03em;box-shadow:0 18px 40px rgba(0,0,0,.25);min-width:480px}
+.card b{display:block;font:400 44px SG,sans-serif;margin-bottom:10px;color:#151515}
+.card div{display:flex;align-items:center;gap:20px;padding:6px 0}
+.card i{font-style:normal;width:58px;height:58px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:36px;color:#fff}
+.card i.ok{background:#2f9e57}.card i.no{background:#D8343C}
+.ed{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.ed h2{font:400 24px/1.1 SG,sans-serif;margin:0 0 4px}
+.ed .note{color:var(--mut);margin:0 0 12px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-items:end}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
+label input,label select{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px}
+label input[type=range]{padding:0}
+.pg{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.pg h4{margin:0 0 8px;font-size:15px}
+.tok{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:8px;margin:6px 0;align-items:end}
+@media(max-width:620px){.tok{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.full{max-width:420px;margin:0 auto}
+.hint{font-size:13px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+textarea{width:100%;min-height:120px;font:13px ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:8px}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>Reel style <em>builder</em></h1>
+  <div class="sub">Your client's A-roll (silences cut, 39.4 s) in the reference's measured style. 16 beats on her own sentences, 3 designs each. Click a design to pick it, edit it below, then play the whole reel.</div>
+  <button id="playAll" class="pri">Play whole reel</button>
+</div></header>
+<div class="wrap">
+  <nav id="beats" aria-label="Beats"></nav>
+  <main>
+    <div id="beatView">
+      <div class="bar">
+        <div class="say" id="say"></div>
+        <button id="play" class="pri">Play beat</button>
+        <label style="flex-direction:row;align-items:center;gap:6px;font-size:15px;color:var(--ink)"><input type="checkbox" id="loop" checked style="min-height:0;width:20px;height:20px"> Loop</label>
+      </div>
+      <div class="stages" id="stages"></div>
+      <section class="ed" id="ed"></section>
+    </div>
+    <div id="reelView" hidden>
+      <div class="bar"><div class="say">Whole reel with your picks</div><button id="back">Back to beats</button><button id="playR" class="pri">Play</button></div>
+      <div class="full"><div class="vw" id="reelVw"></div></div>
+    </div>
+    <section class="ed">
+      <h2>Product and plan</h2>
+      <p class="note">Stickers use your product cut-out (PNG with transparent background); until you add one they show as a dashed placeholder. Your picks and edits are saved in this browser.</p>
+      <div class="row">
+        <label>Product PNG<input type="file" id="prod" accept="image/png,image/webp"></label>
+        <button id="copy">Copy plan as JSON</button>
+        <button id="resetAll">Reset all edits</button>
+      </div>
+      <p class="hint">Fonts measured against the reference: Inter Tight 700 (body), Sigmar (chunky, closest free match), Libre Caslon Display (serif + sparkle), Great Vibes (script), Montserrat 900 (title). Captions pop on the spoken word with no animation, like the reference.</p>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="words.js"></script>
+<script src="faces.js"></script>
+<script src="kit.js"></script>
+<script src="designs.js"></script>
+<script>
+{
+const SPK = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C54 38 62 46 100 50C62 54 54 62 50 100C46 62 38 54 0 50C38 46 46 38 50 0Z'/%3E%3C/svg%3E\")";
+document.documentElement.style.setProperty('--sp', SPK);
+const $ = s => document.querySelector(s);
+const BEATS = window.BEATS, KEYS = ['A', 'B', 'C'];
+const clone = o => JSON.parse(JSON.stringify(o));
+const STORE = 'reelbuilder.v1';
+let st = { sel: {}, ed: {} };
+try { st = Object.assign(st, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) {}
+let prod = null;
+try { prod = localStorage.getItem(STORE + '.prod'); } catch (e) {}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ sel: st.sel, ed: st.ed })); } catch (e) {} };
+const design = (i, k) => st.ed[i + k] || BEATS[i].D[k];
+const editable = (i, k) => (st.ed[i + k] ||= clone(BEATS[i].D[k]));
+let cur = 0, mode = 'beat', caches = {};
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1600); };
+
+function mkStage(vw, master) {
+  const s = document.createElement('div'); s.className = 'stage';
+  const stars = [[40, 300], [990, 520], [60, 1180], [980, 1500], [120, 1790], [930, 120], [20, 760], [1000, 1000]].map(([x, y]) => `<i class="tw" style="left:${x}px;top:${y}px"></i>`).join('');
+  s.innerHTML = `<div class="bg"></div>${stars}<div class="frame"><video src="aroll.mp4" playsinline preload="auto" ${master ? '' : 'muted'}></video></div><div class="ov"></div>`;
+  vw.appendChild(s);
+  const ro = new ResizeObserver(() => { s.style.transform = `scale(${vw.clientWidth / 1080})`; }); ro.observe(vw);
+  return s;
+}
+// beat list
+function navHTML() {
+  $('#beats').innerHTML = BEATS.map((b, i) => `<button data-i="${i}" class="${i === cur && mode === 'beat' ? 'on' : ''}"><span>${i + 1}. ${b.n.replace(/[&<>]/g, '')}<br><small>${b.t0.toFixed(1)}-${b.t1.toFixed(1)} s</small></span><span class="pk">${st.sel[i] || 'A'}</span></button>`).join('');
+}
+$('#beats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setBeat(+b.dataset.i); });
+
+// three option stages
+const opts = KEYS.map((k, j) => {
+  const el = document.createElement('div'); el.className = 'opt'; el.dataset.k = k;
+  el.innerHTML = `<h3>${k} <span></span></h3><div class="vw"></div><p></p>`;
+  $('#stages').appendChild(el);
+  const stage = mkStage(el.querySelector('.vw'), j === 0);
+  el.addEventListener('click', () => { st.sel[cur] = k; save(); refreshSel(); renderEditor(); navHTML(); });
+  return { k, el, stage, v: stage.querySelector('video') };
+});
+const master = opts[0].v;
+const reelStage = mkStage($('#reelVw'), true), reelV = reelStage.querySelector('video');
+
+function refreshSel() {
+  const k = st.sel[cur] || 'A';
+  opts.forEach(o => {
+    o.el.classList.toggle('on', o.k === k);
+    o.el.querySelector('h3 span').textContent = o.k === k ? 'picked' : 'click to pick';
+    o.el.querySelector('p').textContent = design(cur, o.k).note || '';
+  });
+}
+function setBeat(i) {
+  cur = i; mode = 'beat'; caches = {};
+  $('#beatView').hidden = false; $('#reelView').hidden = true; reelV.pause();
+  const b = BEATS[i];
+  $('#say').innerHTML = `<b>Beat ${i + 1}</b> · ${window.WORDS.slice(b.w0, b.w1 + 1).map(w => w.w.replace(/[&<>]/g, '')).join(' ')} <span class="hint">(reference ${b.ref})</span>`;
+  opts.forEach(o => { o.v.currentTime = b.t0 + 0.05; });
+  navHTML(); refreshSel(); renderEditor(); draw(true);
+}
+// editor
+const STY = [['sans', 'Sans (Inter Tight)'], ['chunky', 'Chunky (Sigmar)'], ['serif', 'Serif sparkle (Caslon)'], ['script', 'Script (Great Vibes)'], ['title', 'Title (Montserrat 900)']];
+const COL = [['w', 'White'], ['c', 'Cream'], ['l', 'Lilac']];
+const opt = (arr, v) => arr.map(([a, b]) => `<option value="${a}" ${a === v ? 'selected' : ''}>${b}</option>`).join('');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const KIT = window.KIT;
+function renderEditor() {
+  const k = st.sel[cur] || 'A', d = design(cur, k), b = BEATS[cur];
+  const wopts = v => window.WORDS.slice(b.w0, b.w1 + 1).map((w, j) => `<option value="${b.w0 + j}" ${b.w0 + j === v ? 'selected' : ''}>${esc(w.w)}</option>`).join('');
+  const f = d.frame || { m: 'none' };
+  let h = `<h2>Edit design ${k}</h2><p class="note">${esc(d.note)}</p>
+  <div class="grid">
+    <label>Frame style<select data-f="m">${opt([['none', 'None (full-bleed)'], ['stripes', 'Striped wallpaper'], ['paper', 'Notebook paper']], f.m)}</select></label>
+    <label>Frame starts on<select data-f="at">${wopts(f.at ?? b.w0)}</select></label>
+    <label>Frame size ${Math.round((f.hold ?? .85) * 100)}%<input type="range" min="0.7" max="0.95" step="0.005" value="${f.hold ?? .85}" data-f="hold"></label>
+    <label>Frame entry<select data-f="tw">${opt([['1', 'Shrink in (linear, measured)'], ['0', 'Hard cut in']], f.tw ? '1' : '0')}</select></label>
+  </div>`;
+  if (d.title) h += `<div class="pg"><h4>Title stack</h4><div class="grid">${['a', 'b', 'c'].map((q, j) => `<label>${['Lilac serif', 'Cream title', 'White script'][j]}<input data-ti="${q}" value="${esc(d.title[q])}"></label>`).join('')}<label>Show title<select data-ti="on">${opt([['1', 'Yes'], ['0', 'No']], '1')}</select></label></div></div>`;
+  d.pages.forEach((p, pi) => {
+    h += `<div class="pg"><h4>Page ${pi + 1} · from “${esc(window.WORDS[p.at].w)}”</h4><div class="grid">
+      <label>Position<select data-p="${pi}" data-k="an">${opt([['top', 'Above the head'], ['side', 'Beside the face'], ['low', 'Below the chin']], p.an)}</select></label>
+      <label>Across (x)<input type="range" min="84" max="900" value="${p.x ?? (p.an === 'side' ? 600 : 540)}" data-p="${pi}" data-k="x"></label>
+      <label>Down (y)<input type="range" min="100" max="1500" value="${p.y ?? (p.an === 'low' ? 1330 : p.an === 'side' ? 560 : 170)}" data-p="${pi}" data-k="y"></label></div>`;
+    p.L.forEach((l, li) => l.k.forEach((t, ti) => {
+      if (t.z <= 12) return;
+      const text = t.t ?? KIT.txt(t.r);
+      h += `<div class="tok"><label>Line ${li + 1} text<input value="${esc(text)}" data-t="${pi},${li},${ti}" data-k="t"></label>
+        <label>Style<select data-t="${pi},${li},${ti}" data-k="s">${opt(STY, t.s)}</select></label>
+        <label>Colour<select data-t="${pi},${li},${ti}" data-k="c">${opt(COL, t.c)}</select></label>
+        <label>Size ${t.z}px<input type="range" min="60" max="320" value="${t.z}" data-t="${pi},${li},${ti}" data-k="z"></label>
+        <label>Line shift<input type="range" min="-300" max="300" value="${l.dx || 0}" data-l="${pi},${li}"></label></div>`;
+    }));
+    const x = p.x_ || {};
+    if (x.pill) h += `<div class="grid"><label>Pill text<input data-x="${pi},pill,t" value="${esc(x.pill.t)}"></label><label>Pill x<input type="range" min="150" max="930" value="${x.pill.x}" data-x="${pi},pill,x"></label><label>Pill y<input type="range" min="100" max="1500" value="${x.pill.y}" data-x="${pi},pill,y"></label></div>`;
+    if (x.star) h += `<div class="grid"><label>Star + brand text<input data-x="${pi},star,t" value="${esc(x.star.t)}"></label><label>Star y<input type="range" min="100" max="1500" value="${x.star.y}" data-x="${pi},star,y"></label></div>`;
+    if (x.stk) h += `<div class="grid"><label>Sticker x<input type="range" min="60" max="900" value="${x.stk.x}" data-x="${pi},stk,x"></label><label>Sticker y<input type="range" min="80" max="1500" value="${x.stk.y}" data-x="${pi},stk,y"></label><label>Sticker height<input type="range" min="120" max="420" value="${x.stk.h}" data-x="${pi},stk,h"></label></div>`;
+    if (x.arrow) h += `<div class="grid">${['x1', 'y1', 'x2', 'y2'].map(q => `<label>Arrow ${q}<input type="range" min="${q[0] === 'x' ? 60 : 100}" max="${q[0] === 'x' ? 1020 : 1700}" value="${x.arrow[q]}" data-x="${pi},arrow,${q}"></label>`).join('')}</div>`;
+    if (x.card) h += `<div class="grid">${x.card.items.map((it, j) => `<label>Card item ${j + 1}<input data-ci="${pi},${j}" value="${esc(it.t)}"></label>`).join('')}</div>`;
+    h += `</div>`;
+  });
+  h += `<div class="row"><button id="resetD">Reset design ${k}</button><span class="hint">Edits apply live in the preview above.</span></div>`;
+  $('#ed').innerHTML = h;
+}
+function sameAll(d, pi, fn) { // card/pill shared across pages: apply to same-kind extras
+  fn(d.pages[pi]);
+}
+$('#ed').addEventListener('input', e => {
+  const t = e.target, k = st.sel[cur] || 'A', d = editable(cur, k), v = t.value;
+  if (t.dataset.f) { d.frame = { at: BEATS[cur].w0, hold: .85, tw: true, ...(d.frame || {}) }; if (d.frame.hold == null) d.frame.hold = .85; if (d.frame.at == null) d.frame.at = BEATS[cur].w0; const q = t.dataset.f; d.frame[q] = q === 'hold' ? +v : q === 'at' ? +v : q === 'tw' ? v === '1' : v; if (q === 'hold') t.previousSibling.textContent = `Frame size ${Math.round(v * 100)}%`; }
+  else if (t.dataset.ti) { if (t.dataset.ti === 'on') { if (v === '0') d.title = null; } else d.title[t.dataset.ti] = v; }
+  else if (t.dataset.p) { const p = d.pages[+t.dataset.p]; p[t.dataset.k] = t.dataset.k === 'an' ? v : +v; }
+  else if (t.dataset.t) { const [pi, li, ti] = t.dataset.t.split(',').map(Number), tk = d.pages[pi].L[li].k[ti], q = t.dataset.k;
+    if (q === 't') tk.t = v; else if (q === 'z') { tk.z = +v; t.previousSibling.textContent = `Size ${v}px`; } else tk[q] = v; }
+  else if (t.dataset.l) { const [pi, li] = t.dataset.l.split(',').map(Number); d.pages[pi].L[li].dx = +v; }
+  else if (t.dataset.x) { const [pi, kind, q] = t.dataset.x.split(','); d.pages[+pi].x_[kind][q] = q === 't' ? v : +v; }
+  else if (t.dataset.ci) { const [pi, j] = t.dataset.ci.split(',').map(Number); d.pages.forEach(p => { if (p.x_?.card?.items[j]) p.x_.card.items[j].t = v; }); }
+  else return;
+  caches = {}; save(); refreshSel(); draw(true);
+});
+$('#ed').addEventListener('change', e => { if (e.target.dataset.ti === 'on' || e.target.dataset.f === 'm') renderEditor(); });
+$('#ed').addEventListener('click', e => { if (e.target.id === 'resetD') { delete st.ed[cur + (st.sel[cur] || 'A')]; save(); caches = {}; refreshSel(); renderEditor(); draw(true); toast('Design reset'); } });
+
+// playback
+let playing = false;
+function setPlay(p) {
+  playing = p;
+  const vs = mode === 'beat' ? opts.map(o => o.v) : [reelV];
+  if (p) { vs.forEach(v => v.play().catch(() => {})); } else vs.forEach(v => v.pause());
+  $('#play').textContent = p ? 'Pause' : 'Play beat'; $('#playR').textContent = p ? 'Pause' : 'Play';
+}
+$('#play').addEventListener('click', () => setPlay(!playing));
+$('#playR').addEventListener('click', () => setPlay(!playing));
+$('#playAll').addEventListener('click', () => {
+  setPlay(false); mode = 'reel'; caches = {}; $('#beatView').hidden = true; $('#reelView').hidden = false; navHTML();
+  reelV.currentTime = 0; setPlay(true);
+});
+$('#back').addEventListener('click', () => { setPlay(false); setBeat(cur); });
+
+function draw(force) {
+  if (mode === 'beat') {
+    const b = BEATS[cur]; let t = master.currentTime;
+    if (playing && (t >= b.t1 - 0.02 || t < b.t0 - 0.2)) {
+      if ($('#loop').checked) { opts.forEach(o => o.v.currentTime = b.t0); t = b.t0; } else { setPlay(false); }
+    }
+    opts.forEach((o, j) => {
+      if (j) { if (Math.abs(o.v.currentTime - t) > 0.12) o.v.currentTime = t; if (playing && o.v.paused) o.v.play().catch(() => {}); }
+      KIT.render(o.stage, design(cur, o.k), b, t, prod, caches[o.k] ||= {});
+    });
+  } else {
+    const t = reelV.currentTime;
+    const i = Math.max(0, BEATS.findIndex(b => t >= b.t0 && t < b.t1));
+    const k = st.sel[i] || 'A';
+    KIT.render(reelStage, design(i, k), BEATS[i], t, prod, caches['r' + i + k] ||= {});
+    if (reelV.ended) setPlay(false);
+  }
+}
+(function loop() { draw(); requestAnimationFrame(loop); })();
+
+$('#prod').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => { prod = r.result; try { localStorage.setItem(STORE + '.prod', prod); } catch (err) {} caches = {}; toast('Product added to stickers'); }; r.readAsDataURL(f);
+});
+$('#copy').addEventListener('click', async () => {
+  const plan = BEATS.map((b, i) => { const k = st.sel[i] || 'A'; return { beat: i + 1, name: b.n, words: [b.w0, b.w1], t0: +b.t0.toFixed(3), t1: +b.t1.toFixed(3), pick: k, design: design(i, k) }; });
+  const txt = JSON.stringify(plan, null, 1);
+  try { await navigator.clipboard.writeText(txt); toast('Plan copied'); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = txt; $('#ed').after(ta); ta.select(); toast('Select and copy the text below'); }
+});
+$('#resetAll').addEventListener('click', () => { st = { sel: {}, ed: {} }; save(); caches = {}; setBeat(cur); toast('All edits reset'); });
+document.fonts.ready.then(() => { caches = {}; });
+setBeat(0);
+}
+</script>
+</body>
+</html>

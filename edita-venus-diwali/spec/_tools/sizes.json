@@ -1,0 +1,167 @@
+{
+ "n53": {
+  "font": "librecaslondisplay",
+  "ls": -0.05,
+  "size_px": 318,
+  "size_by_h": 325,
+  "size_by_w": 312,
+  "box1080": [
+   165,
+   190,
+   438,
+   428
+  ],
+  "cx": 302,
+  "pct_width": 25.3
+ },
+ "disappears": {
+  "font": "librecaslondisplay",
+  "ls": -0.08,
+  "size_px": 206,
+  "size_by_h": 207,
+  "size_by_w": 206,
+  "box1080": [
+   230,
+   148,
+   856,
+   345
+  ],
+  "cx": 543,
+  "pct_width": 58.1
+ },
+ "especially": {
+  "font": "intertightwght700",
+  "ls": -0.05,
+  "size_px": 140,
+  "size_by_h": 141,
+  "size_by_w": 139,
+  "box1080": [
+   255,
+   250,
+   832,
+   387
+  ],
+  "cx": 544,
+  "pct_width": 53.5
+ },
+ "before": {
+  "font": "intertightwght700",
+  "ls": -0.05,
+  "size_px": 132,
+  "size_by_h": 133,
+  "size_by_w": 131,
+  "box1080": [
+   132,
+   168,
+   483,
+   270
+  ],
+  "cx": 308,
+  "pct_width": 32.5
+ },
+ "BLINKIT": {
+  "font": "montserratwght900",
+  "ls": -0.02,
+  "size_px": 146,
+  "size_by_h": 145,
+  "size_by_w": 147,
+  "box1080": [
+   243,
+   302,
+   850,
+   402
+  ],
+  "cx": 547,
+  "pct_width": 56.2
+ },
+ "some": {
+  "font": "greatvibes",
+  "ls": 0.0,
+  "size_px": 201,
+  "size_by_h": 214,
+  "size_by_w": 188,
+  "box1080": [
+   556,
+   518,
+   828,
+   603
+  ],
+  "cx": 692,
+  "pct_width": 25.1
+ },
+ "obsession": {
+  "font": "greatvibes",
+  "ls": 0.0,
+  "size_px": 205,
+  "size_by_h": 179,
+  "size_by_w": 232,
+  "box1080": [
+   372,
+   338,
+   990,
+   450
+  ],
+  "cx": 681,
+  "pct_width": 57.2
+ },
+ "bread": {
+  "font": "sigmar",
+  "ls": -0.03,
+  "size_px": 143,
+  "size_by_h": 142,
+  "size_by_w": 143,
+  "box1080": [
+   198,
+   310,
+   628,
+   424
+  ],
+  "cx": 413,
+  "pct_width": 39.9
+ },
+ "goodness": {
+  "font": "sigmar",
+  "ls": -0.03,
+  "size_px": 136,
+  "size_by_h": 140,
+  "size_by_w": 133,
+  "box1080": [
+   222,
+   244,
+   860,
+   387
+  ],
+  "cx": 541,
+  "pct_width": 59.0
+ },
+ "soyeah": {
+  "font": "intertightwght700",
+  "ls": -0.05,
+  "size_px": 109,
+  "size_by_h": 106,
+  "size_by_w": 112,
+  "box1080": [
+   362,
+   268,
+   718,
+   368
+  ],
+  "cx": 540,
+  "pct_width": 33.1
+ },
+ "telling": {
+  "font": "sigmar",
+  "ls": -0.03,
+  "size_px": 165,
+  "size_by_h": 168,
+  "size_by_w": 162,
+  "box1080": [
+   260,
+   237,
+   789,
+   423
+  ],
+  "cx": 524,
+  "pct_width": 49.0
+ }
+}
