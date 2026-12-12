@@ -67,8 +67,8 @@ const D = {};
       <svg width=1080 height=1920 style="position:absolute;left:0;top:0">${lines}<line x1=46 y1=0 x2=46 y2=1920 stroke="#E7A3A0" stroke-width=3/></svg>
       ${box(raw, '', 'background:#fff;box-shadow:0 8px 22px rgba(60,40,20,.28)')}${box(edit, '', 'background:#fff;box-shadow:0 10px 26px rgba(60,40,20,.3)')}`,
     fg: `<div class=t style="left:0;width:1080px;text-align:center;top:70px;font:100px SG;letter-spacing:-.03em;color:${C.ink}">raw <span style="color:#E0453A">→</span> reel-ready</div>
-      <div class=t style="left:96px;top:248px;font:700 46px IT;letter-spacing:-.04em;color:#4A4440">what I got:</div>
-      <div class=t style="left:504px;top:452px;font:58px SG;letter-spacing:-.03em;color:${C.ink};background:linear-gradient(transparent 55%,${C.lilac} 55%,${C.lilac} 92%,transparent 92%)">what I sent back ${sparkle(40, '#D9A520')}</div>
+      <div class=t style="left:96px;top:236px;font:58px SG;letter-spacing:-.03em;color:${C.ink};background:linear-gradient(transparent 55%,${C.lilac} 55%,${C.lilac} 92%,transparent 92%)">before</div>
+      <div class=t style="left:504px;top:452px;font:58px SG;letter-spacing:-.03em;color:${C.ink};background:linear-gradient(transparent 55%,${C.lilac} 55%,${C.lilac} 92%,transparent 92%)">after ${sparkle(40, '#D9A520')}</div>
       ${box(raw, `${tape(-40, -10, 150, -38, C.lilac)}${tape(raw.fw - 110, -10, 150, 38, C.lilac)}`)}
       ${box(edit, `${tape(-44, -12, 160, -36, C.pill)}${tape(edit.fw - 116, -12, 160, 36, C.pill)}`)}
       <svg width=1080 height=1920 style="position:absolute;left:0;top:0" fill="none" stroke="#E0453A" stroke-width=7 stroke-linecap="round" stroke-linejoin="round">
