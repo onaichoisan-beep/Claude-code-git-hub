@@ -40,6 +40,13 @@
   No action punches, booms, fake synthesized ticks or pops (they sounded bad).
 
 ## Captions and copy
+- **Copy is for YouTube only** (title, description, tags, pinned comment). The creator doesn't post on Instagram or Facebook.
+- **Titles: short** (3-6 words + #shorts), taken from the video's own hook line. Never long titles.
+- **Script voice (most important):** write as the creator ("main"), with confessions, funny true details and specific
+  moments only someone who lived it knows. Never describe what the clip already shows, never use poster words
+  ("jhalak", "sapna", "ek din ye tumhara hoga"), never end on advice ("kitaab band mat karna"). End on a feeling or a laugh.
+- **Clips:** prefer MBBS and hospital elements (wards, practicals, lab, microscopes, white coats); aspirants watch to see inside MBBS.
+- **Format:** the old style (small centred captions, fade transitions, top-left watermark). Reel Builder text styles did not perform.
 - Hinglish is fine in titles and comments. Titles short, starting with "NEET" or "MBBS".
 - Hashtags lowercase. Description: keyword-rich first lines, then hashtags.
 - Don't write fake "aspirant" comments. Write creator comments and pinned questions instead.
