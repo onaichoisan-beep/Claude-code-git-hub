@@ -132,7 +132,7 @@ for i, s in enumerate(SHOTS):
             vf = (["hqdn3d=6:5:8:6"] if s.get("denoise") else []) + ([f"transpose={s['transpose']}"] if "transpose" in s else []) + (
                 [f"scale=-2:{FH*1.12:.0f}", "deshake=rx=48:ry=48:edge=clamp"] if s.get("stabilize") else []) + [
                 f"scale={int(FW*s.get('vzoom',1))}:{int(FH*s.get('vzoom',1))}:force_original_aspect_ratio=increase",
-                f"crop={FW}:{FH}:(iw-{FW})*{s.get('cx', .5)}:(ih-{FH})*{s.get('cy', .5)}", f"setpts=PTS/{sp}", f"fps={FPS}", "setsar=1"] + (
+                f"crop={FW}:{FH}:(iw-{FW})*{s.get('cx', .5)}:(ih-{FH})*{s.get('cy', .5)}", f"setpts=PTS/{sp}", (f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:vsbmc=1" if s.get("interp") else f"fps={FPS}"), "setsar=1"] + (
                 [f"scale=w='trunc({FW}*(1+{s['pushin']}*t/{d})/2)*2':h=-2:eval=frame:flags=bicubic",
                  f"crop={FW}:{FH}:(iw-{FW})/2:(ih-{FH})*{s.get('py', 0.5)}"]
                 if s.get("pushin") else [])
