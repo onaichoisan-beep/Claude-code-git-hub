@@ -1,0 +1,5 @@
+{"sounds": [
+ {"name": "magic", "want": "a magic sparkle shimmer, short, soft", "n": 4},
+ {"name": "magicwhoosh", "want": "a magic whoosh with sparkles", "n": 3},
+ {"name": "magicpoof", "want": "a soft magic poof when something appears", "n": 3}
+]}

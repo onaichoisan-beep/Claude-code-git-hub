@@ -1,0 +1,4 @@
+{"sounds": [
+ {"name": "sparkle", "want": "a small burst of sparkles, soft", "sound": "sparkle/burst", "n": 4},
+ {"name": "glow", "want": "a soft rising magical shimmer", "sound": "heal/glow", "n": 2}
+]}
