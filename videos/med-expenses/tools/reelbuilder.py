@@ -12,6 +12,7 @@ Styles:
   strike     lines appear, the last one is crossed out in red and corrected in yellow                (lines=[...], fix=)
   serif      cinematic italic serif, lines rise in                                                  (lines=[...])
   marker     a highlighter sweeps across and reveals the words                                      (text=)
+  plain      plain caption, cuts on/off with the voice (font=, size=)                              (text=)
   words      bold words appear one at a time, emoji pops at the end                                 (text=, emoji=)
 RB_WATERMARK = ("@hey.rishish", y) draws the handle small in the top-left corner throughout.
 """
@@ -213,8 +214,13 @@ def s_words(fr, b, r, cy):
     if b.get("emoji") and r > te:
         e = emoji_img(b["emoji"], 76); x = ease((r - te) / 0.2); put(fr, e, x0 + full.width + 40, cy + 4, x, 1 + 0.35 * (1 - x))
 
+def s_plain(fr, b, r, cy):
+    """Plain centred caption that cuts on and off with the words (no animation), e.g. a serif voiceover caption."""
+    f = fitF(b.get("font", "InstrumentSerif.ttf"), b.get("size", 80), [b["text"]])
+    put(fr, text_img(b["text"], f, fill=(255, 255, 255)), FW / 2, cy)
+
 STYLES = dict(punch=s_punch, notes=s_notes, imessage=s_imessage, soft=s_soft, typewriter=s_typewriter, strike=s_strike,
-              serif=s_serif, marker=s_marker, words=s_words)
+              serif=s_serif, marker=s_marker, words=s_words, plain=s_plain)
 
 wm = spec.get("RB_WATERMARK")
 wm_img = text_img(wm[0], F("Inter-Medium.ttf", 36), fill=(255, 255, 255, 215)) if wm else None

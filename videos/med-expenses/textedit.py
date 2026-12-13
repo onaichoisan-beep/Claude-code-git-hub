@@ -136,6 +136,9 @@ for i, s in enumerate(SHOTS):
                 [f"scale=w='trunc({FW}*(1+{s['pushin']}*t/{d})/2)*2':h=-2:eval=frame:flags=bicubic",
                  f"crop={FW}:{FH}:(iw-{FW})/2:(ih-{FH})*{s.get('py', 0.5)}"]
                 if s.get("pushin") else [])
+            if s.get("band"):   # cinematic 16:9 strip across the middle on black (by = which part of the frame, 0 top .. 1 bottom)
+                bh = int(FW * 9 / 16) // 2 * 2
+                vf += [f"crop={FW}:{bh}:0:(ih-{bh})*{s.get('by', .5)}", f"pad={FW}:{FH}:0:(oh-ih)/2:black"]
             if s.get("fit"):   # whole landscape/rotated frame, centred over a blurred copy: no crop, no zoom
                 pre = ([f"transpose={s['transpose']}"] if "transpose" in s else []) + [f"scale={FW}:-2"]
                 post = (f"split[fa][fb];[fa]scale={FW}:{FH}:force_original_aspect_ratio=increase,crop={FW}:{FH},"
