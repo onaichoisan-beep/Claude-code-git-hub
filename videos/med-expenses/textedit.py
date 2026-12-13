@@ -48,6 +48,7 @@ def _find(stem):
     for f in sorted(os.listdir(A)):                      # top-level clips first (your own picks)
         if f.startswith(stem) and os.path.isfile(os.path.join(A, f)): return os.path.join(A, f)
     for fo in ["NEW_Dec", "B.RoLLs", "CollegeNMCH", "Food"] + sorted(d for d in os.listdir(A) if os.path.isdir(os.path.join(A, d)) and d not in ("NEW_Dec", "B.RoLLs", "CollegeNMCH", "Food")):
+        if not os.path.isdir(os.path.join(A, fo)): continue
         for f in sorted(os.listdir(os.path.join(A, fo))):
             if f.startswith(stem): return os.path.join(A, fo, f)
     raise FileNotFoundError(stem)

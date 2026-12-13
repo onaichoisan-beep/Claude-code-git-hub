@@ -8,9 +8,9 @@ SHOTS = [   # reference cuts: 3.07, 5.13, 6.40, 9.57, 11.63
     {"t": 0.00,  "src": "lab-testtube-over-flame-2", "in": 3.33, "band": True},        # hands + instrument (ref: surgeon hands, band)
     {"t": 3.07,  "src": "lab-pouring-into-testtube", "in": 6.17},                      # pouring (ref: scrub sink water)
     {"t": 5.13,  "src": "hospital-empty-ward-beds", "in": 0.0, "smooth": True},        # ceiling lights / ward (ref: OT lights)
-    {"t": 6.40,  "src": "practical-microscope-coat-glasses", "in": 3.0},               # focused face (ref: surgeon focused)
-    {"t": 9.57,  "src": "study-ipad-brain-notes-highlighter", "in": 0.7, "band": True},  # hand writing (ref: hand with pen, band)
-    {"t": 11.63, "src": "study-late-night-me-reading", "in": 9.0, "band": True},       # night study (ref: hands at work, band)
+    {"t": 6.40,  "src": "practical-bp-measurement", "in": 8.9},                        # your focused face (ref: surgeon focused)
+    {"t": 9.57,  "src": "study-ipad-brain-notes-highlighter", "in": 0.0, "band": True},  # hand writing (ref: hand with pen, band)
+    {"t": 11.63, "src": "study-late-night-me-reading", "in": 8.7, "band": True},       # night study (ref: hands at work, band)
 ]
 
 RB_WATERMARK = ("@hey.rishish", 0.075)
