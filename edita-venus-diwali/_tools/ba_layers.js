@@ -76,6 +76,15 @@ const D = {};
       </svg>
       <div class=t style="left:64px;top:1410px;font:78px GV;color:#E0453A;transform:rotate(-4deg)">DM for edits</div>`,
   };
+  // the same scrapbook over the user's own background images (cover-fit, with a cream glow so text reads on busy patterns)
+  for (const name of ['gingham', 'knit', 'journal']) {
+    // straight panels on these (user note): same geometry, angle 0
+    const r0 = { ...raw, a: 0 }, e0 = { ...edit, a: 0 }, flat = h => h.replace('transform:rotate(-2.5deg)', 'transform:rotate(0deg)').replace('transform:rotate(2deg)', 'transform:rotate(0deg)');
+    D['scrap_' + name] = { ...D.scrapbook, panels: [r0, e0],
+      bg: `<img src="file://${OUT}/bgimg/${name}.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover">
+        ${box(r0, '', 'background:#fff;box-shadow:0 10px 26px rgba(40,20,10,.38)')}${box(e0, '', 'background:#fff;box-shadow:0 12px 30px rgba(40,20,10,.4)')}`,
+      fg: `<div class=ol>${flat(D.scrapbook.fg)}</div>` };
+  }
 }
 
 // 3) Wipe reveal on the edit's stripes
@@ -97,7 +106,7 @@ const D = {};
 const css = `@font-face{font-family:IT;src:url(file://${F}/intertightwght700.woff2);font-weight:700}
 @font-face{font-family:SG;src:url(file://${F}/sigmar.woff2)} @font-face{font-family:LC;src:url(file://${F}/librecaslondisplay.woff2)}
 @font-face{font-family:GV;src:url(file://${F}/greatvibes.woff2)}
-*{margin:0;padding:0;box-sizing:border-box} body{position:relative;overflow:hidden} .t{position:absolute;white-space:nowrap}`;
+*{margin:0;padding:0;box-sizing:border-box} body{position:relative;overflow:hidden} .t{position:absolute;white-space:nowrap}\n.ol .t,.ol>svg{filter:drop-shadow(0 0 2.5px #FEF9F8) drop-shadow(0 0 2.5px #FEF9F8) drop-shadow(0 0 3px #FEF9F8)}`;
 
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage();
