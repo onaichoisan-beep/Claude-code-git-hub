@@ -77,13 +77,27 @@ const D = {};
       <div class=t style="left:64px;top:1410px;font:78px GV;color:#E0453A;transform:rotate(-4deg)">DM for edits</div>`,
   };
   // the same scrapbook over the user's own background images (cover-fit, with a cream glow so text reads on busy patterns)
-  for (const name of ['gingham', 'knit', 'journal']) {
+  for (const name of ['gingham', 'knit', 'journal', 'bows', 'stars']) {
     // straight panels on these (user note): same geometry, angle 0
     const r0 = { ...raw, a: 0 }, e0 = { ...edit, a: 0 }, flat = h => h.replace('transform:rotate(-2.5deg)', 'transform:rotate(0deg)').replace('transform:rotate(2deg)', 'transform:rotate(0deg)');
     D['scrap_' + name] = { ...D.scrapbook, panels: [r0, e0],
       bg: `<img src="file://${OUT}/bgimg/${name}.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover">
         ${box(r0, '', 'background:#fff;box-shadow:0 10px 26px rgba(40,20,10,.38)')}${box(e0, '', 'background:#fff;box-shadow:0 12px 30px rgba(40,20,10,.4)')}`,
       fg: `<div class=ol>${flat(D.scrapbook.fg)}</div>` };
+  }
+  // the Instagram-post frame image: both panels side by side inside its maroon post area (x 80-997, y 340-1579)
+  {
+    const r1 = panel('raw', 104 + 215, 970, 418, 6, 6, 0), e1 = panel('edit', 554 + 215, 970, 418, 6, 6, 0);
+    D.scrap_post = { ...D.scrapbook, panels: [r1, e1],
+      bg: `<img src="file://${OUT}/bgimg/post.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover">
+        ${box(r1, '', 'background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.4)')}${box(e1, '', 'background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.4)')}`,
+      fg: `<div class=ol>
+        <div class=t style="left:0;width:1080px;text-align:center;top:40px;font:100px SG;letter-spacing:-.03em;color:${C.ink}">raw <span style="color:#E0453A">→</span> reel-ready</div>
+        <div class=t style="left:${r1.cx - 140}px;width:280px;text-align:center;top:462px;font:58px SG;letter-spacing:-.03em;color:${C.ink}"><span style="background:linear-gradient(transparent 55%,${C.lilac} 55%,${C.lilac} 92%,transparent 92%)">before</span></div>
+        <div class=t style="left:${e1.cx - 140}px;width:280px;text-align:center;top:462px;font:58px SG;letter-spacing:-.03em;color:${C.ink}"><span style="background:linear-gradient(transparent 55%,${C.lilac} 55%,${C.lilac} 92%,transparent 92%)">after ${sparkle(40, '#D9A520')}</span></div>
+        <div class=t style="left:0;width:1080px;text-align:center;top:1385px;font:84px GV;color:#E0453A">DM for edits</div></div>
+        ${box(r1, `${tape(-40, -10, 150, -38, C.lilac)}${tape(r1.fw - 110, -10, 150, 38, C.lilac)}`)}
+        ${box(e1, `${tape(-40, -10, 150, -38, C.pill)}${tape(e1.fw - 110, -10, 150, 38, C.pill)}`)}` };
   }
 }
 
