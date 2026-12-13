@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Majdoori reel style builder</title>
+<meta name="claude:search" content="A reel style builder that previews a 38-second vertical talking-head video with kinetic captions copied from a reference reel. Pick one of three caption designs for each of 13 beats, edit the words, nudge position and size, and watch the result play in a phone frame. Looks like a video editor beside a list of design cards on cream notebook paper.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Inter X';src:url(fonts/Inter-800.woff2) format('woff2');font-weight:800}
+@font-face{font-family:'Paytone X';src:url(fonts/PaytoneOne.woff2) format('woff2')}
+@font-face{font-family:'Didone X';src:url(fonts/DMSerifDisplay.woff2) format('woff2')}
+@font-face{font-family:'Script X';src:url(fonts/Birthstone.woff2) format('woff2')}
+@font-face{font-family:'Playfair X';src:url(fonts/Playfair-700.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Rubik X';src:url(fonts/Rubik-800.woff2) format('woff2');font-weight:800}
+:root{color-scheme:light dark;--bg:light-dark(#F9F1E3,#15130e);--ink:light-dark(#1f1c16,#f3eee2);--mute:light-dark(#6d6556,#a9a08e);--card:light-dark(#fffaf0,#211e17);--line:light-dark(#e4d9c3,#3a3427);--lemon:#F9F7AE;--blue:light-dark(#BBC5CF,#5d6b78);--red:#B3242E}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+header{padding:18px max(16px,3vw) 8px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+h1{font:400 clamp(30px,4vw,44px)/1.05 'Paytone X',Inter,sans-serif;letter-spacing:-.02em;margin:0}
+header p{margin:0;color:var(--mute);font-size:15px}
+main{display:grid;grid-template-columns:clamp(280px,30vw,400px) minmax(0,1fr);gap:24px;padding:8px max(16px,3vw) 32px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.left{position:sticky;top:12px}
+@media(max-width:820px){.left{position:static;max-width:420px;margin:auto;width:100%}}
+.phone{position:relative;width:100%;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.25);cursor:pointer}
+.stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;background:#000}
+.bg{position:absolute;inset:0;background:#000}
+.bg.pin{background:repeating-linear-gradient(90deg,#E4E1DE 0 45px,#BBC5CF 45px 96px)}
+.bg.note{background-color:#F9F1E3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='111' height='480'%3E%3Cpath d='M55 0c-5 60 6 110 1 170s4 120-2 180 5 90 1 130' fill='none' stroke='%23A7AECE' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E");background-size:111px 480px}
+.bg .st{position:absolute;display:none}.bg.pin .st{display:block}
+.vw{position:absolute;inset:0;transform-origin:540px 954px}
+.vw video{width:1080px;height:1920px;object-fit:cover;display:block}
+.fx,.ov{position:absolute;inset:0;pointer-events:none}
+.ov .ig{position:absolute;left:84px;top:0;width:816px;height:1520px;border:4px dashed rgba(255,80,80,.9);display:none}
+.ov .face{position:absolute;border:5px solid #4cff7a;display:none}
+.showig .ov .ig,.showface .ov .face{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.bar .btn{white-space:nowrap}
+button,select,input{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:92px}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid #6b8cff;outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;flex-basis:100%}
+.tl{position:relative;height:44px;margin-top:10px;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;touch-action:none}
+.tl i{position:absolute;top:0;bottom:0;border-right:1px solid var(--line);font:600 11px/44px Inter;color:var(--mute);padding-left:4px;overflow:hidden;white-space:nowrap}
+.tl i.ins{background:repeating-linear-gradient(90deg,transparent 0 6px,color-mix(in srgb,var(--blue) 45%,transparent) 6px 12px)}
+.tl i.on{background-color:color-mix(in srgb,var(--lemon) 70%,transparent);color:var(--ink)}
+.tl b{position:absolute;top:0;bottom:0;width:3px;background:var(--red);left:0}
+.toggles{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:14px;color:var(--mute)}
+.toggles label{display:flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}
+.toggles input{width:18px;height:18px}
+.beats{display:grid;gap:14px}
+.beat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.beat.cur{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.bh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.bh h2{font:400 22px/1.1 'Paytone X',Inter,sans-serif;margin:0;letter-spacing:-.01em}
+.bh .t{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.bh .go{margin-left:auto;min-height:36px;padding:0 12px;font-size:14px}
+.say{margin:6px 0 10px;font-size:15px;color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{text-align:left;border:1px solid var(--line);background:transparent;border-radius:14px;padding:10px 12px;cursor:pointer;display:grid;gap:4px;align-content:start}
+.opt b{font:400 16px/1.15 'Paytone X',Inter,sans-serif}
+.opt small{font-size:12px;color:var(--mute)}
+.opt span{font-size:13px;line-height:1.35}
+.opt.sel{background:var(--lemon);border-color:#d9d27a;color:#1f1c16}.opt.sel small{color:#5f5a3a}
+.tweak{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:13px;color:var(--mute);align-items:center}
+.tweak label{display:flex;gap:8px;align-items:center}
+.tweak input[type=range]{width:120px;accent-color:var(--red)}
+details.ed summary{cursor:pointer;font-size:13px;color:var(--mute);margin-top:8px;min-height:28px}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.words input{width:auto;field-sizing:content;min-width:3ch;max-width:16ch;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.words input.chg{border-color:var(--red)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.foot .msg{font-size:14px;color:var(--mute)}
+pre{overflow-x:auto;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;max-height:280px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Majdoori reel style builder</h1>
+  <p>Blinkit-hack reference style on the client’s 38.6 s A-roll · 13 beats × 3 designs</p>
+</header>
+<main>
+  <section class="left">
+    <div class="phone" id="phone" title="Click to play or pause">
+      <div class="stage" id="stage">
+        <div class="bg" id="bg">
+          <svg class="st" style="left:60px;top:40px" width="70" height="70" viewBox="-55 -55 110 110"><path d="M0-50L12-16 48-16 19 6 30 41 0 20-30 41-19 6-48-16-12-16Z" fill="#EDE3A0" opacity=".75"/></svg>
+          <svg class="st" style="left:930px;top:110px" width="52" height="52" viewBox="-55 -55 110 110"><path d="M0-50L12-16 48-16 19 6 30 41 0 20-30 41-19 6-48-16-12-16Z" fill="#EDE3A0" opacity=".75"/></svg>
+          <svg class="st" style="left:24px;top:1780px" width="56" height="56" viewBox="-55 -55 110 110"><path d="M0-50L12-16 48-16 19 6 30 41 0 20-30 41-19 6-48-16-12-16Z" fill="#EDE3A0" opacity=".75"/></svg>
+          <svg class="st" style="left:960px;top:1830px" width="64" height="64" viewBox="-55 -55 110 110"><path d="M0-50L12-16 48-16 19 6 30 41 0 20-30 41-19 6-48-16-12-16Z" fill="#EDE3A0" opacity=".75"/></svg>
+        </div>
+        <div class="vw" id="vw"><video id="vid" src="aroll.mp4" playsinline preload="auto"></video></div>
+        <div class="fx" id="fx"></div>
+        <div class="ov"><div class="ig"></div><div class="face" id="facebox"></div></div>
+      </div>
+    </div>
+    <div class="bar">
+      <button class="btn main" id="play" type="button">Play</button>
+      <button class="btn" id="prev" type="button" aria-label="Previous beat">◀</button>
+      <button class="btn" id="next" type="button" aria-label="Next beat">▶</button>
+      <span class="time" id="time">0.00 s · f0</span>
+    </div>
+    <div class="tl" id="tl" aria-label="Timeline"><b id="ph"></b></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="loop"> Loop this beat</label>
+      <label><input type="checkbox" id="fs" checked> Keep text off the face</label>
+      <label><input type="checkbox" id="ig"> IG safe zone</label>
+      <label><input type="checkbox" id="fc"> Face box</label>
+    </div>
+    <p class="note" id="status">Loading fonts and video…</p>
+  </section>
+  <section>
+    <div class="beats" id="beats"></div>
+    <div class="foot">
+      <button class="btn main" id="copy" type="button">Copy edit plan</button>
+      <button class="btn" id="allA" type="button">All A (reference 1:1)</button>
+      <button class="btn" id="reset" type="button">Reset edits</button>
+      <span class="msg" id="msg"></span>
+    </div>
+    <details><summary class="note">Edit plan (send this back to render the final MP4)</summary><pre id="plan"></pre></details>
+    <p class="note">Design A in each beat copies the matching reference section; B and C reuse the same reference parts (fonts, colours, inset frame, star, chip, arrow, card) in another order. Text pops hard on the word (+1 frame), exactly like the reference. Hinglish words come from Whisper large-v3, hand-romanised — fix any word in “Edit words”.</p>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const stage = $('stage'), phone = $('phone'), vid = $('vid');
+const KEY = 'majdoori-reel-v1';
+let state = { choice: {}, text: {} };
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.choice) state = s; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const reel = new KIT.Reel(stage, vid);
+const FPS = 30, END = Math.ceil(EDIT_DUR * FPS);
+const fmt = f => (f / FPS).toFixed(2);
+let cur = 0;
+
+function fit() { const k = phone.clientWidth / 1080; stage.style.transform = `scale(${k})`; }
+new ResizeObserver(fit).observe(phone);
+
+function opts() { return { faceSafe: $('fs').checked, text: state.text }; }
+function rebuild() {
+  const ch = {};
+  BEATS.forEach(b => { const c = state.choice[b.id] || {}; ch[b.id] = { d: c.d ?? 0, dy: c.dy || 0, scale: (c.sc ?? 100) / 100 }; });
+  reel.load(BEATS, ch, opts());
+  if (document.querySelector('#tl i')) markInset();
+  reel.lastF = -1; draw();
+  $('plan').textContent = JSON.stringify(planJSON(), null, 1);
+}
+function planJSON() {
+  return { source: 'aroll 38.6 s (pieces 0–13.07, 14.20–19.80, 22.77–35.53, 54.40–61.57 of the original)',
+    beats: BEATS.map(b => { const c = state.choice[b.id] || {}; return { beat: b.id, design: 'ABC'[c.d ?? 0], name: b.designs[c.d ?? 0].name, y_nudge_px: c.dy || 0, size_pct: c.sc ?? 100 }; }),
+    word_edits: Object.fromEntries(Object.entries(state.text).map(([i, t]) => [i + ' (' + WORDS[i].w + ')', t])) };
+}
+
+// ---- beat list ----
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function say(b) { let r = []; for (let i = b.w[0]; i <= b.w[1]; i++) r.push(state.text[i] ?? WORDS[i].w); return r.join(' '); }
+function list() {
+  $('beats').innerHTML = BEATS.map((b, bi) => { const c = state.choice[b.id] || {}; const d = c.d ?? 0; return `
+  <article class="beat" id="b-${b.id}" data-i="${bi}">
+    <div class="bh"><h2>${bi + 1}. ${esc(b.name)}</h2><span class="t">${fmt(b.f0)}–${fmt(b.f1)} s · ref ${esc(b.ref)}</span><button class="btn go" type="button" data-go="${bi}">Preview ▶</button></div>
+    <p class="say" id="say-${b.id}">${esc(say(b))}</p>
+    <div class="opts" role="radiogroup" aria-label="Design for ${esc(b.name)}">
+      ${b.designs.map((x, k) => `<button type="button" role="radio" aria-checked="${k === d}" class="opt${k === d ? ' sel' : ''}" data-b="${bi}" data-d="${k}"><b>${esc(x.name)}</b><small>${esc(x.ref)}</small><span>${esc(x.desc)}</span></button>`).join('')}
+    </div>
+    <div class="tweak">
+      <label>Move text <input type="range" min="-400" max="400" step="10" value="${c.dy || 0}" data-dy="${bi}" id="dy-${b.id}"> <output>${c.dy || 0}px</output></label>
+      <label>Size <input type="range" min="70" max="130" step="5" value="${c.sc ?? 100}" data-sc="${bi}" id="sc-${b.id}"> <output>${c.sc ?? 100}%</output></label>
+    </div>
+    <details class="ed"><summary>Edit words</summary><div class="words">${Array.from({ length: b.w[1] - b.w[0] + 1 }, (_, j) => { const i = b.w[0] + j; return `<input id="w-${i}" data-w="${i}" value="${esc(state.text[i] ?? WORDS[i].w)}" class="${state.text[i] != null ? 'chg' : ''}" aria-label="Word ${i}">`; }).join('')}</div></details>
+  </article>`; }).join('');
+}
+$('beats').addEventListener('click', e => {
+  const o = e.target.closest('.opt');
+  if (o) { const b = BEATS[+o.dataset.b]; state.choice[b.id] = Object.assign(state.choice[b.id] || {}, { d: +o.dataset.d }); save();
+    o.parentNode.querySelectorAll('.opt').forEach(x => { const on = x === o; x.classList.toggle('sel', on); x.setAttribute('aria-checked', on); });
+    rebuild(); seekBeat(+o.dataset.b, true); return; }
+  const g = e.target.closest('[data-go]'); if (g) seekBeat(+g.dataset.go, true);
+});
+$('beats').addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.dy != null || t.dataset.sc != null) {
+    const b = BEATS[+(t.dataset.dy ?? t.dataset.sc)]; const c = state.choice[b.id] = state.choice[b.id] || {};
+    if (t.dataset.dy != null) { c.dy = +t.value; t.nextElementSibling.textContent = t.value + 'px'; } else { c.sc = +t.value; t.nextElementSibling.textContent = t.value + '%'; }
+    save(); rebuild(); seekBeat(BEATS.indexOf(b), false);
+  }
+});
+$('beats').addEventListener('change', e => {
+  const t = e.target; if (t.dataset.w == null) return;
+  const i = +t.dataset.w, v = t.value.trim();
+  if (!v || v === WORDS[i].w) delete state.text[i]; else state.text[i] = v;
+  t.classList.toggle('chg', state.text[i] != null); save(); rebuild();
+  const b = BEATS.find(b => i >= b.w[0] && i <= b.w[1]); $('say-' + b.id).textContent = say(b);
+});
+
+// ---- timeline ----
+function tl() {
+  $('tl').insertAdjacentHTML('afterbegin', BEATS.map((b, i) => `<i data-i="${i}" style="left:${b.f0 / END * 100}%;width:${(b.f1 - b.f0) / END * 100}%">${i + 1}</i>`).join(''));
+}
+function markInset() {
+  document.querySelectorAll('#tl i').forEach((n, i) => n.classList.toggle('ins', !!reel.built[i].c.inset));
+}
+const scrub = e => { const r = $('tl').getBoundingClientRect(); vid.currentTime = Math.max(0, Math.min(.999, (e.clientX - r.left) / r.width)) * EDIT_DUR; };
+let drag = false;
+$('tl').addEventListener('pointerdown', e => { drag = true; $('tl').setPointerCapture(e.pointerId); scrub(e); });
+$('tl').addEventListener('pointermove', e => { if (drag) scrub(e); });
+$('tl').addEventListener('pointerup', () => { drag = false; });
+
+function seekBeat(i, play) {
+  i = Math.max(0, Math.min(BEATS.length - 1, i)); cur = i;
+  vid.currentTime = BEATS[i].f0 / FPS + 0.001;
+  if (play) vid.play().catch(() => {});
+}
+$('play').onclick = () => { vid.paused ? vid.play().catch(() => {}) : vid.pause(); };
+phone.onclick = () => $('play').click();
+$('prev').onclick = () => seekBeat(cur - 1, !vid.paused);
+$('next').onclick = () => seekBeat(cur + 1, !vid.paused);
+vid.addEventListener('play', () => $('play').textContent = 'Pause');
+vid.addEventListener('pause', () => $('play').textContent = 'Play');
+$('fs').onchange = rebuild;
+$('ig').onchange = () => stage.classList.toggle('showig', $('ig').checked);
+$('fc').onchange = () => stage.classList.toggle('showface', $('fc').checked);
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input')) return;
+  if (e.key === ' ') { e.preventDefault(); $('play').click(); }
+  if (e.key === 'ArrowRight') $('next').click();
+  if (e.key === 'ArrowLeft') $('prev').click();
+});
+
+$('copy').onclick = async () => {
+  const s = JSON.stringify(planJSON(), null, 1);
+  try { await navigator.clipboard.writeText(s); $('msg').textContent = 'Edit plan copied — paste it back in the chat.'; }
+  catch (e) { $('msg').textContent = 'Copy was blocked: open “Edit plan” below and copy the text.'; document.querySelector('details:not(.ed)').open = true; }
+};
+$('allA').onclick = () => { BEATS.forEach(b => { state.choice[b.id] = Object.assign(state.choice[b.id] || {}, { d: 0 }); }); save(); list(); rebuild(); };
+$('reset').onclick = () => { state = { choice: {}, text: {} }; save(); list(); rebuild(); };
+
+// ---- draw loop ----
+function draw() {
+  const f = Math.min(END - 1, Math.floor(vid.currentTime * FPS + 0.001));
+  if ($('loop').checked && !vid.paused && f >= BEATS[cur].f1 - 1) { seekBeat(cur, true); return; }
+  reel.render(f);
+  const bi = Math.max(0, reel.beatAt(f));
+  if (bi !== cur || !document.querySelector('.beat.cur')) {
+    document.querySelectorAll('.beat.cur').forEach(n => n.classList.remove('cur'));
+    $('b-' + BEATS[bi].id)?.classList.add('cur'); cur = bi;
+    document.querySelectorAll('#tl i').forEach((n, i) => n.classList.toggle('on', i === bi));
+  }
+  $('time').textContent = `${(vid.currentTime || 0).toFixed(2)} s · f${f}`;
+  $('ph').style.left = (f / END * 100) + '%';
+  const fc = FACES[f], ins = reel.built[bi].c.inset;
+  if (fc) { const s = parseFloat((reel.vw.style.transform.match(/scale\(([\d.]+)/) || [0, 1])[1]);
+    const fb = $('facebox'); fb.style.left = (540 + (fc[2] - 540) * s) + 'px'; fb.style.top = (954 + (fc[0] - 954) * s) + 'px';
+    fb.style.width = ((fc[3] - fc[2]) * s) + 'px'; fb.style.height = ((fc[1] - fc[0]) * s) + 'px'; }
+}
+let lastW = 0;
+const loop = () => { if (phone.clientWidth !== lastW) { lastW = phone.clientWidth; fit(); } draw(); requestAnimationFrame(loop); };
+
+const fams = ["800 40px 'Inter X'", "40px 'Paytone X'", "40px 'Didone X'", "40px 'Script X'", "700 40px 'Playfair X'", "800 40px 'Rubik X'"];
+Promise.all(fams.map(f => document.fonts.load(f))).catch(() => {}).then(() => {
+  list(); tl(); fit(); rebuild(); markInset(); loop();
+  $('status').textContent = 'Click a design to hear and see that beat. Space = play/pause, ← → = beats.';
+});
+vid.addEventListener('error', () => { $('status').textContent = 'The video could not load in this browser.'; });
+}
+</script>
+</body>
+</html>

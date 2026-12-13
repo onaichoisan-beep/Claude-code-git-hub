@@ -1,0 +1,407 @@
+{
+ "goodness": {
+  "ref_aspect": 4.53,
+  "top": [
+   [
+    0.76,
+    "Rammetto",
+    5.42
+   ],
+   [
+    0.706,
+    "Chewy",
+    3.17
+   ],
+   [
+    0.7,
+    "Lexend-900",
+    5.05
+   ],
+   [
+    0.686,
+    "PaytoneOne",
+    5.37
+   ]
+  ],
+  "all": {
+   "Rammetto": 0.76,
+   "Chewy": 0.706,
+   "Lexend-900": 0.7,
+   "PaytoneOne": 0.686,
+   "Urbanist-900": 0.654,
+   "CarterOne": 0.636,
+   "Gabarito-900": 0.599,
+   "Chango": 0.599,
+   "Poppins-800": 0.568,
+   "Grandstander-900": 0.558,
+   "Kanit-800": 0.544,
+   "Sniglet-800": 0.542,
+   "Fredoka-700": 0.542,
+   "Outfit-900": 0.535,
+   "DelaGothic": 0.528,
+   "Rowdies-700": 0.524,
+   "BowlbyOne": 0.517,
+   "Nunito-900": 0.5,
+   "Baloo2-800": 0.496,
+   "VarelaRound": 0.495,
+   "Coiny": 0.493,
+   "Rubik-800": 0.49,
+   "MPlusRounded-900": 0.463,
+   "RethinkSans-800": 0.462,
+   "LilitaOne": 0.461,
+   "Galindo": 0.46,
+   "Righteous": 0.452,
+   "BagelFatOne": 0.451,
+   "TitanOne": 0.438,
+   "Bricolage-800": 0.335,
+   "MochiyPop": 0.278
+  }
+ },
+ "telling": {
+  "ref_aspect": 2.81,
+  "top": [
+   [
+    0.686,
+    "RethinkSans-800",
+    2.64
+   ],
+   [
+    0.665,
+    "DelaGothic",
+    3.31
+   ],
+   [
+    0.655,
+    "Poppins-800",
+    2.98
+   ],
+   [
+    0.65,
+    "Rubik-800",
+    3.38
+   ]
+  ],
+  "all": {
+   "RethinkSans-800": 0.686,
+   "DelaGothic": 0.665,
+   "Poppins-800": 0.655,
+   "Rubik-800": 0.65,
+   "Righteous": 0.63,
+   "CarterOne": 0.629,
+   "BowlbyOne": 0.604,
+   "Rammetto": 0.603,
+   "Grandstander-900": 0.598,
+   "Outfit-900": 0.594,
+   "Bricolage-800": 0.578,
+   "Urbanist-900": 0.577,
+   "Fredoka-700": 0.573,
+   "Coiny": 0.563,
+   "Chango": 0.554,
+   "Galindo": 0.543,
+   "Rowdies-700": 0.539,
+   "Gabarito-900": 0.537,
+   "BagelFatOne": 0.535,
+   "LilitaOne": 0.531,
+   "TitanOne": 0.516,
+   "Sniglet-800": 0.509,
+   "Baloo2-800": 0.505,
+   "Chewy": 0.504,
+   "Lexend-900": 0.49,
+   "VarelaRound": 0.479,
+   "MPlusRounded-900": 0.474,
+   "Kanit-800": 0.471,
+   "Nunito-900": 0.466,
+   "PaytoneOne": 0.426,
+   "MochiyPop": 0.302
+  }
+ },
+ "baked with": {
+  "ref_aspect": 7.18,
+  "top": [
+   [
+    0.693,
+    "Bricolage-800",
+    7.02
+   ],
+   [
+    0.678,
+    "Grandstander-900",
+    7.01
+   ],
+   [
+    0.676,
+    "Urbanist-900",
+    6.69
+   ],
+   [
+    0.664,
+    "Lexend-900",
+    6.9
+   ]
+  ],
+  "all": {
+   "Bricolage-800": 0.693,
+   "Grandstander-900": 0.678,
+   "Urbanist-900": 0.676,
+   "Lexend-900": 0.664,
+   "Kanit-800": 0.661,
+   "LilitaOne": 0.656,
+   "Righteous": 0.635,
+   "Baloo2-800": 0.634,
+   "Poppins-800": 0.63,
+   "Outfit-900": 0.622,
+   "Galindo": 0.617,
+   "BowlbyOne": 0.602,
+   "TitanOne": 0.598,
+   "Nunito-900": 0.592,
+   "RethinkSans-800": 0.59,
+   "CarterOne": 0.585,
+   "Fredoka-700": 0.577,
+   "Chewy": 0.565,
+   "MochiyPop": 0.543,
+   "Rammetto": 0.54,
+   "VarelaRound": 0.538,
+   "Coiny": 0.535,
+   "DelaGothic": 0.534,
+   "BagelFatOne": 0.53,
+   "PaytoneOne": 0.524,
+   "Rubik-800": 0.519,
+   "Gabarito-900": 0.499,
+   "Chango": 0.485,
+   "Rowdies-700": 0.42,
+   "Sniglet-800": 0.38,
+   "MPlusRounded-900": 0.319
+  }
+ },
+ "happy": {
+  "ref_aspect": 2.6,
+  "top": [
+   [
+    0.707,
+    "Inter-800",
+    3.06
+   ],
+   [
+    0.693,
+    "Inter-900",
+    3.13
+   ],
+   [
+    0.692,
+    "Inter-700",
+    2.99
+   ],
+   [
+    0.65,
+    "Montserrat-900",
+    3.51
+   ]
+  ],
+  "all": {
+   "Inter-800": 0.707,
+   "Inter-900": 0.693,
+   "Inter-700": 0.692,
+   "Montserrat-900": 0.65,
+   "Rubik-800": 0.635,
+   "ArchivoBlack": 0.631,
+   "Gabarito-900": 0.612,
+   "Poppins-800": 0.571,
+   "Nunito-900": 0.568,
+   "Bricolage-800": 0.553
+  }
+ },
+ "BLINKIT": {
+  "ref_aspect": 8.12,
+  "top": [
+   [
+    0.653,
+    "Rubik-800",
+    5.74
+   ],
+   [
+    0.653,
+    "Rubik-800",
+    5.74
+   ],
+   [
+    0.638,
+    "Montserrat-900",
+    6.08
+   ],
+   [
+    0.613,
+    "Kanit-800",
+    5.72
+   ]
+  ],
+  "all": {
+   "Rubik-800": 0.653,
+   "Montserrat-900": 0.638,
+   "Kanit-800": 0.613,
+   "Coiny": 0.604,
+   "ArchivoBlack": 0.594,
+   "TitanOne": 0.591,
+   "Baloo2-800": 0.589,
+   "Nunito-900": 0.586,
+   "Fredoka-700": 0.583,
+   "BowlbyOne": 0.583,
+   "BagelFatOne": 0.564,
+   "Rammetto": 0.559,
+   "Chango": 0.536,
+   "RethinkSans-800": 0.531,
+   "Grandstander-900": 0.528,
+   "MPlusRounded-900": 0.516,
+   "CarterOne": 0.508,
+   "Gabarito-900": 0.506,
+   "MochiyPop": 0.502,
+   "Outfit-900": 0.496,
+   "Poppins-800": 0.494,
+   "Righteous": 0.493,
+   "PaytoneOne": 0.48,
+   "Sniglet-800": 0.47,
+   "Urbanist-900": 0.457,
+   "Galindo": 0.453,
+   "Rowdies-700": 0.449,
+   "Inter-700": 0.439,
+   "Bricolage-800": 0.437,
+   "Inter-800": 0.432,
+   "LilitaOne": 0.409,
+   "Inter-900": 0.408,
+   "Chewy": 0.393,
+   "VarelaRound": 0.379,
+   "DelaGothic": 0.327,
+   "Lexend-900": 0.304
+  }
+ },
+ "Secret": {
+  "ref_aspect": 3.8,
+  "top": [
+   [
+    0.688,
+    "Playfair-700",
+    3.86
+   ],
+   [
+    0.65,
+    "DMSerifDisplay",
+    3.96
+   ],
+   [
+    0.615,
+    "Playfair-900",
+    3.91
+   ],
+   [
+    0.584,
+    "RozhaOne",
+    4.55
+   ]
+  ],
+  "all": {
+   "Playfair-700": 0.688,
+   "DMSerifDisplay": 0.65,
+   "Playfair-900": 0.615,
+   "RozhaOne": 0.584,
+   "InstrumentSerif": 0.546,
+   "Gloock": 0.542,
+   "GildaDisplay": 0.511,
+   "BodoniModa-500": 0.511,
+   "BodoniModa-800": 0.504,
+   "YesevaOne": 0.488,
+   "Limelight": 0.486,
+   "LibreBodoni-700": 0.48,
+   "AbrilFatface": 0.476,
+   "Prata": 0.437,
+   "YoungSerif": 0.346
+  }
+ },
+ "disappears": {
+  "ref_aspect": 3.29,
+  "top": [
+   [
+    0.29,
+    "DMSerifDisplay",
+    5.13
+   ],
+   [
+    0.279,
+    "Gloock",
+    4.89
+   ],
+   [
+    0.27,
+    "AbrilFatface",
+    5.05
+   ],
+   [
+    0.259,
+    "LibreBodoni-700",
+    4.79
+   ]
+  ],
+  "all": {
+   "DMSerifDisplay": 0.29,
+   "Gloock": 0.279,
+   "AbrilFatface": 0.27,
+   "LibreBodoni-700": 0.259,
+   "Prata": 0.252,
+   "BodoniModa-800": 0.247,
+   "RozhaOne": 0.245,
+   "BodoniModa-500": 0.243,
+   "Limelight": 0.216,
+   "YesevaOne": 0.205,
+   "InstrumentSerif": 0.204,
+   "Playfair-900": 0.192,
+   "Playfair-700": 0.192,
+   "YoungSerif": 0.179,
+   "GildaDisplay": 0.168
+  }
+ },
+ "obsession.": {
+  "ref_aspect": 5.72,
+  "top": [
+   [
+    0.384,
+    "Birthstone",
+    4.19
+   ],
+   [
+    0.336,
+    "Ephesis",
+    5.24
+   ],
+   [
+    0.319,
+    "RougeScript",
+    3.8
+   ],
+   [
+    0.308,
+    "WindSong",
+    7.41
+   ]
+  ],
+  "all": {
+   "Birthstone": 0.384,
+   "Ephesis": 0.336,
+   "RougeScript": 0.319,
+   "WindSong": 0.308,
+   "GreatVibes": 0.303,
+   "ImperialScript": 0.284,
+   "Allura": 0.277,
+   "AlexBrush": 0.272,
+   "MeaCulpa": 0.263,
+   "PetitFormal": 0.262,
+   "Corinthia": 0.253,
+   "Parisienne": 0.216,
+   "PinyonScript": 0.16,
+   "Ballet": 0.147,
+   "Italianno": 0.119,
+   "HerrVon": 0.11,
+   "MonsieurLaDoulaise": 0.087,
+   "LavishlyYours": 0.076,
+   "MrsSaintDelafield": 0.053,
+   "Tangerine-700": 0.033
+  }
+ }
+}
