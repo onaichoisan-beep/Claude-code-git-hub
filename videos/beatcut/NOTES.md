@@ -1,11 +1,12 @@
-# Beatcut: client A-roll + motivational BGM
+# Beatcut: client A-roll + motivational BGM (v2: no zooms, no vocals)
 
-- A-roll: `roughcut.mp4` (client Drive folder), 131.4s, 2160x3840 @ 50fps
-- BGM: Mixkit "Thunder" (https://assets.mixkit.co/music/876/876.mp3), free for commercial use, 105 BPM
-- Beat grid: first beat 0.0407s, beat 0.5713s, downbeat every 2.2853s (music starts at video 0s)
-- Music extended by 2 bars: bars before 59.46s repeated at 59.46s, fade out from 129.6s
-- Beatcut: zoompan level changes every downbeat, cycling 1.00 / 1.22 / 1.08 / 1.36,
-  plus a +0.07 zoom pop decaying over 0.2s on each downbeat; anchor (0.52, 0.30); last 1.5 bars at 1.00
-- Mix: voice highpass 70Hz + light compression; music -6dB, sidechain ducked (thr 0.05, ratio 2.5);
-  music ~ -22.8 LUFS vs voice -14 LUFS; master loudnorm -14 LUFS / -1.5 dBTP
-- Output: `roughcut_beatcut_thunder.mp4`, 1080x1920, H.264 CRF 19, AAC 192k (not committed)
+- A-roll: `roughcut.mp4` (client Drive folder), 131.4s, 2160x3840 @ 50fps; picture untouched
+- BGM: Mixkit "What About Action?" (https://assets.mixkit.co/music/1183/1183.mp3), free for commercial use.
+  Instrumental: a Demucs vocal-separation scan of the whole track found no vocals (max vocal/mix -26 dB).
+- Tempo: 128 BPM exactly; beat 0.46875s; first beat 0.025s; downbeat every 1.875s (bar n at 0.025 + 1.875*(n-1))
+- Fit to 131.4s: bars 53-58 (97.525-108.775s) repeated at 108.775s (6 bars, cut on the bar so the beat stays in time);
+  fade out 130.6-131.4s; music starts at video 0s, so song time = timeline time
+- Mix: voice highpass 70Hz + light compression; music -4dB, sidechain ducked (thr 0.05, ratio 2.5); master -14 LUFS / -1.5 dBTP
+- Files (media not committed): `roughcut_with_bgm.mp4` (original video stream + mix), `bgm_what_about_action_aligned.wav` (music only, drop at 0s)
+- Beat map: `beatmap.csv` (all 281 beats, seconds / frame / timecode at 50fps, downbeats flagged);
+  `beatmap_premiere_resolve.xml` (FCP7 XML sequence: A-roll + BGM with a marker on each of the 71 downbeats; relink media on import)
