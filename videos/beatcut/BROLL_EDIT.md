@@ -1,6 +1,6 @@
-# B-roll edit v3 — cutaway list
+# Edit v4 — cutaway list
 
-v3: first 30s in a rounded 4:5 card (expands to full screen at 0:31 during the delivery shot); all 45 A-roll jump cuts hidden under B-roll; smooth eased zoom in/out on every on-camera stretch (strongest on the 90-day program reveal 1:01 and the apply CTA 1:59); no shot repeated. BGM -6 dB, ducked; master -14 LUFS. Stock = Mixkit (marked *).
+v4: first 30s in a rounded card (reference framing), expands at 0:31. All A-roll jump cuts hidden (B-roll, plus soft dissolves in the outro 2:06-2:11 where he stays on camera). Faster eased zooms on every on-camera stretch + gentle zooms on video B-roll. Film burns at 1:01, 1:22, 2:01. Every B-roll graded toward the A-roll's exposure/saturation. Word-by-word Hinglish captions in Poppins (Bold / ExtraBold / ExtraBold Italic), centred on the chest. Caption text: captions_hinglish.txt. Stock = Mixkit (marked *).
 
 | # | in | out | clip | source in (s) | line |
 |---|---|---|---|---|---|
@@ -41,7 +41,6 @@ v3: first 30s in a rounded 4:5 card (expands to full screen at 0:31 during the d
 | 35 | 111.43 | 113.14 | Image 26 .MOV | 2.5 | looking at city skyline - "serious ho business" |
 | 36 | 114.29 | 115.43 | Clip 4 .MOV | 125.0 | supplier showing products - "product launch karna chahte ho" |
 | 37 | 115.43 | 117.14 | *mk_42136.mp4 | 1.0 | *browsing online store - "online business" |
-| 38 | 118.29 | 119.43 | Mot 3 .MOV | 2.0 | thumbs up at expo - "aap aaj hi" |
+| 38 | 118.29 | 119.43 | *mk_43269.mp4 | 1.0 | *working on laptop at a cafe - "aap aaj hi apply" |
 | 39 | 121.14 | 123.43 | Mot 12 .MOV | 195.3 | handshake with SANY rep - "we will get it sorted" |
 | 40 | 124.57 | 125.71 | Mot 31 .MOV | 1.5 | selfie above the city - "ideas dimaag mein nahi rakhna" |
-| 41 | 126.86 | 129.71 | Mot 17 .MOV | 5.0 | explaining at expo booth - "main tumhe bataunga, stay tuned" |

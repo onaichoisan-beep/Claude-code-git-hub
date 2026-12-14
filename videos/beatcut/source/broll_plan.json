@@ -5,7 +5,8 @@
   "src": "broll1/Brolls/IMG-20261213-WA0014.jpg",
   "label": "soap dispenser",
   "cx": 0.55,
-  "card": true
+  "card": true,
+  "seg": "edit/seg3/000.mp4"
  },
  {
   "start": 5.1429,
@@ -13,7 +14,8 @@
   "src": "broll1/Brolls/IMG-20261213-WA0013.jpg",
   "label": "toothbrush holder",
   "cx": 0.4,
-  "card": true
+  "card": true,
+  "seg": "edit/seg3/001.mp4"
  },
  {
   "start": 7.4286,
@@ -21,7 +23,8 @@
   "src": "broll1/Brolls/Document from ✨️",
   "label": "him with his product in UMM studio - \"khud bhi use karta hoon\"",
   "in": 7.5,
-  "card": true
+  "card": true,
+  "seg": "edit/seg3/002.mp4"
  },
  {
   "start": 9.7143,
@@ -29,7 +32,8 @@
   "src": "broll1/Brolls/IMG-20261213-WA0012.jpg",
   "label": "product range - \"mere brand ke products\"",
   "cx": 0.35,
-  "card": true
+  "card": true,
+  "seg": "edit/seg3/003.mp4"
  },
  {
   "start": 13.1429,
@@ -37,7 +41,8 @@
   "src": "broll2/Asad lifestyle/Clip 1 .mov",
   "label": "welcomed at China expo - \"dosto ab ye baat samajhni hai\"",
   "in": 0.5,
-  "card": true
+  "card": true,
+  "seg": "edit/seg3/004.mp4"
  },
  {
   "start": 18.8571,
@@ -45,7 +50,8 @@
   "src": "stock/hq/mk_41183.mp4",
   "label": "*typing on laptop - \"launch kaise kiye\"",
   "in": 0.5,
-  "card": true
+  "card": true,
+  "seg": "edit/seg3/005.mp4"
  },
  {
   "start": 21.7143,
@@ -55,7 +61,8 @@
   "in": 1.0,
   "cx": 0.78,
   "z1": 1.06,
-  "card": true
+  "card": true,
+  "seg": "edit/seg3/006.mp4"
  },
  {
   "start": 22.8571,
@@ -63,7 +70,8 @@
   "src": "broll2/Asad lifestyle/Mot 5 .MOV",
   "label": "handshake with supplier - \"supplier se mila\"",
   "in": 1.3,
-  "card": true
+  "card": true,
+  "seg": "edit/seg3/007.mp4"
  },
  {
   "start": 24.5714,
@@ -71,14 +79,16 @@
   "src": "broll2/Asad lifestyle/Clip 13 .MOV",
   "label": "C-BOX factory - \"factories dekhi\"",
   "in": 19.0,
-  "card": true
+  "card": true,
+  "seg": "edit/seg3/008.mp4"
  },
  {
   "start": 25.7143,
   "end": 26.2857,
   "src": "broll2/Asad lifestyle/Mot 33 .PNG",
   "label": "packaging line (AI still) - \"manufacturing samjhi\"",
-  "card": true
+  "card": true,
+  "seg": "edit/seg3/009.mp4"
  },
  {
   "start": 26.2857,
@@ -86,7 +96,8 @@
   "src": "broll2/Asad lifestyle/Clip 4 .MOV",
   "label": "AI camera brand booth - \"branding samjhi\"",
   "in": 100.0,
-  "card": true
+  "card": true,
+  "seg": "edit/seg3/010.mp4"
  },
  {
   "start": 27.4286,
@@ -94,90 +105,103 @@
   "src": "stock/hq/mk_42133.mp4",
   "label": "*scrolling a sales page - \"Amazon par\"",
   "in": 1.0,
-  "card": true
+  "card": true,
+  "seg": "edit/seg3/011.mp4"
  },
  {
   "start": 29.7143,
   "end": 32.0,
   "src": "stock/hq/mk_42164.mp4",
   "label": "*parcel delivered - \"launch kar diya\"",
-  "in": 1.0
+  "in": 1.0,
+  "seg": "edit/seg3/012.mp4"
  },
  {
   "start": 34.8571,
   "end": 37.7143,
   "src": "broll2/Asad lifestyle/Clip 10 .MOV",
   "label": "Canton Fair sign selfie - \"khud kaam karta hoon\"",
-  "in": 0.3
+  "in": 0.3,
+  "seg": "edit/seg3/013.mp4"
  },
  {
   "start": 37.7143,
   "end": 40.0,
   "src": "broll2/Asad lifestyle/Clip 6 .MOV",
   "label": "holding sample at supplier booth - \"products mangwata hoon\"",
-  "in": 3.5
+  "in": 3.5,
+  "seg": "edit/seg3/014.mp4"
  },
  {
   "start": 41.1429,
   "end": 43.4286,
   "src": "broll2/Asad lifestyle/Clip 7 .MOV",
   "label": "holding boxed product at expo - \"khud ka brand launch\"",
-  "in": 9.0
+  "in": 9.0,
+  "seg": "edit/seg3/015.mp4"
  },
  {
   "start": 44.5714,
   "end": 45.7143,
   "src": "broll2/Asad lifestyle/Mot 2 .MOV",
   "label": "expo selfie - \"ye saari cheeze share\"",
-  "in": 1.5
+  "in": 1.5,
+  "seg": "edit/seg3/016.mp4"
  },
  {
   "start": 49.1429,
   "end": 52.5714,
   "src": "broll2/Asad lifestyle/Mot 29 .MOV",
   "label": "silhouette at window - \"access nahi hota\"",
-  "in": 3.2
+  "in": 3.2,
+  "seg": "edit/seg3/017.mp4"
  },
  {
   "start": 52.5714,
   "end": 53.7143,
   "src": "stock/hq/mk_4954.mp4",
   "label": "*person thinking at laptop - \"mann hota hai\"",
-  "in": 2.0
+  "in": 2.0,
+  "seg": "edit/seg3/018.mp4"
  },
  {
   "start": 56.0,
   "end": 58.2857,
   "src": "stock/hq/mk_4956.mp4",
   "label": "*person stuck at desk - \"ideas nahi hote\"",
-  "in": 2.0
+  "in": 2.0,
+  "seg": "edit/seg3/019.mp4"
  },
  {
   "start": 58.2857,
   "end": 61.1429,
   "src": "stock/hq/mk_39854.mp4",
   "label": "*stressed man at desk - \"don't know how to start\"",
-  "in": 4.0
+  "in": 4.0,
+  "seg": "edit/seg3/020.mp4"
  },
  {
   "start": 66.2857,
   "end": 68.5714,
   "src": "broll2/Asad lifestyle/Mot 11.MOV",
   "label": "seated supplier meeting - \"one-off consultation\"",
-  "in": 72.0
+  "in": 72.0,
+  "seg": "edit/seg3/021.mp4"
  },
  {
   "start": 70.8571,
   "end": 73.1429,
   "src": "broll2/Asad lifestyle/Image 21 .HEIC",
-  "label": "with factory team (photo) - \"guided mentorship\""
+  "label": "with factory team (photo) - \"guided mentorship\"",
+  "seg": "edit/seg3/022.mp4"
  },
  {
   "start": 75.4286,
   "end": 78.2857,
   "src": "broll2/Asad lifestyle/Clip 14 .MOV",
   "label": "showroom walk with supplier - \"90 days saath kaam\"",
-  "in": 88.0
+  "in": 88.0,
+  "seg": "edit/seg3/023.mp4"
  },
  {
   "start": 78.2857,
@@ -185,117 +209,126 @@
   "src": "broll2/Asad lifestyle/Mot 24.MP4",
   "label": "boardroom meeting - \"weekly consult\"",
   "in": 30.0,
-  "cx": 0.62
+  "cx": 0.62,
+  "seg": "edit/seg3/024.mp4"
  },
  {
   "start": 82.2857,
   "end": 83.4286,
   "src": "stock/hq/mk_39855.mp4",
   "label": "*writing a plan - \"road map denge\"",
-  "in": 3.0
+  "in": 3.0,
+  "seg": "edit/seg3/025.mp4"
  },
  {
   "start": 83.4286,
   "end": 85.7143,
   "src": "broll2/Asad lifestyle/Image 20 .HEIC",
-  "label": "handshake at VIOX HQ (photo) - \"supplier se connect\""
+  "label": "handshake at VIOX HQ (photo) - \"supplier se connect\"",
+  "seg": "edit/seg3/026.mp4"
  },
  {
   "start": 87.4286,
   "end": 90.2857,
   "src": "broll2/Asad lifestyle/Mot 14 .MOV",
   "label": "supplier shows catalogue - \"budgeting, pricing\"",
-  "in": 31.0
+  "in": 31.0,
+  "seg": "edit/seg3/027.mp4"
  },
  {
   "start": 90.2857,
   "end": 93.7143,
   "src": "stock/hq/mk_42137.mp4",
   "label": "*taping a carton - \"doorstep tak samaan\"",
-  "in": 2.0
+  "in": 2.0,
+  "seg": "edit/seg3/028.mp4"
  },
  {
   "start": 93.7143,
   "end": 95.4286,
   "src": "broll2/Asad lifestyle/Clip 2 .MOV",
   "label": "testing product at booth - \"launch kaise karna hai\"",
-  "in": 5.0
+  "in": 5.0,
+  "seg": "edit/seg3/029.mp4"
  },
  {
   "start": 96.5714,
   "end": 97.7143,
   "src": "broll2/Asad lifestyle/Clip 6 .MOV",
   "label": "supplier filming product - \"personal branding\"",
-  "in": 28.0
+  "in": 28.0,
+  "seg": "edit/seg3/030.mp4"
  },
  {
   "start": 99.4286,
   "end": 101.7143,
   "src": "broll2/Asad lifestyle/Mot 10 .MOV",
   "label": "robot-arm kiosk with supplier - \"execute kaise karna hai\"",
-  "in": 42.5
+  "in": 42.5,
+  "seg": "edit/seg3/031.mp4"
  },
  {
   "start": 102.8571,
   "end": 105.1429,
   "src": "broll2/Asad lifestyle/Clip 14 .MOV",
   "label": "with supplier in his showroom - \"shuru se 3 mahine saath\"",
-  "in": 238.0
+  "in": 238.0,
+  "seg": "edit/seg3/032.mp4"
  },
  {
   "start": 108.5714,
   "end": 111.4286,
   "src": "broll2/Asad lifestyle/Asad try 2 .mov",
   "label": "supplier explaining at booth - \"sahi direction denge\"",
-  "in": 58.0
+  "in": 58.0,
+  "seg": "edit/seg3/033.mp4"
  },
  {
   "start": 111.4286,
   "end": 113.1429,
   "src": "broll2/Asad lifestyle/Image 26 .MOV",
   "label": "looking at city skyline - \"serious ho business\"",
-  "in": 2.5
+  "in": 2.5,
+  "seg": "edit/seg3/034.mp4"
  },
  {
   "start": 114.2857,
   "end": 115.4286,
   "src": "broll2/Asad lifestyle/Clip 4 .MOV",
   "label": "supplier showing products - \"product launch karna chahte ho\"",
-  "in": 125.0
+  "in": 125.0,
+  "seg": "edit/seg3/035.mp4"
  },
  {
   "start": 115.4286,
   "end": 117.1429,
   "src": "stock/hq/mk_42136.mp4",
   "label": "*browsing online store - \"online business\"",
-  "in": 1.0
+  "in": 1.0,
+  "seg": "edit/seg3/036.mp4"
  },
  {
   "start": 118.2857,
   "end": 119.4286,
-  "src": "broll2/Asad lifestyle/Mot 3 .MOV",
-  "label": "thumbs up at expo - \"aap aaj hi\"",
-  "in": 2.0
+  "src": "stock/hq/mk_43269.mp4",
+  "label": "*working on laptop at a cafe - \"aap aaj hi apply\"",
+  "in": 1.0,
+  "seg": "edit/seg4/new_118.mp4"
  },
  {
   "start": 121.1429,
   "end": 123.4286,
   "src": "broll2/Asad lifestyle/Mot 12 .MOV",
   "label": "handshake with SANY rep - \"we will get it sorted\"",
-  "in": 195.3
+  "in": 195.3,
+  "seg": "edit/seg3/038.mp4"
  },
  {
   "start": 124.5714,
   "end": 125.7143,
   "src": "broll2/Asad lifestyle/Mot 31 .MOV",
   "label": "selfie above the city - \"ideas dimaag mein nahi rakhna\"",
-  "in": 1.5
- },
- {
-  "start": 126.8571,
-  "end": 129.7143,
-  "src": "broll2/Asad lifestyle/Mot 17 .MOV",
-  "label": "explaining at expo booth - \"main tumhe bataunga, stay tuned\"",
-  "in": 5.0
+  "in": 1.5,
+  "seg": "edit/seg3/039.mp4"
  }
 ]
