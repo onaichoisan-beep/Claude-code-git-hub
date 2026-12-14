@@ -87,9 +87,9 @@
  {
   "start": 41.1429,
   "end": 43.4286,
-  "src": "broll1/Brolls/Document from ✨️",
-  "label": "unboxing own product - \"khud ka brand launch\"",
-  "in": 8.0
+  "src": "broll2/Asad lifestyle/Clip 7 .MOV",
+  "label": "him holding his boxed product at expo - \"khud ka brand launch\"",
+  "in": 9.0
  },
  {
   "start": 49.1429,
@@ -101,9 +101,9 @@
  {
   "start": 57.1429,
   "end": 59.4286,
-  "src": "broll2/Asad lifestyle/Mot 30 .MOV",
-  "label": "looking over city - \"don't know how to start\"",
-  "in": 2.2
+  "src": "broll2/Asad lifestyle/Mot 28 .MOV",
+  "label": "hands over face - \"don't know how to start\"",
+  "in": 1.8
  },
  {
   "start": 67.4286,
@@ -115,8 +115,9 @@
  {
   "start": 75.7143,
   "end": 78.8571,
-  "src": "broll2/Asad lifestyle/Mot 39 .PNG",
-  "label": "explaining product (still) - \"90 days kaam karunga\""
+  "src": "broll2/Asad lifestyle/Clip 14 .MOV",
+  "label": "walking showroom with supplier - \"90 days saath kaam karunga\"",
+  "in": 88.0
  },
  {
   "start": 79.4286,
@@ -141,56 +142,51 @@
  },
  {
   "start": 90.2857,
-  "end": 91.7143,
-  "src": "stock/hq/mk_42137.mp4",
-  "label": "taping carton - \"doorstep tak saman\"",
-  "in": 2.0
- },
- {
-  "start": 91.7143,
   "end": 93.7143,
-  "src": "stock/hq/mk_42164.mp4",
-  "label": "parcel delivered - \"kaise pahunchega\"",
-  "in": 3.0
+  "src": "stock/hq/mk_42137.mp4",
+  "label": "taping a carton - \"doorstep tak samaan kaise pahunchega\"",
+  "in": 2.0
  },
  {
   "start": 93.7143,
   "end": 95.1429,
-  "src": "broll2/Asad lifestyle/Mot 36 .PNG",
-  "label": "factory floor cartons - \"launch kaise karna hai\""
+  "src": "broll2/Asad lifestyle/Clip 2 .MOV",
+  "label": "testing a product at Canton Fair booth - \"product launch kaise karna hai\"",
+  "in": 5.0
  },
  {
   "start": 99.4286,
   "end": 101.7143,
-  "src": "broll2/Asad lifestyle/Mot 34 .PNG",
-  "label": "sample check w/ supplier - \"business idea execute\""
+  "src": "broll2/Asad lifestyle/Mot 10 .MOV",
+  "label": "robot-arm kiosk with supplier - \"idea execute kaise karna hai\"",
+  "in": 42.5
  },
  {
   "start": 108.5714,
   "end": 111.4286,
-  "src": "broll2/Asad lifestyle/Mot 32 .PNG",
-  "label": "Canton Fair walk - \"sahi direction denge\"",
-  "cx": 0.4
+  "src": "broll2/Asad lifestyle/Asad try 2 .mov",
+  "label": "supplier explaining to him at booth - \"sahi direction denge\"",
+  "in": 58.0
  },
  {
   "start": 114.2857,
   "end": 116.0,
-  "src": "broll2/Asad lifestyle/Clip 4 .MOV",
-  "label": "product shelves - \"product launch karna chahte ho\"",
-  "in": 72.0
+  "src": "broll2/Asad lifestyle/Mot 16 .MOV",
+  "label": "robot product demo at booth - \"product launch karna chahte ho\"",
+  "in": 4.0
  },
  {
   "start": 121.1429,
   "end": 122.8571,
-  "src": "broll2/Asad lifestyle/Lifestyle Brolls/Broll 1 .mov",
-  "label": "tuxedo staircase - \"we will get it sorted\"",
-  "in": 0.3
+  "src": "broll2/Asad lifestyle/Mot 12 .MOV",
+  "label": "handshake with SANY rep - \"we will get it sorted\"",
+  "in": 195.9
  },
  {
   "start": 123.4286,
   "end": 125.7143,
-  "src": "broll2/Asad lifestyle/Lifestyle Brolls/Broll 6 .mov",
-  "label": "walking through lights - \"ideas dimag mein nahi rakhna\"",
-  "in": 5.0
+  "src": "broll2/Asad lifestyle/Asad Try 3.mov",
+  "label": "humanoid robots at expo - \"ideas dimaag mein nahi, execute\"",
+  "in": 47.0
  }
 ]
