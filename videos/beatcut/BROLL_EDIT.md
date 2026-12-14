@@ -44,3 +44,29 @@ v4: first 30s in a rounded card (reference framing), expands at 0:31. All A-roll
 | 38 | 118.29 | 119.43 | *mk_43269.mp4 | 1.0 | *working on laptop at a cafe - "aap aaj hi apply" |
 | 39 | 121.14 | 123.43 | Mot 12 .MOV | 195.3 | handshake with SANY rep - "we will get it sorted" |
 | 40 | 124.57 | 125.71 | Mot 31 .MOV | 1.5 | selfie above the city - "ideas dimaag mein nahi rakhna" |
+
+## v5 — caption animation + motion graphics
+
+**Captions (matched to the reference reel)**
+- Each caption group is laid out once at its final size and never reflows.
+- Each word reveals in place with a fast left-to-right wipe (0.10 s), with no scale or fade.
+- The previous group lingers for 4 frames, then clears.
+- Placement is chosen per group from face tracking (YuNet), so a caption never sits on a face.
+- Candidate centre heights are y 1215, 1330, 1430, 1110 and 1000, and the block always stays above y 1560.
+
+**Motion graphics**
+- Style: dark glass panels (backdrop blur + dim, thin white border), Poppins SemiBold, gold accent (#F5C26B).
+- Motion: 0.35 s ease-out entry, 0.25 s exit.
+- Placement: everything sits in the top band (y 150–400), above his head and inside the frame.
+
+| Time | Element |
+|---|---|
+| 0.4–13.3 | Brand tag above the card: "UMM LIFESTYLE · MY OWN BRAND" |
+| 22.5–30.8 | Journey tracker: China → Supplier → Factory → Making → Branding → Amazon. Each node lights on its word. |
+| 51.5–61.0 | "THE PROBLEM": No access / No ideas / Don't know how to start |
+| 64.4–66.4 | 90-day counter (0→90), "Mentorship program" |
+| 66.6–75.4 | "2 ways to work with me": 01 One-off consultation / 02 Guided mentorship · 90 days |
+| 79.3–99.0 | "WHAT YOU GET n/8": a rolling checklist of the 8 deliverables, each ticked on its word |
+| 103.4–106.9 | "3 MONTHS · TOGETHER" progress bar with M1–M3 |
+| 119.3–121.2 | Gold CTA button: "Apply for 90 days →", pulsing on "apply" |
+| 129.6–131.4 | Sign-off pill: "90-DAY MENTORSHIP PROGRAM" |

@@ -1,7 +1,7 @@
 # composite4.py plan_v4.json captions.txt mix.wav out.mp4   (env END=sec, START=sec for tests)
 import json,subprocess,sys,math,os,re,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
-S='/tmp/claude-0/s/363329874315/scratchpad'; FPS=50; OW,OH=1080,1920
+S=os.environ.get('WORK','.'); FPS=50; OW,OH=1080,1920
 plan=sorted(json.load(open(sys.argv[1])),key=lambda x:x['start']); CAP=sys.argv[2]; MIX=sys.argv[3]; OUT=sys.argv[4]
 END=float(os.environ.get('END','131.4')); START=float(os.environ.get('START','0')); NF=round(END*FPS); F0=round(START*FPS)
 AW,AH=1620,2880; AROLL=f"{S}/aroll/A roll/roughcut.mp4"
@@ -87,7 +87,7 @@ def burn_layer(t):
             L=np.clip(L*env*1.15,0,1)
             return cv2.resize(L,(OW,OH),interpolation=cv2.INTER_CUBIC)
     return None
-# ---------------- captions ----------------
+# ---------------- captions (reference style: fixed layout, words wipe in left->right at final spot) ----------------
 FD=f"{S}/fonts/"
 FN={'n':ImageFont.truetype(FD+'Poppins-Bold.ttf',86),'b':ImageFont.truetype(FD+'Poppins-ExtraBold.ttf',132),'i':ImageFont.truetype(FD+'Poppins-ExtraBoldItalic.ttf',128)}
 TRACK={'n':-0.045,'b':-0.05,'i':-0.04}
@@ -103,7 +103,7 @@ for line in open(CAP):
         if ws: groups.append(ws)
 for i,g in enumerate(groups):
     nxt=groups[i+1][0][1] if i+1<len(groups) else 131.4
-    groups[i]=(g,min(nxt,g[-1][1]+1.2))
+    groups[i]=[g,min(nxt,g[-1][1]+1.2),None]
 def word_sprite(w,st):
     f=FN[st]; tr=TRACK[st]*f.size
     widths=[f.getlength(ch) for ch in w]; W=int(sum(widths)+tr*(len(w)-1))+40
@@ -115,8 +115,8 @@ SPR={}
 def sprite(w,st):
     if (w,st) not in SPR: SPR[(w,st)]=word_sprite(w,st)
     return SPR[(w,st)]
-CY=1215; MAXW=960
-def layout(words):
+MAXW=940
+def layout(words,CY):
     lines=[]; cur=[]; cls=None; curw=0
     for w,t,st in words:
         im,asc,desc=sprite(w,st); c='n' if st=='n' else 'B'; ww=im.width-40; sp=FN[st].size*0.2
@@ -130,44 +130,203 @@ def layout(words):
         lw=sum(ww for *_,ww in ws)+sum(sp[1:]); x=OW/2-lw/2
         for j,(w,st,ww) in enumerate(ws):
             if j: x+=sp[j]
-            pos.append((w,st,x,y+h)); x+=ww      # baseline at y+h
+            pos.append((w,st,x,y+h)); x+=ww
         y+=h
-    return pos
-SHADOW=None
-def draw_caption(canvas_a,words,anim):
-    """returns RGBA float overlay (H,W,4) region dict"""
-    pos=layout(words); L=Image.new('L',(OW,OH),0)
-    for j,(w,st,x,base) in enumerate(pos):
-        im,asc,desc=sprite(w,st)
-        if j==len(pos)-1 and anim<1:
-            s=0.82+0.18*anim; im2=im.resize((max(1,int(im.width*s)),max(1,int(im.height*s))),Image.BICUBIC)
-            im2=im2.point(lambda v:int(v*anim))
-            cx=x-20+im.width/2; cy=base-asc-20+im.height/2+(1-anim)*14
-            L.paste(im2,(int(cx-im2.width/2),int(cy-im2.height/2)),im2)
-        else:
-            L.paste(im,(int(x-20),int(base-asc-20)),im)
-    return L
+    return pos,total
+# --- face-aware placement: never over a detected face ---
+FACES=json.load(open(os.environ.get('FACES',f'{S}/edit/faces_v4.json')))
+def faces_in(t0,t1):
+    out=[]
+    for i in range(max(0,int(t0*10)-1),min(int(t1*10)+2,len(FACES))):
+        for x,y,w,h,sc in FACES[i]: out.append((x-30,y-0.3*h-20,x+w+30,y+h+30))
+    return out
+CANDS=[1215,1330,1430,1110,1000]
+for g in groups:
+    words,end,_=g; fs=faces_in(words[0][1],end)
+    _,hgt=layout(words,1215); best=None
+    for cy in CANDS:
+        y0,y1=cy-hgt/2-10,cy+hgt/2+25
+        if y1>1560: continue
+        if not any(f[1]<y1 and f[3]>y0 for f in fs): best=cy; break
+    if best is None:   # pick the candidate with least overlap
+        def ov(cy):
+            y0,y1=cy-hgt/2,cy+hgt/2; return sum(max(0,min(y1,f[3])-max(y0,f[1])) for f in fs)
+        best=min([c for c in CANDS if c+hgt/2<1560],key=ov)
+    g[2]=best
+WIPE=0.10; FADE=0.08
 CAPCACHE={}
-def caption_at(t):
-    for g,end in groups:
-        if g[0][1]-0.02<=t<end:
-            vis=[w for w in g if w[1]-0.02<=t]
-            if not vis: return None
-            anim=min(1.0,(t-(vis[-1][1]-0.02))/0.12); anim=1-(1-anim)**3
-            key=(id(g),len(vis),round(anim,2))
+def render_state(gi,nvis,wipe):
+    words,end,CY=groups[gi]
+    pos,_=layout(words,CY); L=Image.new('L',(OW,OH),0)
+    for j,(w,st,x,base) in enumerate(pos[:nvis]):
+        im,asc,desc=sprite(w,st)
+        if j==nvis-1 and wipe<1:
+            a=np.asarray(im,np.float32); W=a.shape[1]; edge=20+(W-20)*wipe
+            ramp=np.clip((edge-np.arange(W))/14.0,0,1)[None,:]
+            im=Image.fromarray((a*ramp).astype(np.uint8))
+        L.paste(im,(int(x-20),int(base-asc-20)),im)
+    a=np.asarray(L,np.float32)/255
+    sh=np.clip(np.asarray(L.filter(ImageFilter.GaussianBlur(18)),np.float32)/255*0.75+np.asarray(L.filter(ImageFilter.GaussianBlur(4)),np.float32)/255*0.35,0,0.8)
+    sh=np.roll(sh,5,axis=0)
+    ys,xs=np.nonzero(np.maximum(a,sh)>0.003)
+    if len(ys)==0: return None
+    y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1
+    return (y0,y1,x0,x1,a[y0:y1,x0:x1,None],sh[y0:y1,x0:x1,None])
+def captions_at(t):
+    out=[]
+    for gi,(words,end,CY) in enumerate(groups):
+        if words[0][1]-0.02<=t<end+FADE:
+            fade=1.0 if t<end else 1-(t-end)/FADE
+            vis=[w for w in words if w[1]-0.02<=t]
+            if not vis: continue
+            wipe=min(1.0,(t-(vis[-1][1]-0.02))/WIPE)
+            key=(gi,len(vis),round(wipe,2))
             if key not in CAPCACHE:
-                if len(CAPCACHE)>400: CAPCACHE.clear()
-                L=draw_caption(None,vis,anim)
-                a=np.asarray(L,np.float32)/255
-                sh=np.clip(np.asarray(L.filter(ImageFilter.GaussianBlur(18)),np.float32)/255*0.75+np.asarray(L.filter(ImageFilter.GaussianBlur(4)),np.float32)/255*0.35,0,0.8)
-                sh=np.roll(sh,5,axis=0)
-                ys,xs=np.nonzero(np.maximum(a,sh)>0.003)
-                if len(ys)==0: CAPCACHE[key]=None
+                if len(CAPCACHE)>300: CAPCACHE.clear()
+                CAPCACHE[key]=render_state(gi,len(vis),wipe)
+            if CAPCACHE[key] is not None: out.append((CAPCACHE[key],fade))
+    return out
+# ---------------- motion graphics (glass panels, top band, above faces) ----------------
+GOLD=(245,194,107); SS=2
+FG={'cap':ImageFont.truetype(FD+'Poppins-SemiBold.ttf',26*SS),'row':ImageFont.truetype(FD+'Poppins-SemiBold.ttf',38*SS),
+    'rowb':ImageFont.truetype(FD+'Poppins-Bold.ttf',40*SS),'big':ImageFont.truetype(FD+'Poppins-ExtraBold.ttf',92*SS),
+    'lab':ImageFont.truetype(FD+'Poppins-SemiBold.ttf',24*SS),'btn':ImageFont.truetype(FD+'Poppins-Bold.ttf',38*SS)}
+def eo(x): x=min(max(x,0),1); return 1-(1-x)**3
+def spaced(d,xy,text,font,fill,track=0.12,anchor='l'):
+    x,y=xy; ws=[font.getlength(c) for c in text]; tot=sum(ws)+track*font.size*(len(text)-1)
+    if anchor=='m': x-=tot/2
+    for c,w in zip(text,ws): d.text((x,y),c,font=font,fill=fill); x+=w+track*font.size
+    return tot
+def panel(d,box,alpha,pm):
+    x0,y0,x1,y1=[v*SS for v in box]; r=30*SS
+    pm.rounded_rectangle((x0,y0,x1,y1),r,fill=int(255*alpha))
+    d.rounded_rectangle((x0,y0,x1,y1),r,outline=(255,255,255,int(48*alpha)),width=2*SS)
+def tick(d,cx,cy,r,col,a,kind):
+    cx*=SS;cy*=SS;r*=SS
+    d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=col+(int(255*a),))
+    k=r*0.45; w=int(4*SS)
+    if kind=='x': d.line((cx-k,cy-k,cx+k,cy+k),fill=(20,20,20,int(255*a)),width=w); d.line((cx-k,cy+k,cx+k,cy-k),fill=(20,20,20,int(255*a)),width=w)
+    else: d.line((cx-k*1.1,cy,cx-k*0.2,cy+k*0.8,cx+k*1.2,cy-k*0.9),fill=(20,20,20,int(255*a)),width=w,joint='curve')
+def life(t,a,b,fi=0.35,fo=0.25): return eo((t-a)/fi)*(1-eo((t-(b-fo))/fo)) if a<=t<b else 0.0
+def mg_draw(t):
+    """returns (fg RGBA np, panel-mask np, y0) for the top band or None"""
+    BH=520; fg=Image.new('RGBA',(OW*SS,BH*SS),(0,0,0,0)); pmI=Image.new('L',(OW*SS,BH*SS),0)
+    d=ImageDraw.Draw(fg); pm=ImageDraw.Draw(pmI); used=False
+    # E1 brand tag above the card
+    a=life(t,0.4,13.3)
+    if a>0:
+        used=True; dy=(1-a)*16
+        txt='UMM LIFESTYLE  ·  MY OWN BRAND'; tw=sum(FG['cap'].getlength(c) for c in txt)/SS+0.16*26*(len(txt)-1)
+        bx0=540-tw/2-34; bx1=540+tw/2+34; y0=188+dy
+        panel(d,(bx0,y0,bx1,y0+62),a,pm)
+        d.ellipse(((bx0+18)*SS,(y0+26)*SS,(bx0+28)*SS,(y0+36)*SS),fill=GOLD+(int(255*a),))
+        spaced(d,(540*SS+8*SS,(y0+15)*SS),txt,FG['cap'],(255,255,255,int(255*a)),0.16,'m')
+    # E2 journey tracker above the card
+    a=life(t,22.45,30.85)
+    if a>0:
+        used=True; steps=[('China',22.74),('Supplier',23.42),('Factory',24.34),('Making',25.42),('Branding',26.84),('Amazon',29.80)]
+        x0,x1,y=120,960,206; n=len(steps); xs=[x0+(x1-x0)*i/(n-1) for i in range(n)]
+        d.line((x0*SS,y*SS,x1*SS,y*SS),fill=(255,255,255,int(70*a)),width=3*SS)
+        for i,(lab,ts) in enumerate(steps):
+            on=eo((t-ts)/0.3)
+            if i>0:
+                pt=steps[i-1][1]; prog=eo((t-pt)/max(ts-pt,0.2))*1.0 if t>pt else 0
+                prog=min(prog, 1.0); xa=xs[i-1]; xb=xa+(xs[i]-xa)*min(1,max(0,(t-pt)/max(ts-pt,0.2)))
+                if t>pt: d.line((xa*SS,y*SS,xb*SS,y*SS),fill=GOLD+(int(255*a),),width=4*SS)
+            r=9+5*on
+            d.ellipse(((xs[i]-r)*SS,(y-r)*SS,(xs[i]+r)*SS,(y+r)*SS),fill=(GOLD if on>0.5 else (60,60,60))+(int(255*a),),outline=(255,255,255,int(200*a)),width=2*SS)
+            col=(255,255,255,int((110+145*on)*a))
+            spaced(d,(xs[i]*SS,(y+20)*SS),lab,FG['lab'],col,0.02,'m')
+    # E3 the problem
+    a=life(t,51.45,61.0)
+    if a>0:
+        used=True; rows=[('No access',51.78),('No ideas',56.58),("Don't know how to start",59.68)]
+        y0=200+(1-a)*16; panel(d,(230,y0,850,y0+196),a,pm)
+        spaced(d,(262*SS,(y0+18)*SS),'THE PROBLEM',FG['cap'],GOLD+(int(255*a),),0.18)
+        for i,(txt,ts) in enumerate(rows):
+            r=eo((t-ts)/0.3)*a
+            if r<=0: continue
+            yy=y0+64+i*44+(1-r)*10
+            tick(d,280,yy+20,15,(255,110,90),r,'x')
+            d.text((310*SS,(yy-2)*SS),txt,font=FG['row'],fill=(255,255,255,int(255*r)))
+    # E4 90-day counter
+    a=life(t,64.45,66.45,0.25,0.2)
+    if a>0:
+        used=True; y0=196+(1-a)*14; panel(d,(250,y0,830,y0+176),a,pm)
+        v=int(round(90*eo((t-64.56)/0.6))) if t>64.56 else 0
+        d.text((282*SS,(y0+12)*SS),f'{v}',font=FG['big'],fill=GOLD+(int(255*a),))
+        d.text((440*SS,(y0+40)*SS),'DAYS',font=FG['rowb'],fill=(255,255,255,int(255*a)))
+        d.text((440*SS,(y0+92)*SS),'Mentorship program',font=FG['row'],fill=(255,255,255,int(200*a)))
+    # E5 two ways to work together
+    a=life(t,67.55,75.4)
+    if a>0:
+        used=True; y0=200+(1-a)*16; panel(d,(170,y0,910,y0+186),a,pm)
+        spaced(d,(202*SS,(y0+18)*SS),'2 WAYS TO WORK WITH ME',FG['cap'],GOLD+(int(255*a),),0.18)
+        for i,(num,txt,ts) in enumerate([('01','One-off consultation',67.76),('02','Guided mentorship · 90 days',71.54)]):
+            r=eo((t-ts)/0.3)*a
+            if r<=0: continue
+            yy=y0+66+i*52+(1-r)*10
+            d.text((202*SS,yy*SS),num,font=FG['rowb'],fill=GOLD+(int(255*r),))
+            d.text((268*SS,(yy+2)*SS),txt,font=FG['row'],fill=(255,255,255,int(255*r)))
+    # E6 what you get (rolling checklist, last 2 visible)
+    a=life(t,79.3,99.0)
+    if a>0:
+        used=True; items=[('Weekly consults',80.40),('Road map',82.36),('Supplier connect',83.68),('Marketing',86.04),('Budgeting & pricing',87.34),('Doorstep delivery',90.76),('Product launch',93.98),('Your own brand',96.06)]
+        y0=200+(1-a)*16; panel(d,(230,y0,850,y0+176),a,pm)
+        got=[it for it in items if t>=it[1]]; n=len(got)
+        spaced(d,(262*SS,(y0+18)*SS),'WHAT YOU GET',FG['cap'],GOLD+(int(255*a),),0.18)
+        d.text((818*SS,(y0+18)*SS),f'{n}/8',font=FG['cap'],fill=(255,255,255,int(200*a)),anchor='ra')
+        if n:
+            sc=eo((t-got[-1][1])/0.35); show=got[-3:][::-1]
+            for r,(txt,ts) in enumerate(show):
+                if n==1: yy=y0+64+(1-sc)*24; al=sc
                 else:
-                    y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1
-                    CAPCACHE[key]=(y0,y1,x0,x1,a[y0:y1,x0:x1,None],sh[y0:y1,x0:x1,None])
-            return CAPCACHE[key]
-    return None
+                    yy=[y0+112,y0+64,y0+16][r]+(1-sc)*48; al=[sc,1,1-sc][r]
+                al*=a
+                if al<=0.01: continue
+                tick(d,280,yy+20,15,GOLD,al,'v')
+                d.text((310*SS,(yy-2)*SS),txt,font=FG['row'],fill=(255,255,255,int(255*al)))
+    # E7 3-month journey bar
+    a=life(t,103.4,106.9)
+    if a>0:
+        used=True; y0=206+(1-a)*14; panel(d,(230,y0,850,y0+136),a,pm)
+        spaced(d,(262*SS,(y0+18)*SS),'3 MONTHS · TOGETHER',FG['cap'],GOLD+(int(255*a),),0.18)
+        bx0,bx1,by=262,818,y0+86
+        d.rounded_rectangle((bx0*SS,(by-7)*SS,bx1*SS,(by+7)*SS),7*SS,fill=(255,255,255,int(50*a)))
+        p=eo((t-103.68)/(106.28-103.68))
+        if p>0: d.rounded_rectangle((bx0*SS,(by-7)*SS,(bx0+(bx1-bx0)*p)*SS,(by+7)*SS),7*SS,fill=GOLD+(int(255*a),))
+        for i,lab in enumerate(['M1','M2','M3']):
+            xm=bx0+(bx1-bx0)*(i+1)/3; on=p>=(i+1)/3-0.01
+            spaced(d,((xm-(34 if i==2 else 14))*SS,(by+14)*SS),lab,FG['lab'],(255,255,255,int((255 if on else 120)*a)),0.02)
+    # E8 CTA button
+    a=life(t,119.3,121.15,0.3,0.2)
+    if a>0:
+        used=True; y0=214+(1-a)*14; pulse=1+0.04*math.sin(max(0,t-120.34)*14)*math.exp(-max(0,t-120.34)*3) if t>120.34 else 1
+        w=640*pulse; h=96*pulse; x0=540-w/2; yy=y0+(96-h)/2
+        d.rounded_rectangle((x0*SS,yy*SS,(x0+w)*SS,(yy+h)*SS),48*SS,fill=GOLD+(int(255*a),))
+        tw=spaced(d,(520*SS,(yy+h/2-27)*SS),'Apply for 90 days',FG['btn'],(20,20,20,int(255*a)),0.0,'m')/SS
+        ax=520+tw/2+22; ay=yy+h/2; c=(20,20,20,int(255*a))
+        d.line((ax*SS,ay*SS,(ax+30)*SS,ay*SS),fill=c,width=5*SS); d.line(((ax+18)*SS,(ay-12)*SS,(ax+31)*SS,ay*SS,(ax+18)*SS,(ay+12)*SS),fill=c,width=5*SS,joint='curve')
+    # E9 sign-off
+    a=life(t,129.6,131.45,0.35,0.01)
+    if a>0:
+        used=True; y0=214+(1-a)*14; txt='90-DAY MENTORSHIP PROGRAM'
+        tw=sum(FG['cap'].getlength(c) for c in txt)/SS+0.16*26*(len(txt)-1)
+        panel(d,(540-tw/2-36,y0,540+tw/2+36,y0+62),a,pm)
+        spaced(d,(540*SS,(y0+15)*SS),txt,FG['cap'],(255,255,255,int(255*a)),0.16,'m')
+    if not used: return None
+    fgs=fg.resize((OW,BH),Image.LANCZOS); pms=pmI.resize((OW,BH),Image.LANCZOS)
+    return np.asarray(fgs,np.float32)/255, np.asarray(pms,np.float32)[...,None]/255, 0
+def apply_mg(out,t):
+    r=mg_draw(t)
+    if r is None: return out
+    fg,pm,y0=r; H=fg.shape[0]
+    reg=out[y0:y0+H].astype(np.float32)
+    if pm.max()>0:
+        bl=cv2.GaussianBlur(reg,(0,0),16)*0.5
+        reg=reg*(1-pm)+bl*pm
+    al=fg[...,3:4]; reg=reg*(1-al)+fg[...,:3]*255*al
+    out[y0:y0+H]=reg.astype(np.uint8); return out
 # ---------------- geometry helpers ----------------
 def mask(w,h,r):
     if r<0.5: return None
@@ -243,10 +402,10 @@ for f in range(F0,NF):
     L=burn_layer(t)
     if L is not None:
         o=out.astype(np.float32)/255; out=((1-(1-o)*(1-L))*255).astype(np.uint8)
-    c=caption_at(t)
-    if c is not None:
-        y0,y1,x0,x1,a,sh=c; reg=out[y0:y1,x0:x1].astype(np.float32)
-        reg=reg*(1-sh); reg=reg*(1-a)+255*a; out[y0:y1,x0:x1]=reg.astype(np.uint8)
+    out=apply_mg(out,t)
+    for (y0,y1,x0,x1,a,sh),fd in captions_at(t):
+        reg=out[y0:y1,x0:x1].astype(np.float32)
+        reg=reg*(1-sh*fd); reg=reg*(1-a*fd)+255*a*fd; out[y0:y1,x0:x1]=reg.astype(np.uint8)
     enc.stdin.write(np.ascontiguousarray(out).tobytes())
     if f%500==0: print('frame',f,flush=True)
 enc.stdin.close(); enc.wait(); A.kill(); print('done',OUT)
