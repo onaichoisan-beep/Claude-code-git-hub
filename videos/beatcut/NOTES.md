@@ -1,12 +1,16 @@
-# Beatcut: client A-roll + motivational BGM (v2: no zooms, no vocals)
+# Beatcut: client A-roll + original BGM (v3)
 
-- A-roll: `roughcut.mp4` (client Drive folder), 131.4s, 2160x3840 @ 50fps; picture untouched
-- BGM: Mixkit "What About Action?" (https://assets.mixkit.co/music/1183/1183.mp3), free for commercial use.
-  Instrumental: a Demucs vocal-separation scan of the whole track found no vocals (max vocal/mix -26 dB).
-- Tempo: 128 BPM exactly; beat 0.46875s; first beat 0.025s; downbeat every 1.875s (bar n at 0.025 + 1.875*(n-1))
-- Fit to 131.4s: bars 53-58 (97.525-108.775s) repeated at 108.775s (6 bars, cut on the bar so the beat stays in time);
-  fade out 130.6-131.4s; music starts at video 0s, so song time = timeline time
-- Mix: voice highpass 70Hz + light compression; music -4dB, sidechain ducked (thr 0.05, ratio 2.5); master -14 LUFS / -1.5 dBTP
-- Files (media not committed): `roughcut_with_bgm.mp4` (original video stream + mix), `bgm_what_about_action_aligned.wav` (music only, drop at 0s)
-- Beat map: `beatmap.csv` (all 281 beats, seconds / frame / timecode at 50fps, downbeats flagged);
-  `beatmap_premiere_resolve.xml` (FCP7 XML sequence: A-roll + BGM with a marker on each of the 71 downbeats; relink media on import)
+- A-roll: `roughcut.mp4` (client Drive folder), 131.4s, 2160x3840 @ 50fps; picture untouched (no zooms)
+- Reference: client-supplied music-only reel. Analysis: 105.5 BPM, G minor, four-on-the-floor kick, off-beat hats,
+  rolling bass, sustained minor chords; heard as "house / confident and cool / tech house".
+- BGM: original instrumental composed for this edit (`source/compose.py`), no vocals.
+  105 BPM, G minor, Gm-Eb-Bb-F, kick on every beat, claps on 2 and 4, off-beat open hats, rolling bass,
+  sidechain-pumped pads, off-beat stabs, brass braam hits on section drops.
+  Drum one-shots and impacts rendered with earshot (free for commercial use, no credit), spec in `source/earshot_kit_spec.json`.
+  Tone matched to the reference with `source/matcheq.py` (1/3-octave match EQ, max +/-6 dB).
+- Grid: beat 0.571429s, bar 2.285714s, first beat at 0.000s (music starts at video 0s). Kicks verified on grid (0 ms).
+- Sections: bar 1 intro hit, bar 17 (36.571s) drop, bar 33 (73.143s) breakdown, bar 35 build, bar 37 (82.286s) drop.
+- Mix: voice highpass 70Hz + light compression; music -3dB, sidechain ducked; music ~-23 LUFS vs voice -14; master -14 LUFS.
+- Files (media not committed): `roughcut_with_bgm.mp4`, `bgm_original_105bpm_aligned.wav`.
+- Beat map: `beatmap.csv` (230 beats, 58 bars, sections labelled), `beatmap_premiere_resolve.xml` (FCP7 XML: A-roll + BGM, marker per bar; relink media).
+- Earlier versions (dropped): v1 Mixkit #876 "Like a Loop Machine" with punch-in zooms; v2 Mixkit #1183 "Karma".

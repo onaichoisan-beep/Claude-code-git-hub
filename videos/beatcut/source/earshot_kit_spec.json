@@ -1,0 +1,12 @@
+{"sounds":[
+ {"name":"kick","sound":"kick/punch","n":3},
+ {"name":"kick808","sound":"kick/electro"},
+ {"name":"snare","sound":"snare/fat","n":3},
+ {"name":"clap","sound":"clap/electro","n":2},
+ {"name":"hat","sound":"hat/closed","n":8},
+ {"name":"ohat","sound":"hat/open"},
+ {"name":"braam","sound":"braam/brass"},
+ {"name":"boom","sound":"boom/wide"},
+ {"name":"riser","want":"a dark riser building to a hit, 3.5 seconds","dur":3.5},
+ {"name":"crash","want":"a crash cymbal hit"}
+]}
