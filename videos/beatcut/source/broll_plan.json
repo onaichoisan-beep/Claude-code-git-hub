@@ -1,0 +1,196 @@
+[
+ {
+  "start": 1.7143,
+  "end": 3.4286,
+  "src": "broll1/Brolls/IMG-20261213-WA0014.jpg",
+  "label": "soap dispenser - \"ye mera product hai\"",
+  "cx": 0.55
+ },
+ {
+  "start": 3.4286,
+  "end": 5.1429,
+  "src": "broll1/Brolls/Document from ✨️",
+  "label": "UMM studio box - \"UMM lifestyle ka product\"",
+  "in": 3.8
+ },
+ {
+  "start": 5.4286,
+  "end": 7.4286,
+  "src": "broll1/Brolls/IMG-20261213-WA0013.jpg",
+  "label": "toothbrush holder",
+  "cx": 0.4
+ },
+ {
+  "start": 10.2857,
+  "end": 13.4286,
+  "src": "broll1/Brolls/IMG-20261213-WA0012.jpg",
+  "label": "product range - \"mere khud ke brand ke products\"",
+  "cx": 0.35
+ },
+ {
+  "start": 21.7143,
+  "end": 22.8571,
+  "src": "stock/hq/plane_2684_4k.mp4",
+  "label": "plane - \"main China gaya\"",
+  "in": 1.0,
+  "cx": 0.78,
+  "z1": 1.06
+ },
+ {
+  "start": 22.8571,
+  "end": 24.2857,
+  "src": "broll2/Asad lifestyle/Mot 5 .MOV",
+  "label": "handshake w/ supplier - \"supplier se mila\"",
+  "in": 1.3
+ },
+ {
+  "start": 24.2857,
+  "end": 25.4286,
+  "src": "broll2/Asad lifestyle/Clip 13 .MOV",
+  "label": "C-BOX factory - \"factories dekhi\"",
+  "in": 19.0
+ },
+ {
+  "start": 25.4286,
+  "end": 26.5714,
+  "src": "broll2/Asad lifestyle/Mot 33 .PNG",
+  "label": "packaging line - \"manufacturing samjhi\""
+ },
+ {
+  "start": 26.5714,
+  "end": 27.7143,
+  "src": "broll2/Asad lifestyle/Clip 4 .MOV",
+  "label": "brand display at booth - \"branding samjhi\"",
+  "in": 11.7
+ },
+ {
+  "start": 29.7143,
+  "end": 31.4286,
+  "src": "stock/hq/mk_42164.mp4",
+  "label": "parcel delivery - \"amazon par launch\"",
+  "in": 1.0
+ },
+ {
+  "start": 34.8571,
+  "end": 37.7143,
+  "src": "broll2/Asad lifestyle/Clip 10 .MOV",
+  "label": "Canton Fair selfie - \"main khud bhi kaam karta hoon\"",
+  "in": 0.3
+ },
+ {
+  "start": 37.7143,
+  "end": 40.0,
+  "src": "broll2/Asad lifestyle/Clip 6 .MOV",
+  "label": "holding sample at supplier booth - \"products mangwata hoon\"",
+  "in": 3.5
+ },
+ {
+  "start": 41.1429,
+  "end": 43.4286,
+  "src": "broll1/Brolls/Document from ✨️",
+  "label": "unboxing own product - \"khud ka brand launch\"",
+  "in": 8.0
+ },
+ {
+  "start": 49.1429,
+  "end": 52.5714,
+  "src": "broll2/Asad lifestyle/Mot 29 .MOV",
+  "label": "silhouette at window - \"access nahi hota\"",
+  "in": 3.2
+ },
+ {
+  "start": 57.1429,
+  "end": 59.4286,
+  "src": "broll2/Asad lifestyle/Mot 30 .MOV",
+  "label": "looking over city - \"don't know how to start\"",
+  "in": 2.2
+ },
+ {
+  "start": 67.4286,
+  "end": 70.2857,
+  "src": "broll2/Asad lifestyle/Mot 11.MOV",
+  "label": "seated supplier meeting - \"one off consultation\"",
+  "in": 73.0
+ },
+ {
+  "start": 75.7143,
+  "end": 78.8571,
+  "src": "broll2/Asad lifestyle/Mot 39 .PNG",
+  "label": "explaining product (still) - \"90 days kaam karunga\""
+ },
+ {
+  "start": 79.4286,
+  "end": 82.8571,
+  "src": "broll2/Asad lifestyle/Mot 24.MP4",
+  "label": "boardroom presentation - \"weekly consult, road map\"",
+  "in": 30.0,
+  "cx": 0.62
+ },
+ {
+  "start": 83.4286,
+  "end": 85.7143,
+  "src": "broll2/Asad lifestyle/Image 20 .HEIC",
+  "label": "handshake at supplier HQ - \"supplier ke saath connect\""
+ },
+ {
+  "start": 87.4286,
+  "end": 90.2857,
+  "src": "broll2/Asad lifestyle/Mot 14 .MOV",
+  "label": "supplier shows catalogue - \"budgeting, pricing\"",
+  "in": 31.0
+ },
+ {
+  "start": 90.2857,
+  "end": 91.7143,
+  "src": "stock/hq/mk_42137.mp4",
+  "label": "taping carton - \"doorstep tak saman\"",
+  "in": 2.0
+ },
+ {
+  "start": 91.7143,
+  "end": 93.7143,
+  "src": "stock/hq/mk_42164.mp4",
+  "label": "parcel delivered - \"kaise pahunchega\"",
+  "in": 3.0
+ },
+ {
+  "start": 93.7143,
+  "end": 95.1429,
+  "src": "broll2/Asad lifestyle/Mot 36 .PNG",
+  "label": "factory floor cartons - \"launch kaise karna hai\""
+ },
+ {
+  "start": 99.4286,
+  "end": 101.7143,
+  "src": "broll2/Asad lifestyle/Mot 34 .PNG",
+  "label": "sample check w/ supplier - \"business idea execute\""
+ },
+ {
+  "start": 108.5714,
+  "end": 111.4286,
+  "src": "broll2/Asad lifestyle/Mot 32 .PNG",
+  "label": "Canton Fair walk - \"sahi direction denge\"",
+  "cx": 0.4
+ },
+ {
+  "start": 114.2857,
+  "end": 116.0,
+  "src": "broll2/Asad lifestyle/Clip 4 .MOV",
+  "label": "product shelves - \"product launch karna chahte ho\"",
+  "in": 72.0
+ },
+ {
+  "start": 121.1429,
+  "end": 122.8571,
+  "src": "broll2/Asad lifestyle/Lifestyle Brolls/Broll 1 .mov",
+  "label": "tuxedo staircase - \"we will get it sorted\"",
+  "in": 0.3
+ },
+ {
+  "start": 123.4286,
+  "end": 125.7143,
+  "src": "broll2/Asad lifestyle/Lifestyle Brolls/Broll 6 .mov",
+  "label": "walking through lights - \"ideas dimag mein nahi rakhna\"",
+  "in": 5.0
+ }
+]
