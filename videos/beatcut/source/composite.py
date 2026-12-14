@@ -26,10 +26,13 @@ while f<NF:
 IMPACT={61.143:1.0,45.714:1.0,119.429:1.0,105.143:1.0,125.714:1.0,32.0:1.0,14.286:1.0}
 BUMPS=[(33.24,0.06),(47.88,0.08),(64.56,0.12),(107.08,0.06),(120.34,0.10),(127.52,0.05),(129.92,0.06),(16.9,0.05)]
 segz={}
+EXTRA=[7.4286]   # A-roll stretches restored after v6: keep every later segment's zoom unchanged
 for i,(a,b) in enumerate(aseg):
     t0=a/FPS; imp=any(abs(t0-k)<0.05 for k in IMPACT)
-    if imp: zs,ze=1.0,1.24
-    elif i%2==0: zs,ze=1.0,1.18
+    ie=i-sum(1 for a2,_ in aseg[:i] if any(abs(a2/FPS-e)<0.05 for e in EXTRA))
+    if any(abs(t0-e)<0.05 for e in EXTRA): zs,ze=1.24,1.08
+    elif imp: zs,ze=1.0,1.24
+    elif ie%2==0: zs,ze=1.0,1.18
     else: zs,ze=1.24,1.05
     segz[a]=(zs,ze)
 def zoom_at(f):
@@ -44,7 +47,7 @@ def zoom_at(f):
             return max(z,1.0)
     return 1.0
 # outro A cuts to dissolve (frame indices from cut detection)
-DISS=[round(c*FPS) for c in (127.06,128.08,129.08)]; DLEN=11
+DISS=[round(c*FPS) for c in (8.40,127.06,128.08,129.08)]; DLEN=11
 # ---------------- B-roll grading: pull every shot toward the A-roll's exposure/saturation ----------------
 TY,TS=132.0,84.0
 def grade_lut(Y,Sa):
@@ -134,29 +137,46 @@ def layout(words,CY):
         y+=h
     return pos,total
 # --- face-aware placement: never over a detected face ---
-FACES=json.load(open(os.environ.get('FACES',f'{S}/edit/faces_v4.json')))
+FACES=json.load(open(os.environ.get('FACES',f'{S}/edit/faces_v7.json')))
 def faces_in(t0,t1):
     out=[]
     for i in range(max(0,int(t0*10)-1),min(int(t1*10)+2,len(FACES))):
-        for x,y,w,h,sc in FACES[i]: out.append((x-30,y-0.3*h-20,x+w+30,y+h+30))
+        for x,y,w,h,sc in FACES[i]: out.append((x-30,y-0.3*h-20,x+w+30,y+h+30,3.0))
     return out
-CANDS=[1215,1330,1430,1110,1000]
+# products held up in the card shots: captions must not sit on them
+PRODUCTS=[(1.714,3.429,[(270,1030,615,1560)]),
+          (5.143,7.429,[(190,1075,710,1465)]),
+          (9.714,12.0,[(100,1020,975,1610),(730,840,915,1045)]),
+          (37.714,40.0,[(270,870,720,1110)]),
+          (41.143,43.429,[(420,1040,780,1370)])]
+def products_in(t0,t1):
+    return [(x0,y0,x1,y1,1.0) for a,b,bx in PRODUCTS if t0<b and t1>a for x0,y0,x1,y1 in bx]
+def block_rect(words,cy,s):
+    pos,hgt=layout(words,cy); xs=[];xe=[]
+    for w,st,x,base in pos:
+        im,asc,desc=sprite(w,st); xs.append(x); xe.append(x+im.width-40)
+    x0,x1=min(xs),max(xe)
+    return (540+(x0-540)*s-10, cy-(hgt/2+10)*s, 540+(x1-540)*s+10, cy+(hgt/2+28)*s)
+def overlap(r,obs):
+    return sum(wt*max(0,min(r[2],o[2])-max(r[0],o[0]))*max(0,min(r[3],o[3])-max(r[1],o[1])) for *o,wt in [(*q[:4],q[4]) for q in obs])
+CANDS=[1215]+sorted(range(560,1561,10),key=lambda c:abs(c-1215))
 for g in groups:
-    words,end,_=g; fs=faces_in(words[0][1],end)
-    _,hgt=layout(words,1215); best=None
-    for cy in CANDS:
-        y0,y1=cy-hgt/2-10,cy+hgt/2+25
-        if y1>1560: continue
-        if not any(f[1]<y1 and f[3]>y0 for f in fs): best=cy; break
-    if best is None:   # pick the candidate with least overlap
-        def ov(cy):
-            y0,y1=cy-hgt/2,cy+hgt/2; return sum(max(0,min(y1,f[3])-max(y0,f[1])) for f in fs)
-        best=min([c for c in CANDS if c+hgt/2<1560],key=ov)
+    words,end,_=g; t0=words[0][1]; obs=faces_in(t0,end)+products_in(t0,end)
+    lo,hi=(330,1590) if t0<31.0 else (200,1640)
+    best=None
+    for s_ in (1.0,0.88,0.76):
+        for cy in CANDS:
+            r=block_rect(words,cy,s_)
+            if r[1]<lo or r[3]>hi: continue
+            if overlap(r,obs)==0: best=(cy,s_); break
+        if best: break
+    if best is None:
+        best=min(((cy,0.76) for cy in CANDS if lo<=block_rect(words,cy,0.76)[1] and block_rect(words,cy,0.76)[3]<=hi),key=lambda c:overlap(block_rect(words,c[0],0.76),obs))
     g[2]=best
 WIPE=0.10; FADE=0.08
 CAPCACHE={}
 def render_state(gi,nvis,wipe):
-    words,end,CY=groups[gi]
+    words,end,(CY,SC)=groups[gi]
     pos,_=layout(words,CY); L=Image.new('L',(OW,OH),0)
     for j,(w,st,x,base) in enumerate(pos[:nvis]):
         im,asc,desc=sprite(w,st)
@@ -165,6 +185,9 @@ def render_state(gi,nvis,wipe):
             ramp=np.clip((edge-np.arange(W))/14.0,0,1)[None,:]
             im=Image.fromarray((a*ramp).astype(np.uint8))
         L.paste(im,(int(x-20),int(base-asc-20)),im)
+    if SC!=1.0:
+        M=np.float32([[SC,0,(1-SC)*OW/2],[0,SC,(1-SC)*CY]])
+        L=Image.fromarray(cv2.warpAffine(np.asarray(L),M,(OW,OH),flags=cv2.INTER_AREA))
     a=np.asarray(L,np.float32)/255
     sh=np.clip(np.asarray(L.filter(ImageFilter.GaussianBlur(18)),np.float32)/255*0.75+np.asarray(L.filter(ImageFilter.GaussianBlur(4)),np.float32)/255*0.35,0,0.8)
     sh=np.roll(sh,5,axis=0)

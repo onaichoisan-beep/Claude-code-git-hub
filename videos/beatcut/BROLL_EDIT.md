@@ -90,3 +90,19 @@ v4: first 30s in a rounded card (reference framing), expands at 0:31. All A-roll
 | Thump | "2 ways" rows; bar completing |
 | Blade shine + low bag hit | CTA button entering, then its pulse on "apply" (120.34) |
 | Shine | Sign-off pill |
+
+## v7: client notes on v6
+
+- **37.7–40.0 and 41.1–43.4:** the old B-roll showed Asad talking to camera (Clip 6, Clip 7), so his lips didn't match the voice ("khud bhi main unhe launch karta hoon / khud ka brand"). They are replaced with shots where he isn't talking:
+  - Mot 17 @6.6: inspecting a product sample at the expo.
+  - Mot 39: checking a product in a showroom.
+- **7.4–9.7 ("ye bhi mera product hai"):** the Document image B-roll is removed, so this is A-roll now. The A-roll jump cut at 8.40 is hidden with an 11-frame dissolve. Every later zoom is unchanged.
+- **Captions on product shots** (1.7–3.4 soap dispenser, 5.1–7.4 toothbrush holder, 9.7–12.0 product range): the product boxes are now obstacles, like faces. Captions move to his chest above the products, shrinking to 0.88/0.76 if needed. The same applies to the samples in his hands in the two new expo shots.
+- **Music:** fades out over the last 2.8 s (128.6 → 131.4) instead of stopping abruptly. The mix is rebuilt as mix7.wav with the same chain plus the fade.
+- **SFX:** every effect is +4 dB, with a limiter at -1.4 dBFS (85 cues). Soft pops (earshot pop/soft, pop/bubble) are added on:
+  - journey-tracker nodes
+  - checklist items
+  - "2 ways" rows
+  - each panel landing
+  - the brand tag and sign-off
+- **New cut at 9.7** (A-roll → product range) gets a swish.

@@ -18,15 +18,6 @@
   "seg": "edit/seg3/001.mp4"
  },
  {
-  "start": 7.4286,
-  "end": 9.7143,
-  "src": "broll1/Brolls/Document from ✨️",
-  "label": "him with his product in UMM studio - \"khud bhi use karta hoon\"",
-  "in": 7.5,
-  "card": true,
-  "seg": "edit/seg3/002.mp4"
- },
- {
   "start": 9.7143,
   "end": 12.0,
   "src": "broll1/Brolls/IMG-20261213-WA0012.jpg",
@@ -127,18 +118,17 @@
  {
   "start": 37.7143,
   "end": 40.0,
-  "src": "broll2/Asad lifestyle/Clip 6 .MOV",
-  "label": "holding sample at supplier booth - \"products mangwata hoon\"",
-  "in": 3.5,
-  "seg": "edit/seg3/014.mp4"
+  "src": "broll2/Asad lifestyle/Mot 17 .MOV",
+  "label": "inspecting a product sample at the expo - \"products mangwata hoon\"",
+  "in": 6.6,
+  "seg": "edit/seg7a/000.mp4"
  },
  {
   "start": 41.1429,
   "end": 43.4286,
-  "src": "broll2/Asad lifestyle/Clip 7 .MOV",
-  "label": "holding boxed product at expo - \"khud ka brand launch\"",
-  "in": 9.0,
-  "seg": "edit/seg3/015.mp4"
+  "src": "broll2/Asad lifestyle/Mot 39 .PNG",
+  "label": "checking a product in a showroom - \"khud ka brand, khud ke products\"",
+  "seg": "edit/seg7b/000.mp4"
  },
  {
   "start": 44.5714,
