@@ -271,11 +271,11 @@ def mg_draw(t):
     # E6 what you get (rolling checklist, last 2 visible)
     a=life(t,79.3,99.0)
     if a>0:
-        used=True; items=[('Weekly consults',80.40),('Road map',82.36),('Supplier connect',83.68),('Marketing',86.04),('Budgeting & pricing',87.34),('Doorstep delivery',90.76),('Product launch',93.98),('Your own brand',96.06)]
-        y0=200+(1-a)*16; panel(d,(230,y0,850,y0+176),a,pm)
+        used=True; items=[('Fortnightly / weekly consults',79.54),('Road map',82.36),('Supplier connect',83.68),('Marketing',86.04),('Budgeting & pricing',87.34),('Doorstep delivery',90.76),('Product launch',93.98),('Your own brand',96.06)]
+        y0=200+(1-a)*16; panel(d,(196,y0,884,y0+176),a,pm)
         got=[it for it in items if t>=it[1]]; n=len(got)
-        spaced(d,(262*SS,(y0+18)*SS),'WHAT YOU GET',FG['cap'],GOLD+(int(255*a),),0.18)
-        d.text((818*SS,(y0+18)*SS),f'{n}/8',font=FG['cap'],fill=(255,255,255,int(200*a)),anchor='ra')
+        spaced(d,(228*SS,(y0+18)*SS),'WHAT YOU GET',FG['cap'],GOLD+(int(255*a),),0.18)
+        d.text((852*SS,(y0+18)*SS),f'{n}/8',font=FG['cap'],fill=(255,255,255,int(200*a)),anchor='ra')
         if n:
             sc=eo((t-got[-1][1])/0.35); show=got[-3:][::-1]
             for r,(txt,ts) in enumerate(show):
@@ -284,8 +284,8 @@ def mg_draw(t):
                     yy=[y0+112,y0+64,y0+16][r]+(1-sc)*48; al=[sc,1,1-sc][r]
                 al*=a
                 if al<=0.01: continue
-                tick(d,280,yy+20,15,GOLD,al,'v')
-                d.text((310*SS,(yy-2)*SS),txt,font=FG['row'],fill=(255,255,255,int(255*al)))
+                tick(d,246,yy+20,15,GOLD,al,'v')
+                d.text((276*SS,(yy-2)*SS),txt,font=FG['row'],fill=(255,255,255,int(255*al)))
     # E7 3-month journey bar
     a=life(t,103.4,106.9)
     if a>0:

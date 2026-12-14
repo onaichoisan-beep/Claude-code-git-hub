@@ -66,7 +66,27 @@ v4: first 30s in a rounded card (reference framing), expands at 0:31. All A-roll
 | 51.5–61.0 | "THE PROBLEM": No access / No ideas / Don't know how to start |
 | 64.4–66.4 | 90-day counter (0→90), "Mentorship program" |
 | 66.6–75.4 | "2 ways to work with me": 01 One-off consultation / 02 Guided mentorship · 90 days |
-| 79.3–99.0 | "WHAT YOU GET n/8": a rolling checklist of the 8 deliverables, each ticked on its word |
+| 79.3–99.0 | "WHAT YOU GET n/8": a rolling checklist of the 8 deliverables (starting with "Fortnightly / weekly consults"), each ticked on its word |
 | 103.4–106.9 | "3 MONTHS · TOGETHER" progress bar with M1–M3 |
 | 119.3–121.2 | Gold CTA button: "Apply for 90 days →", pulsing on "apply" |
 | 129.6–131.4 | Sign-off pill: "90-DAY MENTORSHIP PROGRAM" |
+
+## v6: fortnightly + sound effects
+
+- The "WHAT YOU GET" checklist now starts with "Fortnightly / weekly consults", appearing on the word "fortnightly" (79.5s).
+- 69 sound effects were made with earshot (`source/sfx/earshot_spec.json`) and laid by `source/sfx/mix_sfx.py`.
+- All effects sit under the voice and music. The mix is -14 LUFS with a -1.5 dBFS peak.
+
+| Effect | Where |
+|---|---|
+| Thin swish | Every cut from A-roll into B-roll (20) |
+| Soft whoosh | Impact returns to A-roll: 14.3, 32.0, 45.7, 105.1, 119.4, 125.7 |
+| Louder whoosh | Card expanding to full screen (31.2) |
+| Breath riser + whoosh | Each film burn: 61.1, 82.3, 121.1 |
+| Paper slide | Each graphic panel coming in |
+| Key tick | Journey-tracker nodes, checklist items, 3-month bar marks |
+| Soft low thump | "THE PROBLEM" ✕ rows |
+| Door thump + tick run | 90 counter |
+| Thump | "2 ways" rows; bar completing |
+| Blade shine + low bag hit | CTA button entering, then its pulse on "apply" (120.34) |
+| Shine | Sign-off pill |

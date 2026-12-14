@@ -1,0 +1,13 @@
+{"sounds":[
+ {"name":"whoosh","sound":"whoosh/sweep","n":4},
+ {"name":"swish","sound":"flick/thin","n":6},
+ {"name":"fastwhoosh","sound":"whoosh/fast","n":3},
+ {"name":"rise","sound":"rise/breath","n":3},
+ {"name":"slide","sound":"slide/paper","n":6},
+ {"name":"pop","sound":"thump/door","n":6},
+ {"name":"tick","sound":"tick/key","n":10},
+ {"name":"knock","want":"a soft low thump","n":3},
+ {"name":"count","sound":"tick/key","events":10,"dur":0.6},
+ {"name":"hit","sound":"logo/bag","n":2},
+ {"name":"shine","sound":"shine/blade","n":2}
+]}
