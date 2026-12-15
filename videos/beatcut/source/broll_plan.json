@@ -18,13 +18,22 @@
   "seg": "edit/seg3/001.mp4"
  },
  {
-  "start": 9.7143,
+  "start": 8.2857,
+  "end": 10.2857,
+  "src": "v8/docs/1eXzEad4E2JkL6AXiTMkSn9BTsUB2uOBR/Document from ✨️.mov",
+  "in": 0.3,
+  "card": true,
+  "label": "using his toothbrush holder, thumbs up - \"khud bhi use karta hoon\"",
+  "seg": "edit/seg8_n08/000.mp4"
+ },
+ {
+  "start": 10.2857,
   "end": 12.0,
   "src": "broll1/Brolls/IMG-20261213-WA0012.jpg",
-  "label": "product range - \"mere brand ke products\"",
   "cx": 0.35,
   "card": true,
-  "seg": "edit/seg3/003.mp4"
+  "label": "product range - \"ye saare products, mere brand ke\"",
+  "seg": "edit/seg8_n10/000.mp4"
  },
  {
   "start": 13.1429,
@@ -38,11 +47,15 @@
  {
   "start": 18.8571,
   "end": 20.5714,
-  "src": "stock/hq/mk_41183.mp4",
-  "label": "*typing on laptop - \"launch kaise kiye\"",
-  "in": 0.5,
+  "src": "v8/docs/1gidU5d54CTkhYKCty1UPQDrrOFraI7h4/Document from ✨️.mp4",
+  "in": 0.3,
+  "z0": 1.16,
+  "z1": 1.24,
+  "cx": 0.45,
+  "cy": 0.4,
   "card": true,
-  "seg": "edit/seg3/005.mp4"
+  "label": "toothbrush holder hero shot - \"products launch kaise kiye\"",
+  "seg": "edit/seg8_n19/000.mp4"
  },
  {
   "start": 21.7143,
@@ -66,46 +79,29 @@
  },
  {
   "start": 24.5714,
-  "end": 25.7143,
+  "end": 26.2857,
   "src": "broll2/Asad lifestyle/Clip 13 .MOV",
-  "label": "C-BOX factory - \"factories dekhi\"",
   "in": 19.0,
   "card": true,
-  "seg": "edit/seg3/008.mp4"
- },
- {
-  "start": 25.7143,
-  "end": 26.2857,
-  "src": "broll2/Asad lifestyle/Mot 33 .PNG",
-  "label": "packaging line (AI still) - \"manufacturing samjhi\"",
-  "card": true,
-  "seg": "edit/seg3/009.mp4"
- },
- {
-  "start": 26.2857,
-  "end": 27.4286,
-  "src": "broll2/Asad lifestyle/Clip 4 .MOV",
-  "label": "AI camera brand booth - \"branding samjhi\"",
-  "in": 100.0,
-  "card": true,
-  "seg": "edit/seg3/010.mp4"
+  "label": "C-BOX factory - \"factories dekhi, manufacturing samjhi\"",
+  "seg": "edit/seg8_n24/000.mp4"
  },
  {
   "start": 27.4286,
   "end": 29.7143,
-  "src": "stock/hq/mk_42133.mp4",
-  "label": "*scrolling a sales page - \"Amazon par\"",
-  "in": 1.0,
+  "src": "v8/docs/1mgEUUcFXSyp1yIWNknWVsBbOSyiGuEO4/Document from ✨️.mov",
+  "in": 0.3,
   "card": true,
-  "seg": "edit/seg3/011.mp4"
+  "label": "UMM Growth shipment cartons - \"in saare products ko\"",
+  "seg": "edit/seg8_n27/000.mp4"
  },
  {
   "start": 29.7143,
   "end": 32.0,
-  "src": "stock/hq/mk_42164.mp4",
-  "label": "*parcel delivered - \"launch kar diya\"",
-  "in": 1.0,
-  "seg": "edit/seg3/012.mp4"
+  "src": "v8/docs/1mgEUUcFXSyp1yIWNknWVsBbOSyiGuEO4/Document from ✨️.mov",
+  "in": 2.5857,
+  "label": "UMM Growth cartons, QTY labels - \"Amazon par launch kar diya\"",
+  "seg": "edit/seg8_n29/000.mp4"
  },
  {
   "start": 34.8571,
@@ -118,17 +114,22 @@
  {
   "start": 37.7143,
   "end": 40.0,
-  "src": "broll2/Asad lifestyle/Mot 17 .MOV",
-  "label": "inspecting a product sample at the expo - \"products mangwata hoon\"",
-  "in": 6.6,
-  "seg": "edit/seg7a/000.mp4"
+  "src": "v8/docs/1fxNWcR8Pbkqkfcfj7PxVRDJXpLU2UZbX/Document from ✨️.mov",
+  "in": 2.0,
+  "label": "in his warehouse with the cartons - \"products mangwata hoon\"",
+  "seg": "edit/seg8_n37/000.mp4"
  },
  {
   "start": 41.1429,
   "end": 43.4286,
-  "src": "broll2/Asad lifestyle/Mot 39 .PNG",
-  "label": "checking a product in a showroom - \"khud ka brand, khud ke products\"",
-  "seg": "edit/seg7b/000.mp4"
+  "src": "v8/docs/1gidU5d54CTkhYKCty1UPQDrrOFraI7h4/Document from ✨️.mp4",
+  "in": 5.03,
+  "z0": 1.22,
+  "z1": 1.3,
+  "cx": 0.3,
+  "cy": 0.3,
+  "label": "holder display close-up - \"khud ka brand\"",
+  "seg": "edit/seg8_n41/000.mp4"
  },
  {
   "start": 44.5714,
@@ -228,10 +229,10 @@
  {
   "start": 90.2857,
   "end": 93.7143,
-  "src": "stock/hq/mk_42137.mp4",
-  "label": "*taping a carton - \"doorstep tak samaan\"",
-  "in": 2.0,
-  "seg": "edit/seg3/028.mp4"
+  "src": "v8/docs/19M3y7iUTStunQvkKc2rp6FSYXgy2nPGO/Document from ✨️.mov",
+  "in": 0.8,
+  "label": "with the cartons in his warehouse - \"doorstep tak samaan\"",
+  "seg": "edit/seg8_n90/000.mp4"
  },
  {
   "start": 93.7143,

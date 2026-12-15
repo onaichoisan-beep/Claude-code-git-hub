@@ -47,7 +47,7 @@ def zoom_at(f):
             return max(z,1.0)
     return 1.0
 # outro A cuts to dissolve (frame indices from cut detection)
-DISS=[round(c*FPS) for c in (8.40,127.06,128.08,129.08)]; DLEN=11
+DISS=[round(c*FPS) for c in (127.06,128.08,129.08)]; DLEN=11
 # ---------------- B-roll grading: pull every shot toward the A-roll's exposure/saturation ----------------
 TY,TS=132.0,84.0
 def grade_lut(Y,Sa):
@@ -137,7 +137,7 @@ def layout(words,CY):
         y+=h
     return pos,total
 # --- face-aware placement: never over a detected face ---
-FACES=json.load(open(os.environ.get('FACES',f'{S}/edit/faces_v7.json')))
+FACES=json.load(open(os.environ.get('FACES',f'{S}/edit/faces_v8.json')))
 def faces_in(t0,t1):
     out=[]
     for i in range(max(0,int(t0*10)-1),min(int(t1*10)+2,len(FACES))):
@@ -146,9 +146,12 @@ def faces_in(t0,t1):
 # products held up in the card shots: captions must not sit on them
 PRODUCTS=[(1.714,3.429,[(270,1030,615,1560)]),
           (5.143,7.429,[(190,1075,710,1465)]),
-          (9.714,12.0,[(100,1020,975,1610),(730,840,915,1045)]),
-          (37.714,40.0,[(270,870,720,1110)]),
-          (41.143,43.429,[(420,1040,780,1370)])]
+          (10.286,12.0,[(100,1020,975,1610),(730,840,915,1045)]),
+          (8.286,10.286,[(560,640,960,1180)]),
+          (18.857,20.571,[(380,800,1010,1350)]),
+          (27.429,29.714,[(40,560,1040,780)]),
+          (29.714,32.0,[(40,420,1040,660)]),
+          (41.143,43.429,[(40,1380,1040,1700)])]
 def products_in(t0,t1):
     return [(x0,y0,x1,y1,1.0) for a,b,bx in PRODUCTS if t0<b and t1>a for x0,y0,x1,y1 in bx]
 def block_rect(words,cy,s):
@@ -173,6 +176,107 @@ for g in groups:
     if best is None:
         best=min(((cy,0.76) for cy in CANDS if lo<=block_rect(words,cy,0.76)[1] and block_rect(words,cy,0.76)[3]<=hi),key=lambda c:overlap(block_rect(words,c[0],0.76),obs))
     g[2]=best
+if os.environ.get('CAPDBG'):
+    for g in groups:
+        if g[0][0][1]<13.5 or 37<g[0][0][1]<44: print('CAP',' '.join(w for w,_,_ in g[0]),g[0][0][1],g[2])
+
+# ---------------- hero captions (client reference: gradient punch words, glow, staggered ladder, pop-in) ----------------
+HF={'big':ImageFont.truetype(FD+'Poppins-ExtraBoldItalic.ttf',168),'s':ImageFont.truetype(FD+'Poppins-BoldItalic.ttf',72)}
+GRAD={'orange':((255,214,90),(255,118,38)),'lime':((244,255,130),(150,238,40)),'blue':((120,198,255),(38,104,255)),
+      'red':((255,128,96),(226,28,52)),'gold':((255,238,150),(255,176,36)),'green':((140,255,130),(28,206,92))}
+# (end, lines); each word: (text, time, style)
+HEROES=[
+ (31.36,[[('Amazon',29.80,'orange'),('par',30.16,'s')],[('launch',30.54,'lime')],[('kar',30.88,'s'),('diya',31.12,'s')]]),
+ (34.84,[[('business',33.24,'blue')],[('IDEAS',33.66,'lime')],[('hi',34.12,'s'),('nahi',34.48,'s'),('deta',34.68,'s')]]),
+ (57.64,[[('ideas',56.58,'s')],[('NAHI',56.84,'red')],[('hote',57.32,'s')]]),
+ (60.96,[[('but',59.32,'s'),('they',59.48,'s')],[("don't",59.68,'green'),('know',60.06,'s')],[('how',60.16,'s'),('to',60.38,'s')],[('START',60.62,'gold')]]),
+ (63.02,[[('SOLVE',62.12,'lime')],[('karne',62.36,'s'),('ke',62.70,'s'),('liye',62.94,'s')]]),
+ (79.28,[[('90',77.52,'gold'),('DAYS',77.90,'gold')],[('tak',78.28,'s'),('kaam',78.54,'orange')],[('karunga',78.74,'s')]]),
+ (113.22,[[('SERIOUS',112.24,'red')],[('ho',112.62,'s')]]),
+ (121.26,[[('APPLY',120.34,'lime')],[('karein',120.70,'s')]]),
+ (122.96,[[('get',122.16,'s'),('it',122.46,'s')],[('sorted',122.60,'lime')]]),
+]
+HSPANS=[(min(w[1] for l in L for w in l)-0.02,e) for e,L in HEROES]
+# a hero ends no later than the next normal caption starts
+_st=sorted(g[0][0][1] for g in groups if not any(a<=g[0][0][1]<b for a,b in HSPANS))
+for i,(e,L) in enumerate(HEROES):
+    t0=min(w[1] for l in L for w in l); nx=[x for x in _st if t0+0.05<x]
+    if nx and nx[0]-0.08<e: HEROES[i]=(nx[0]-0.08,L)
+    if os.environ.get('CAPDBG'): print('HEROEND',t0,e,HEROES[i][0])
+DROPPED=[g for g in groups if any(a<=g[0][0][1]<b for a,b in HSPANS)]
+groups=[g for g in groups if not any(a<=g[0][0][1]<b for a,b in HSPANS)]
+for g in groups:
+    for a,b in HSPANS:
+        if g[0][0][1]<a<g[1]: g[1]=a
+if os.environ.get('CAPDBG'):
+    for g in DROPPED: print('DROP',' '.join(w for w,_,_ in g[0]),g[0][0][1],g[1])
+HSPR={}
+def hero_sprite(txt,st):
+    key=(txt,st)
+    if key in HSPR: return HSPR[key]
+    f=HF['big'] if st!='s' else HF['s']; tr=(-0.035 if st!='s' else -0.02)*f.size
+    ws=[f.getlength(c) for c in txt]; W=int(sum(ws)+tr*(len(txt)-1))+120; asc,desc=f.getmetrics(); H=asc+desc+120
+    m=Image.new('L',(W,H),0); d=ImageDraw.Draw(m); x=60
+    for c,cw in zip(txt,ws): d.text((x,60),c,font=f,fill=255); x+=cw+tr
+    A=np.asarray(m,np.float32)/255
+    if st=='s': col=np.ones((H,W,3),np.float32)*255; glow=None
+    else:
+        c0,c1=[np.array(c,np.float32) for c in GRAD[st]]; ys,ye=60+asc*0.18,60+asc+desc*0.3
+        k=np.clip((np.arange(H)-ys)/(ye-ys),0,1)[:,None,None]; col=np.broadcast_to(c0*(1-k)+c1*k,(H,W,3)).copy()
+        glow=(c0+c1)/2
+    sh=cv2.GaussianBlur(A,(0,0),10 if st!='s' else 6); sh=np.roll(sh,6,axis=0)*0.6
+    rgb=np.zeros((H,W,3),np.float32); al=sh.copy()            # dark shadow first
+    if glow is not None:
+        g=cv2.GaussianBlur(A,(0,0),20)*0.75
+        rgb=rgb*(1-g[...,None])+glow*g[...,None]; al=al+g*(1-al)
+    rgb=rgb*(1-A[...,None])+col*A[...,None]; al=A+al*(1-A)
+    HSPR[key]=(rgb,al,asc,W-120); return HSPR[key]
+OFFS=[-60,55,-25,60]
+def hero_layout(L,cy):
+    rows=[]
+    for i,line in enumerate(L):
+        big=any(st!='s' for _,_,st in line); h=HF['big'].size*0.84 if big else HF['s'].size*1.0
+        wsum=sum(hero_sprite(t,st)[3] for t,_,st in line)+22*(len(line)-1)
+        rows.append((line,h,wsum,OFFS[i%4]))
+    tot=sum(r[1] for r in rows); y=cy-tot/2; out=[]
+    for line,h,wsum,off in rows:
+        x=min(max(OW/2+off-wsum/2,50),OW-50-wsum)
+        for t,tm,st in line:
+            rgb,al,asc,w=hero_sprite(t,st); out.append((t,tm,st,x,y+h)); x+=w+22
+        y+=h
+    return out,tot
+for hi,(e,L) in enumerate(HEROES):
+    t0=min(w[1] for l in L for w in l); obs=faces_in(t0,e-0.15)+products_in(t0,e-0.15)
+    lo,hi_=(330,1590) if t0<31.0 else (200,1660)
+    best=None
+    for sc in (1.0,0.88,0.76):
+        for cy in CANDS:
+            pos,tot=hero_layout(L,cy)
+            x0=min(p[3] for p in pos); x1=max(p[3]+hero_sprite(p[0],p[2])[3] for p in pos)
+            r=(540+(x0-540)*sc-10,cy-(tot/2+20)*sc,540+(x1-540)*sc+10,cy+(tot/2+30)*sc)
+            if r[1]<lo or r[3]>hi_: continue
+            if overlap(r,obs)==0: best=(cy,sc); break
+        if best: break
+    HEROES[hi]=(e,L,best or (1215,0.76))
+    if os.environ.get('CAPDBG'): print('HERO',t0,HEROES[hi][2])
+def hero_at(t):
+    for e,L,(cy,sc) in HEROES:
+        t0=min(w[1] for l in L for w in l)
+        if not (t0-0.02<=t<e+0.08): continue
+        fade=1.0 if t<e else 1-(t-e)/0.08
+        pos,_=hero_layout(L,cy)
+        canvas=np.zeros((OH,OW,3),np.float32); A=np.zeros((OH,OW),np.float32); any_=False
+        for txt,tm,st,x,base in pos:
+            if t<tm-0.02: continue
+            p=min(1.0,(t-(tm-0.02))/0.14); k=1+0.22*(1-eo(p)); a=min(1.0,(t-(tm-0.02))/0.06)
+            rgb,al,asc,w=hero_sprite(txt,st)
+            S_=k*sc; cx=x+w/2; cyw=base-asc*0.45
+            gx=540+(cx-540)*sc; gy=cy+(cyw-cy)*sc
+            M=np.float32([[S_,0,gx-S_*(60+w/2)],[0,S_,gy-S_*(60+asc*0.55)]])
+            r2=cv2.warpAffine(rgb,M,(OW,OH),flags=cv2.INTER_LINEAR); a2=cv2.warpAffine(al,M,(OW,OH),flags=cv2.INTER_LINEAR)*a*fade
+            canvas=canvas*(1-a2[...,None])+r2*a2[...,None]; A=a2+A*(1-a2); any_=True
+        if any_: return canvas,A
+    return None
 WIPE=0.10; FADE=0.08
 CAPCACHE={}
 def render_state(gi,nvis,wipe):
@@ -211,9 +315,10 @@ def captions_at(t):
     return out
 # ---------------- motion graphics (glass panels, top band, above faces) ----------------
 GOLD=(245,194,107); SS=2
+WEB=[(14.6,20.4),(44.2,49.0),(107.6,113.6)]
 FG={'cap':ImageFont.truetype(FD+'Poppins-SemiBold.ttf',26*SS),'row':ImageFont.truetype(FD+'Poppins-SemiBold.ttf',38*SS),
     'rowb':ImageFont.truetype(FD+'Poppins-Bold.ttf',40*SS),'big':ImageFont.truetype(FD+'Poppins-ExtraBold.ttf',92*SS),
-    'lab':ImageFont.truetype(FD+'Poppins-SemiBold.ttf',24*SS),'btn':ImageFont.truetype(FD+'Poppins-Bold.ttf',38*SS)}
+    'lab':ImageFont.truetype(FD+'Poppins-SemiBold.ttf',24*SS),'btn':ImageFont.truetype(FD+'Poppins-Bold.ttf',38*SS),'web':ImageFont.truetype(FD+'Poppins-SemiBold.ttf',34*SS)}
 def eo(x): x=min(max(x,0),1); return 1-(1-x)**3
 def spaced(d,xy,text,font,fill,track=0.12,anchor='l'):
     x,y=xy; ws=[font.getlength(c) for c in text]; tot=sum(ws)+track*font.size*(len(text)-1)
@@ -337,6 +442,23 @@ def mg_draw(t):
         tw=sum(FG['cap'].getlength(c) for c in txt)/SS+0.16*26*(len(txt)-1)
         panel(d,(540-tw/2-36,y0,540+tw/2+36,y0+62),a,pm)
         spaced(d,(540*SS,(y0+15)*SS),txt,FG['cap'],(255,255,255,int(255*a)),0.16,'m')
+    # website: drops in from above the frame, settles with a small overshoot, lifts back out
+    for a0,b0 in WEB:
+        if a0<=t<b0:
+            used=True; d_in=(t-a0)/0.55; d_out=(t-(b0-0.35))/0.35
+            def oback(x): x=min(max(x,0),1); c=1.9; return 1+(c+1)*(x-1)**3+c*(x-1)**2
+            ty=(172 if t<31 else 214); y0=-110+(ty+110)*oback(d_in)
+            if d_out>0: y0=ty-(ty+110)*eo(d_out)
+            al=min(1,max(0,(t-a0)/0.2)); al*=1-max(0,min(1,d_out))
+            f1=FG['web']; t1='Visit '; t2='mithoonmahajan.com'
+            w1=f1.getlength(t1)/SS; w2=f1.getlength(t2)/SS; W_=56+w1+w2+40; x0=540-W_/2
+            panel(d,(x0,y0,x0+W_,y0+70),al,pm)
+            gx,gy=x0+34,y0+35
+            d.ellipse(((gx-15)*SS,(gy-15)*SS,(gx+15)*SS,(gy+15)*SS),outline=GOLD+(int(255*al),),width=3*SS)
+            d.ellipse(((gx-7)*SS,(gy-15)*SS,(gx+7)*SS,(gy+15)*SS),outline=GOLD+(int(255*al),),width=2*SS)
+            d.line(((gx-15)*SS,gy*SS,(gx+15)*SS,gy*SS),fill=GOLD+(int(255*al),),width=2*SS)
+            d.text(((x0+60)*SS,(y0+14)*SS),t1,font=f1,fill=(255,255,255,int(255*al)))
+            d.text(((x0+60+w1)*SS,(y0+14)*SS),t2,font=f1,fill=(140,178,255,int(255*al)))
     if not used: return None
     fgs=fg.resize((OW,BH),Image.LANCZOS); pms=pmI.resize((OW,BH),Image.LANCZOS)
     return np.asarray(fgs,np.float32)/255, np.asarray(pms,np.float32)[...,None]/255, 0
@@ -429,6 +551,13 @@ for f in range(F0,NF):
     for (y0,y1,x0,x1,a,sh),fd in captions_at(t):
         reg=out[y0:y1,x0:x1].astype(np.float32)
         reg=reg*(1-sh*fd); reg=reg*(1-a*fd)+255*a*fd; out[y0:y1,x0:x1]=reg.astype(np.uint8)
+    hz=hero_at(t)
+    if hz is not None:
+        hc,ha=hz; ys,xs=np.nonzero(ha>0.003)
+        if len(ys):
+            y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1
+            reg=out[y0:y1,x0:x1].astype(np.float32); aa=ha[y0:y1,x0:x1,None]
+            out[y0:y1,x0:x1]=(reg*(1-aa)+hc[y0:y1,x0:x1]*aa).astype(np.uint8)
     enc.stdin.write(np.ascontiguousarray(out).tobytes())
     if f%500==0: print('frame',f,flush=True)
 enc.stdin.close(); enc.wait(); A.kill(); print('done',OUT)

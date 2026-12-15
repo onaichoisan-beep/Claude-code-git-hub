@@ -106,3 +106,56 @@ v4: first 30s in a rounded card (reference framing), expands at 0:31. All A-roll
   - each panel landing
   - the brand tag and sign-off
 - **New cut at 9.7** (A-roll → product range) gets a swish.
+
+## v8: client notes on v7
+
+**Hero captions (reference reel text effect).** The normal word-wipe captions stay everywhere else. Nine punch moments switch to the reference style:
+- bold italic words with a vertical gradient fill, a coloured glow and a soft shadow
+- small white italic connector words
+- a staggered "ladder" layout, with each word popping in (1.22× → 1.0) on its own timing
+
+These use the same face/product avoidance as the normal captions.
+
+| Time | Hero |
+|---|---|
+| 29.8 | **Amazon** par / **launch** / kar diya |
+| 33.2 | **business** / **IDEAS** / hi nahi deta |
+| 56.6 | ideas / **NAHI** / hote |
+| 59.3 | but they / **don't** know / how to / **START** |
+| 62.1 | **SOLVE** / karne ke liye |
+| 77.5 | **90 DAYS** / tak **kaam** / karunga |
+| 112.2 | **SERIOUS** / ho |
+| 120.3 | **APPLY** / karein |
+| 122.2 | get it / **sorted** |
+
+**His real footage instead of stock/AI** (clips from his Drive folder):
+
+| Time | Line | Now | Was |
+|---|---|---|---|
+| 8.3–10.3 | "khud bhi use karta hoon" | him using his toothbrush holder, thumbs up | A-roll |
+| 10.3–12.0 | product range | WA0012 product range image | (same, shorter) |
+| 18.9–20.6 | his product | toothbrush holder hero shot | stock typing |
+| 24.6–26.3 | factory | Clip 13 (extended) | AI still (Mot 33) |
+| 27.4–32.0 | branding → Amazon | UMM Growth / Mithoon Mahajan cartons | stock sales page + parcel |
+| 37.7–40.0 | "khud China se order karta hoon" | him in the warehouse, thumbs up | Mot 17 |
+| 41.1–43.4 | "khud ka brand" | close-up of his toothbrush holder display | AI still (Mot 39) |
+| 90.3–93.7 | doorstep delivery | his warehouse cartons selfie | stock taping |
+
+- Stock that stays has no real equivalent in his footage: the plane (21.7), the struggling people (52.6–61.1), the road map (82.3), the online store (115.4) and the laptop cafe (118.3).
+- Studio clips where he talks on camera are avoided because the lips would not match the voice.
+
+**Website pill.** "Visit mithoonmahajan.com" drops from the top with a small overshoot, holds, and lifts out. It appears at 14.6–20.4, 44.2–49.0 and 107.6–113.6, in gaps between the other graphics, with a fast whoosh plus pop.
+
+**End card (CTA), 131.4–136.0.** This is the client's poster rebuilt in motion over the blurred last frame (`source/endcard.py`):
+- logo and "MITHOON MAHAJAN"
+- "READY TO BUILD YOUR OWN **BUSINESS?**"
+- gold "90-DAY PERSONAL MENTORSHIP" panel
+- "WITH MITHOON MAHAJAN" ribbon
+- "From Idea to Execution"
+- 5 icons: Product Selection, China Sourcing & Supplier Connect, Business Strategy & Roadmap, Branding & Marketing, Product Launch Guidance
+- pulsing "APPLY NOW →" button
+- tagline and mithoonmahajan.com
+
+The UMM Growth logo goes after this card once the client sends the file.
+
+**Audio.** The music is extended by 4 bars (a phase-matched repeat of 122.26–126.86) under the end card and fades over the last 2.8 s. SFX (119 cues) add pops on hero words, whoosh+pop on each website drop, and a riser+hit into the end card with pops as its elements land.
