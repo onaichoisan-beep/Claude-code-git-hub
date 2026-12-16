@@ -137,7 +137,7 @@ def layout(words,CY):
         y+=h
     return pos,total
 # --- face-aware placement: never over a detected face ---
-FACES=json.load(open(os.environ.get('FACES',f'{S}/edit/faces_v8.json')))
+FACES=json.load(open(os.environ.get('FACES',f'{S}/edit/faces_v9.json')))
 def faces_in(t0,t1):
     out=[]
     for i in range(max(0,int(t0*10)-1),min(int(t1*10)+2,len(FACES))):
@@ -151,7 +151,9 @@ PRODUCTS=[(1.714,3.429,[(270,1030,615,1560)]),
           (18.857,20.571,[(380,800,1010,1350)]),
           (27.429,29.714,[(40,560,1040,780)]),
           (29.714,32.0,[(40,420,1040,660)]),
-          (41.143,43.429,[(40,1380,1040,1700)])]
+          (41.143,43.429,[(40,1380,1040,1700)]),
+          (16.571,18.857,[(60,560,1020,1620)]),
+          (32.0,33.143,[(330,120,850,1470)])]
 def products_in(t0,t1):
     return [(x0,y0,x1,y1,1.0) for a,b,bx in PRODUCTS if t0<b and t1>a for x0,y0,x1,y1 in bx]
 def block_rect(words,cy,s):
@@ -195,6 +197,15 @@ HEROES=[
  (113.22,[[('SERIOUS',112.24,'red')],[('ho',112.62,'s')]]),
  (121.26,[[('APPLY',120.34,'lime')],[('karein',120.70,'s')]]),
  (122.96,[[('get',122.16,'s'),('it',122.46,'s')],[('sorted',122.60,'lime')]]),
+ # v9: more punch moments
+ (4.28,[[('UMM',3.52,'gold')],[('Lifestyle',3.92,'orange')]]),
+ (13.5,[[('mere',11.44,'s'),('khud',12.04,'s'),('ke',12.34,'s')],[('BRAND',12.56,'gold')],[('ke',12.74,'s'),('products',13.02,'s'),('hai',13.20,'s')]]),
+ (23.4,[[('main',22.58,'s')],[('CHINA',22.74,'red')],[('gaya',23.16,'s')]]),
+ (73.12,[[('guided',71.54,'green')],[('mentorship',71.80,'gold')],[('karni',72.36,'s'),('hai',72.94,'s')]]),
+ (83.34,[[('aapko',81.98,'s')],[('ROAD',82.36,'orange'),('MAP',82.60,'orange')],[('denge',82.84,'s')]]),
+ (100.98,[[('business',99.80,'blue')],[('IDEA',100.16,'lime')],[('hai',100.58,'s')]]),
+ (116.46,[[('product',114.74,'gold')],[('LAUNCH',114.98,'orange')],[('karna',115.30,'s'),('chahte',115.70,'s'),('ho',116.12,'s')]]),
+ (118.36,[[('online',116.46,'blue')],[('BUSINESS',116.84,'lime')],[('karna',117.24,'s'),('chahte',117.70,'s'),('ho',118.06,'s')]]),
 ]
 HSPANS=[(min(w[1] for l in L for w in l)-0.02,e) for e,L in HEROES]
 # a hero ends no later than the next normal caption starts
@@ -249,7 +260,7 @@ for hi,(e,L) in enumerate(HEROES):
     t0=min(w[1] for l in L for w in l); obs=faces_in(t0,e-0.15)+products_in(t0,e-0.15)
     lo,hi_=(330,1590) if t0<31.0 else (200,1660)
     best=None
-    for sc in (1.0,0.88,0.76):
+    for sc in (1.0,0.88,0.76,0.64):
         for cy in CANDS:
             pos,tot=hero_layout(L,cy)
             x0=min(p[3] for p in pos); x1=max(p[3]+hero_sprite(p[0],p[2])[3] for p in pos)
@@ -315,7 +326,7 @@ def captions_at(t):
     return out
 # ---------------- motion graphics (glass panels, top band, above faces) ----------------
 GOLD=(245,194,107); SS=2
-WEB=[(14.6,20.4),(44.2,49.0),(107.6,113.6)]
+WEB=[(124.3,129.5)]   # website only as the closing CTA
 FG={'cap':ImageFont.truetype(FD+'Poppins-SemiBold.ttf',26*SS),'row':ImageFont.truetype(FD+'Poppins-SemiBold.ttf',38*SS),
     'rowb':ImageFont.truetype(FD+'Poppins-Bold.ttf',40*SS),'big':ImageFont.truetype(FD+'Poppins-ExtraBold.ttf',92*SS),
     'lab':ImageFont.truetype(FD+'Poppins-SemiBold.ttf',24*SS),'btn':ImageFont.truetype(FD+'Poppins-Bold.ttf',38*SS),'web':ImageFont.truetype(FD+'Poppins-SemiBold.ttf',34*SS)}

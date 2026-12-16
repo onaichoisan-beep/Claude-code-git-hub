@@ -159,3 +159,34 @@ These use the same face/product avoidance as the normal captions.
 The UMM Growth logo goes after this card once the client sends the file.
 
 **Audio.** The music is extended by 4 bars (a phase-matched repeat of 122.26–126.86) under the end card and fades over the last 2.8 s. SFX (119 cues) add pops on hero words, whoosh+pop on each website drop, and a riser+hit into the end card with pops as its elements land.
+
+## v9: client notes on v8
+
+**UMM Growth logo sting.** The ending of the client's reel (Dg-BaCCxrwt, 38.97 s to the end) is a white background where a purple dot grows into the UMM Growth logo. It now plays after the CTA end card, joined with a 0.2 s dissolve. Our music fades out under it, with a whoosh into it and a hit plus shine as the logo forms. The reel's own audio there is only its background music, so it isn't used. The total length is 138.1 s.
+
+**More hero captions** (same reference style), 8 more on top of the 9 from v8:
+
+| Time | Hero |
+|---|---|
+| 3.5 | **UMM** / **Lifestyle** |
+| 11.4 | mere khud ke / **BRAND** / ke products hai |
+| 22.6 | main / **CHINA** / gaya (scaled down to sit between the two faces) |
+| 71.5 | **guided** / **mentorship** / karni hai |
+| 82.0 | aapko / **ROAD MAP** / denge |
+| 99.8 | **business** / **IDEA** / hai |
+| 114.7 | **product** / **LAUNCH** / karna chahte ho |
+| 116.5 | **online** / **BUSINESS** / karna chahte ho |
+
+"khud ka brand" (41.4) stays a normal caption: that shot is a full-frame close-up of his product, and a big hero would cover it.
+
+**Website only as the CTA.** The three mid-video "Visit mithoonmahajan.com" drops are removed. The pill now drops in once, during the closing call to action (124.3–129.5: "ideas dimaag mein nahi rakhna … mentorship program mein"), and the website stays on the end card.
+
+**More of his products on business lines.** The talking studio clips are cropped to the product and hands only, so no lips show. `render_b.py` gained `fx`/`fy` (zoom focus) for this.
+
+| Time | Line | Shot |
+|---|---|---|
+| 16.6–18.9 | "ye saare products launch kaise kiye" | his product line-up on the studio table (Automatic Bidet, toothbrush holder, etc.) |
+| 32.0–33.1 | "aapko product ideas" | him holding his black product, face cropped out |
+| 115.4–117.1 | "online business karna chahte ho" | stacks of his product cartons (QTY 10 PCS labels), replacing a stock online-store clip |
+
+A boxed-product shot (unboxing clip) was tried for "marketing" at 85.7 and dropped: the HDR source blows out with a cyan cast once it's cropped in that far.

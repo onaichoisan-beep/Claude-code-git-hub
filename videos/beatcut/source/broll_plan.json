@@ -45,6 +45,20 @@
   "seg": "edit/seg3/004.mp4"
  },
  {
+  "start": 16.5714,
+  "end": 18.8571,
+  "src": "v8/docs/1FwElxK63jzyL5EhL3FgXDXYGgklzNH-Q/Document from ✨️.mov",
+  "in": 0.3,
+  "card": true,
+  "cy": 1.0,
+  "z0": 1.5,
+  "z1": 1.58,
+  "fx": 0.5,
+  "fy": 1.0,
+  "label": "his products laid out on the studio table - \"ye saare products launch kaise kiye\"",
+  "seg": "edit/seg9_n16/000.mp4"
+ },
+ {
   "start": 18.8571,
   "end": 20.5714,
   "src": "v8/docs/1gidU5d54CTkhYKCty1UPQDrrOFraI7h4/Document from ✨️.mp4",
@@ -102,6 +116,18 @@
   "in": 2.5857,
   "label": "UMM Growth cartons, QTY labels - \"Amazon par launch kar diya\"",
   "seg": "edit/seg8_n29/000.mp4"
+ },
+ {
+  "start": 32.0,
+  "end": 33.1429,
+  "src": "v8/docs/1R-Y_pGbn0R5KVRdZLgTHKXzX6EK7F_K3/Document from ✨️.mov",
+  "in": 13.0,
+  "z0": 1.72,
+  "z1": 1.8,
+  "fx": 0.5,
+  "fy": 0.93,
+  "label": "holding his black product (face cropped out) - \"aapko product ideas\"",
+  "seg": "edit/seg9_n32/000.mp4"
  },
  {
   "start": 34.8571,
@@ -293,10 +319,12 @@
  {
   "start": 115.4286,
   "end": 117.1429,
-  "src": "stock/hq/mk_42136.mp4",
-  "label": "*browsing online store - \"online business\"",
-  "in": 1.0,
-  "seg": "edit/seg3/036.mp4"
+  "src": "v8/docs/1mgEUUcFXSyp1yIWNknWVsBbOSyiGuEO4/Document from ✨️.mov",
+  "in": 7.5,
+  "z0": 1.0,
+  "z1": 1.08,
+  "label": "stacks of his product cartons - \"online business\"",
+  "seg": "edit/seg9_n115/000.mp4"
  },
  {
   "start": 118.2857,
