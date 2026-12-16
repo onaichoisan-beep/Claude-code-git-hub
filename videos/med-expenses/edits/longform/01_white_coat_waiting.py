@@ -14,7 +14,7 @@ SHOTS = [
     # "And some days, you wonder if it's even worth it."
     ("me-rooftop-alone-big-sky",              16.6, 20.1, {"in": 5.0, "by": 0.62}),
     # "I wondered too."
-    ("trip-sunset-dam-lake-pan",              20.1, 22.8, {"in": 3.0, "by": 0.5}),
+    ("trip-sunset-dam-lake-pan",              20.1, 22.8, {"in": 3.0, "by": 0.78}),
     # "Then one morning, you walk through a gate..."
     ("ride-entering-college-gate",            22.8, 24.0, {"in": 0.1, "by": 0.45}),
     ("campus-tree-tunnel-path",               24.0, 28.0, {"in": 0.7, "by": 0.6}),
@@ -33,7 +33,7 @@ SHOTS = [
     # "Every boring revision, every mock test that broke you, every time you chose the book over sleep..."
     ("library-shelves-1",                     52.4, 55.2, {"in": 0.4, "by": 0.6, "smooth": True}),
     ("lab-testtube-over-flame-2",             55.2, 58.4, {"in": 3.33, "by": 0.6}),
-    ("lab-testtube-rack-colours",             58.4, 61.7, {"in": 2.6, "by": 0.6}),
+    ("lab-pouring-into-testtube",             58.4, 61.7, {"in": 6.17, "by": 0.5}),
     # "Motivation will leave you. Discipline will carry you."
     ("practical-bp-measurement",              61.7, 66.0, {"in": 8.9, "by": 0.6}),
     # "And one day, the dream won't feel like a dream anymore..."

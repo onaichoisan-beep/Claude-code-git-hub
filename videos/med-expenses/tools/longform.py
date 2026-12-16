@@ -52,7 +52,11 @@ for i, (name, t0, t1, o) in enumerate(sp["SHOTS"]):
         geo = [f"scale={W}:{H}:force_original_aspect_ratio=increase", f"crop={W}:{H}"]
     tempo = [f"setpts=PTS/{speed}"] + ([f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:vsbmc=1"] if speed < 0.97 else [f"fps={FPS}"])
     grade = ["eq=saturation=1.05:contrast=1.03", "vignette=PI/5", "setsar=1"]
-    out = os.path.join(WD, f"seg{i:02d}.mp4"); segs.append(out)
+    import hashlib
+    key = hashlib.md5(json.dumps([name, round(t1 - t0, 3), d, o, sin, speed], sort_keys=True).encode()).hexdigest()[:10]
+    out = os.path.join(WD, f"seg{i:02d}_{key}.mp4"); segs.append(out)
+    if os.path.exists(out):   # unchanged shot: reuse
+        print(f"{t0:6.2f}-{t1:6.2f} {name:38.38} (reused)"); continue
     span = ["-ss", f"{sin:.3f}", "-t", f"{d * speed + 0.3:.3f}", "-i", src]
     if o.get("smooth"):
         trf = out + ".trf"
