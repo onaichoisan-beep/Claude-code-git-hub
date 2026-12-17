@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:B;font-weight:800;src:url(../fonts/fontsource-baloo/files/baloo-2-devanagari-800-normal.woff2)}
+@font-face{font-family:B;font-weight:800;src:url(../fonts/fontsource-baloo/files/baloo-2-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:B;font-weight:700;src:url(../fonts/fontsource-baloo/files/baloo-2-devanagari-700-normal.woff2)}
+html,body{margin:0;width:720px;height:1280px;background:transparent;overflow:hidden}
+#stage{position:absolute;inset:0;font-family:B;font-weight:800}
+/* red call strip */
+#strip{position:absolute;left:0;top:905px;width:720px;height:118px;transform-origin:50% 50%}
+#band{position:absolute;inset:0;background:linear-gradient(180deg,#e8202a 0%,#c4101a 55%,#9e0a12 100%);
+  box-shadow:0 8px 22px rgba(0,0,0,.45);border-top:3px solid #ffd23a;border-bottom:3px solid #ffd23a;overflow:hidden}
+#shine{position:absolute;top:-20px;bottom:-20px;width:120px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)}
+#row{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px}
+#icon{width:74px;height:74px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 5px rgba(255,255,255,.25)}
+#cta{color:#fff;font-size:41px;line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.35);white-space:nowrap;padding-top:6px}
+#num{background:#ffd23a;color:#8a0710;font-size:43px;line-height:1;padding:12px 16px 6px;border-radius:14px;
+  white-space:nowrap;box-shadow:0 4px 0 #b88a00;letter-spacing:1px}
+/* keyword pops */
+#kw{position:absolute;left:0;right:0;top:236px;display:flex;justify-content:center}
+#kwbox{background:#ffd23a;color:#a00812;font-size:62px;line-height:1;padding:18px 30px 8px;border-radius:16px;
+  box-shadow:0 7px 0 #b88a00,0 14px 28px rgba(0,0,0,.4);white-space:nowrap;transform-origin:50% 100%}
+#kwbox.w{background:#fff;color:#c4101a;box-shadow:0 7px 0 #c9c9c9,0 14px 28px rgba(0,0,0,.4)}
+#kwbox.r{background:#d7141a;color:#fff;box-shadow:0 7px 0 #8a0710,0 14px 28px rgba(0,0,0,.4)}
+</style></head><body><div id="stage">
+<div id="kw"><div id="kwbox"></div></div>
+<div id="strip"><div id="band"><div id="shine"></div></div>
+ <div id="row">
+  <div id="icon"><svg id="ph" width="44" height="44" viewBox="0 0 24 24"><path fill="#d7141a" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
+  <div id="cta">आज ही कॉल करें</div>
+  <div id="num">915 588 4401</div>
+ </div></div>
+</div>
+<script>
+const KW=[ // [in, out, text, style]
+ [0.25,3.25,'जिद्दी दाग?',''],[3.55,6.6,'महंगे कपड़े?','w'],[6.95,8.35,'अब चिंता छोड़िए!','r'],
+ [13.6,18.15,'खास देखभाल',''],[18.4,20.25,'साड़ी','w'],[20.4,21.4,'पार्टी वियर','r'],[21.5,22.4,'सूट',''],
+ [22.5,23.9,'रोज़ाना के कपड़े','w'],[24.15,27.45,'प्रोफेशनल क्लीनिंग','r'],[27.7,31.2,'अब नो टेंशन!',''],
+ [33.05,36.35,'चमक भी, देखभाल भी','w'],[36.6,40.5,'आज ही आइए!','r',770]];
+const $=id=>document.getElementById(id);
+const back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}; // easeOutBack
+const clamp=x=>Math.max(0,Math.min(1,x));
+window.setT=function(t){
+  // strip: slides in at 0.5 s, then stays; pulses on a 2 s cycle; bigger for the final CTA
+  const si=clamp((t-0.5)/0.45), x=(1-back(si))*-760;
+  const endS=1;
+  $('strip').style.transform=`translateX(${si<1?x:0}px) scale(${endS})`;
+  const ph=(t%2), pulse=ph<0.35?Math.sin(ph/0.35*Math.PI):0;
+  $('num').style.transform=`scale(${1+0.07*pulse})`;
+  const ring=(t%2.5)<0.6?Math.sin((t%2.5)*50)*14*(1-(t%2.5)/0.6):0;
+  $('ph').style.transform=`rotate(${ring}deg)`;
+  const sh=((t-1.2)%3.5)/0.9; $('shine').style.left=(sh>=0&&sh<=1? -140+sh*1000 : -300)+'px';
+  // keyword pops
+  const b=$('kwbox'); let on=null; for(const k of KW) if(t>=k[0]&&t<k[1]) on=k;
+  if(!on){b.style.opacity=0;return}
+  b.textContent=on[2]; b.className=on[3]; $('kw').style.top=(on[4]||236)+'px';
+  const a=clamp((t-on[0])/0.28), o=clamp((on[1]-t)/0.15);
+  const rot=(KW.indexOf(on)%2?3:-3);
+  b.style.opacity=Math.min(1,a*3)*o;
+  b.style.transform=`scale(${(0.2+0.8*back(a))*(0.85+0.15*o)}) rotate(${rot*(1-a)+rot*0.4}deg)`;
+};
+</script></body></html>
