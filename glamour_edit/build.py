@@ -36,7 +36,7 @@ SEG = [
     (PNG, 0, 0, False),                     # shopfront hold, push-in         "Glamour Dry Cleaners par"
 ]
 assert len(SEG) == len(CUTS) - 1
-POPS = [0.25, 3.55, 13.6, 18.4, 20.4, 21.5, 22.5, 27.7, 33.05, 36.6]   # keyword pop-ins not on a burn
+POPS = []   # keyword pop-ins not on a burn
 BURNS = [6.767, 11.867, 24.0, 31.367]   # film burn + flash + whoosh on these cuts
 
 def run(a): subprocess.run(a, check=True)

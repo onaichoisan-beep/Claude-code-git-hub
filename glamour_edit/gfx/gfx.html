@@ -34,11 +34,7 @@ html,body{margin:0;width:720px;height:1280px;background:transparent;overflow:hid
  </div></div>
 </div>
 <script>
-const KW=[ // [in, out, text, style]
- [0.25,3.25,'जिद्दी दाग?',''],[3.55,6.6,'महंगे कपड़े?','w'],[6.95,8.35,'अब चिंता छोड़िए!','r'],
- [13.6,18.15,'खास देखभाल',''],[18.4,20.25,'साड़ी','w'],[20.4,21.4,'पार्टी वियर','r'],[21.5,22.4,'सूट',''],
- [22.5,23.9,'रोज़ाना के कपड़े','w'],[24.15,27.45,'प्रोफेशनल क्लीनिंग','r'],[27.7,31.2,'अब नो टेंशन!',''],
- [33.05,36.35,'चमक भी, देखभाल भी','w'],[36.6,40.5,'आज ही आइए!','r',770]];
+const KW=[]; // keyword pop-ups removed
 const $=id=>document.getElementById(id);
 const back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}; // easeOutBack
 const clamp=x=>Math.max(0,Math.min(1,x));
