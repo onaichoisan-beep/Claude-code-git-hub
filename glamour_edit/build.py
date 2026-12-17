@@ -75,8 +75,8 @@ inputs = ["-i", S + "/seg/base.mp4"] + sum((["-i", f"{S}/fx/burn{k+1}_b.mp4"] fo
 nxt = len(BURNS) + 1
 if os.path.exists(LOGO):
     inputs += ["-i", LOGO]
-    fc += (f"[{nxt}:v]scale=170:-1[lg];[{cur}]format=yuv420p[vb];"
-           f"[vb][lg]overlay=W-w-28:28[vout];")
+    fc += (f"[{nxt}:v]scale=160:-1[lg];[{cur}]format=yuv420p[vb];"
+           f"[vb][lg]overlay=W-w-24:24[vout];")
 else:
     fc += f"[{cur}]format=yuv420p[vout];"
 # audio: VO + BGM (ducked low) + soft whooshes peaking on each burn cut
