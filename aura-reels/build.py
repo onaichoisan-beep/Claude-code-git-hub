@@ -93,10 +93,12 @@ for v in videos:
     dur = v["dur"]
     subprocess.run([
         "ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "30", "-i", png,
+        "-ss", str(v.get("sound_start", 0)),
         "-i", os.path.join(WORK, "audio", f"{v['sound']}.mp3"),
         "-t", str(dur), "-map", "0:v", "-map", "1:a",
         "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "30",
-        "-af", f"afade=t=out:st={dur - 0.4}:d=0.4,loudnorm=I=-14:TP=-1:LRA=11",
+        "-af", (f"afade=t=in:d=0.05," if v.get("sound_start") else "")
+        + f"afade=t=out:st={dur - 0.4}:d=0.4,loudnorm=I=-14:TP=-1:LRA=11",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", mp4,
     ], check=True)
     print("built", mp4)

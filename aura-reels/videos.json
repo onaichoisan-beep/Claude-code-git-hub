@@ -69,41 +69,49 @@
   "n": 7,
   "slug": "stay-quiet",
   "photo": "83",
-  "sound": "DdynPdnpmqQ",
+  "sound": "fs-827560",
   "dur": 6.2,
   "top": 400,
   "text": "stay quiet.\nlet the results do the talking.",
-  "ref": "new line"
+  "ref": "new line",
+  "sound_start": 3.5,
+  "sound_source": "Freesound 827560 'Dark Trailer Impact Sound Effect 002' by AudioPapkin, CC0"
  },
  {
   "n": 8,
   "slug": "call-it-luck",
   "photo": "34",
-  "sound": "DgpXZzapQWT",
+  "sound": "fs-827561",
   "dur": 8,
   "top": 470,
   "text": "they'll call it luck.\nlet them.",
-  "ref": "new line"
+  "ref": "new line",
+  "sound_start": 5,
+  "sound_source": "Freesound 827561 'Dark Trailer Impact Sound Effect' by AudioPapkin, CC0"
  },
  {
   "n": 9,
   "slug": "nobody-is-coming",
   "photo": "80",
-  "sound": "DhAmkYcRFid",
+  "sound": "fs-619558",
   "dur": 8,
   "top": 520,
   "text": "nobody is coming to save you.\n\ngood.",
-  "ref": "new line"
+  "ref": "new line",
+  "sound_start": 17,
+  "sound_source": "Freesound 619558 'Myst Men Choir Dark Atmo Drone Thriller Mood Cinematic' by szegvari, CC0"
  },
  {
   "n": 10,
   "slug": "lock-in",
   "photo": "17",
-  "sound": "Dg_dCnfJRI-",
+  "sound": "fs-822327",
   "dur": 8,
   "top": 470,
   "text": "lock in.\nnobody cares until it works.",
   "ref": "new line",
-  "dim": 0.72
+  "dim": 0.72,
+  "sound_start": 24,
+  "sound_source": "Freesound 822327 'Epic Dark Trailer Soundscape 001' by AudioPapkin, CC0"
  }
 ]
