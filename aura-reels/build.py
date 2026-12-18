@@ -23,8 +23,12 @@ def font(name, size):
     return ImageFont.truetype(os.path.join(FONTS, name), size)
 
 
-def cover(path, focus_y=0.5, dim=0.85):
-    im = ImageOps.fit(Image.open(path).convert("RGB"), (W, H), Image.LANCZOS, centering=(0.5, focus_y))
+def cover(path, focus_y=0.5, dim=0.85, zoom=1.0, focus_x=0.5):
+    im = ImageOps.fit(Image.open(path).convert("RGB"), (int(W * zoom), int(H * zoom)), Image.LANCZOS,
+                      centering=(focus_x, focus_y))
+    if zoom != 1.0:  # punch in: crop a W x H window around the focus point
+        x = int((im.width - W) * focus_x); y = int((im.height - H) * focus_y)
+        im = im.crop((x, y, x + W, y + H))
     return ImageEnhance.Brightness(im).enhance(dim)
 
 
@@ -49,7 +53,7 @@ def shadow_text(base, lines, fnt, top, line_h, align_center=W // 2):
 
 def ups_downs_card(base):
     """Own redraw of the white 'ups & downs / will open doors' card (no third-party art)."""
-    cx, cy, cw, ch = 60, 430, 380, 470
+    cx, cy, cw, ch = 60, 290, 380, 470
     card = Image.new("RGBA", (cw, ch), (250, 250, 252, 255))
     d = ImageDraw.Draw(card)
     f = font("inter-latin-600-normal.ttf", 24)
@@ -81,7 +85,8 @@ def ups_downs_card(base):
 
 
 for v in videos:
-    bg = cover(os.path.join(WORK, "jpg", f"{v['photo']}.jpg"), v.get("focus_y", 0.5), v.get("dim", 0.85))
+    bg = cover(os.path.join(WORK, "jpg", f"{v['photo']}.jpg"), v.get("focus_y", 0.5), v.get("dim", 0.85),
+               v.get("zoom", 1.0), v.get("focus_x", 0.5))
     if v.get("card"):
         frame = ups_downs_card(bg)
     else:

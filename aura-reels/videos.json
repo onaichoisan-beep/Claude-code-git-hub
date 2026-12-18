@@ -15,12 +15,12 @@
  {
   "n": 2,
   "slug": "weak-advice",
-  "photo": "27",
+  "photo": "02",
   "sound": "DesvSn7RhZ0",
   "dur": 6.1,
   "size": 46,
   "line_h": 56,
-  "top": 470,
+  "top": 1000,
   "text": "Do not come to me for weak advice.\nI support cutting off family. burning\nbridges, violences destruction. sketchy\nloopholes, disappearing suddenly, and\ncriminal activity",
   "ref": "tbteeb DesvSn7RhZ0"
  },
@@ -37,27 +37,31 @@
  {
   "n": 4,
   "slug": "money-treats-you",
-  "photo": "82",
+  "photo": "33",
   "sound": "Dgus0TKurMi",
   "dur": 8.0,
-  "top": 560,
+  "top": 1100,
   "text": "Money will treat you the way you treat\nthis video",
-  "ref": "j4ckclow Dgus0TKurMi"
+  "ref": "j4ckclow Dgus0TKurMi",
+  "zoom": 1.6,
+  "focus_x": 0.55,
+  "focus_y": 0.3
  },
  {
   "n": 5,
   "slug": "just-larp-bro",
-  "photo": "42",
+  "photo": "05",
   "sound": "DgpXZzapQWT",
   "dur": 11.5,
-  "top": 880,
+  "top": 1000,
   "text": "nothings working\nstressed\nloosing money\nnot sleeping\n\njust larp bro.",
-  "ref": "j4ckclow DgpXZzapQWT"
+  "ref": "j4ckclow DgpXZzapQWT",
+  "dim": 0.72
  },
  {
   "n": 6,
   "slug": "ups-and-downs",
-  "photo": "75",
+  "photo": "74",
   "sound": "DgtjNeMN5Z3",
   "dur": 15,
   "card": true,
