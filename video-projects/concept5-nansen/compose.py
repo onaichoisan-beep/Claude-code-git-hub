@@ -34,8 +34,9 @@ inp=['-i',cfg['head'],'-f','concat','-safe','0','-i',d0+'/list.txt']
 fc=f"color=black:s={W}x{H}:r=30:d={T}[bg];[0:v]crop=1080:720:0:{cfg.get('crop_y',440)},setpts=PTS-STARTPTS[band];[bg][band]overlay=0:600:shortest=1[v0]"
 k=0
 for j,(a,b,f) in enumerate(cfg['pips']):
+    a=round(a*30)/30; b=round(b*30)/30
     inp+=['-i',f]; n=j+2
-    fc+=f";[{n}:v]trim=duration={b-a:.4f},tpad=stop_mode=clone:stop_duration=1,trim=duration={b-a:.4f},scale=540:360,setpts=PTS-STARTPTS+{a}/TB[p{j}];[v{k}][p{j}]overlay=270:240:eof_action=pass:enable='between(t,{a},{b-0.001})'[v{k+1}]"; k+=1
+    fc+=f";[{n}:v]trim=duration={b-a+0.05:.4f},tpad=stop_mode=clone:stop_duration=1,trim=duration={b-a+0.05:.4f},scale=540:360,setpts=PTS-STARTPTS+{a-0.01:.4f}/TB[p{j}];[v{k}][p{j}]overlay=270:240:eof_action=pass:enable='between(t,{a-0.016:.4f},{b-0.017:.4f})'[v{k+1}]"; k+=1
 fc+=f";[1:v]fps=30,format=rgba,setpts=PTS-STARTPTS[tx];[v{k}][tx]overlay=0:0:format=auto,format=yuv420p[vout]"
 cmd=['ffmpeg','-nostdin','-v','error','-y']+inp+['-filter_complex',fc,'-map','[vout]','-map','0:a','-t',str(T),'-r','30','-c:v','libx264','-crf','18','-preset','medium','-profile:v','high','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','192k','-movflags','+faststart',out]
 subprocess.run(cmd,check=True)
