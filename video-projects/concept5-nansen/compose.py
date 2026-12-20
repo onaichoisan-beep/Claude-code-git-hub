@@ -1,21 +1,21 @@
 import json,subprocess,sys,os
 from PIL import Image,ImageDraw,ImageFont
 cfg=json.load(open(sys.argv[1])); out=sys.argv[2]; W,H=1080,1920
-F=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Medium.otf',cfg.get('cap_px',38))
-FT=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Medium.otf',cfg.get('title_px',50))
+FONT=cfg.get('font','/usr/share/fonts/opentype/inter/Inter-Medium.otf')
+F=ImageFont.truetype(FONT,cfg.get('cap_px',38))
+FT=ImageFont.truetype(FONT,cfg.get('title_px',50))
 EMO=ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf',109)
 def emoji(ch,h):
     im=Image.new('RGBA',(160,160));ImageDraw.Draw(im).text((0,0),ch,font=EMO,embedded_color=True)
     im=im.crop(im.getbbox()); return im.resize((round(im.width*h/im.height),h),Image.LANCZOS)
-def text_line(d,canvas,s,font,cy):
-    # supports trailing ‼️
+def text_line(d,canvas,s,font,base):
     emo='‼️' in s; s2=s.replace('‼️','').rstrip()
     bb=d.textbbox((0,0),s2,font=font,anchor='ls'); w=bb[2]-bb[0]
-    e=emoji('‼',round(font.size*0.78)) if emo else None
-    tw=w+(e.width+6 if e else 0); x=(W-tw)/2
-    asc=font.getmetrics()[0]; base=cy+round(font.size*0.36)
+    e=(Image.open(cfg['emoji_png']).convert('RGBA') if cfg.get('emoji_png') else emoji('‼',cfg.get('emoji_h',36))) if emo else None
+    gap=cfg.get('emoji_gap',13.5)
+    tw=w+(e.width+gap if e else 0); x=(W-tw)/2-bb[0]
     d.text((x,base),s2,font=font,fill='white',anchor='ls')
-    if e: canvas.alpha_composite(e,(round(x+w+6),base-e.height+2))
+    if e: canvas.alpha_composite(e,(round(x+bb[2]+gap),round(base+cfg.get("emoji_dy",1.5)-e.height)))
 caps=cfg['captions']; T=cfg['duration']; titles=cfg.get('titles',[])
 cuts=sorted(set([0,T]+[c[0] for c in caps]+[t[0] for t in titles]+[t[1] for t in titles]))
 cuts=[round(c*30)/30 for c in cuts if c<=T]; cuts=sorted(set(cuts))
@@ -24,9 +24,9 @@ lst=open(d0+'/list.txt','w'); last=None
 for i in range(len(cuts)-1):
     t=(cuts[i]+cuts[i+1])/2; im=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(im)
     cap=[c for c in caps if c[0]<=t+1e-6]; cap=cap[-1][1] if cap else None
-    if cap and t>=caps[0][0]: text_line(d,im,cap,F,cfg.get('cap_y',1390))
+    if cap and t>=caps[0][0]: text_line(d,im,cap,F,cfg.get('cap_base',1405.5))
     for a,b,s in titles:
-        if a<=t<b: text_line(d,im,s,FT,cfg.get('title_y',485))
+        if a<=t<b: text_line(d,im,s,FT,cfg.get('title_base',498))
     p=f'{d0}/f{i:03d}.png'; im.save(p); lst.write(f"file '{p}'\nduration {cuts[i+1]-cuts[i]:.6f}\n"); last=p
 lst.write(f"file '{last}'\n"); lst.close()
 # filter graph
