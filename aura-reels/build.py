@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the 10 aura text reels: one photo background + static on-screen text + reference sound.
 
-usage: python3 build.py <work_dir>
+usage: python3 build.py <work_dir> [list.json]   (default list: videos.json)
   <work_dir>/jpg/NN.jpg       photos (numbered as in photos.json order)
   <work_dir>/audio/<id>.mp3   sounds pulled from the reference reels
   <work_dir>/fonts/*.ttf
@@ -16,7 +16,7 @@ WORK = sys.argv[1]
 OUT = os.path.join(WORK, "out")
 os.makedirs(os.path.join(OUT, "frames"), exist_ok=True)
 FONTS = os.path.join(WORK, "fonts")
-videos = json.load(open(os.path.join(HERE, "videos.json")))
+videos = json.load(open(os.path.join(HERE, sys.argv[2] if len(sys.argv) > 2 else "videos.json")))
 
 
 def font(name, size):
