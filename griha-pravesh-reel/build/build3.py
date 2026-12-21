@@ -88,7 +88,7 @@ def render(i):
     tail = f"{zoompan(z0, z1, cx, cy, n)},{GRADE},format=yuv420p"
     enc = ['-frames:v', str(n), '-an', '-c:v', 'libx264', '-crf', '14', '-preset', 'medium',
            '-pix_fmt', 'yuv420p', '-r', str(FPS), out]
-    if src.endswith('.jpg'):
+    if src.endswith('.jpg'):  # photo
         cmd = ['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-framerate', str(FPS),
                '-i', os.path.join(RAW, src), '-vf', f"{cover},{tail}"] + enc
     elif src.startswith('h:'):
