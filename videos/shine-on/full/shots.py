@@ -1,3 +1,4 @@
+import bpy
 import sys; from sets import *
 # --- shot functions: f(S, t, d) ---
 def face(c,x=0,y=0,z=0): c['head'].rotation_euler=(R(x),R(y),R(z))
@@ -35,6 +36,8 @@ def s11(S,t,d):  # stranger crosses behind them and sits
     v=max(0,t-2.05); ss['root'].location.z=.05+.42*max(0,1-v/.2)-.03*math.exp(-6*max(0,v-.2))*math.sin(max(0,v-.2)*22); face(ss,8,0,0)
     aim(S['cam'],lerp((.1,-4.2,3.3),(.02,-3.8,3.1),t/d),(-.12,.6,1.12),(-.8,1.3,1.4))
 def s12(S,t,d):  # no hair, no eyebrows
+    for o in bpy.data.objects:  # camera starts inside the desk lamp: keep its light, hide it from view
+        if o.type=='MESH' and abs(o.matrix_world.translation.x+1.12)<.02 and abs(o.matrix_world.translation.y+.5)<.02: o.visible_camera=False
     seated(S); ss=S['ss']; face(ss,7-5*ease((t-.7)/1.2),0,-4); blink(ss,1.05<t<1.2)
     aim(S['cam'],lerp((-1.2,-.5,1.55),(-1.34,-.1,1.5),t/d),(-1.5,2.2,1.32),(-1.5,1.9,1.45))
 def s13(S,t,d):  # who is he?
