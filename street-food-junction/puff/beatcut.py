@@ -261,84 +261,87 @@ def at(clip, src, nth=0):
     a_, b_, dur_ = src_range(i)
     return tl[i][0] + (src - a_) * dur_ / (b_ - a_) if b_ > a_ else tl[i][0]
 def CAP_LIST():
-    return [  # (start, end, y as fraction of H, [[(word, style), ...] per line])
-     (0.05, at("IMG_1482", 4.76), 0.20, [[("Had", "w"), ("EVERY", "red")], [("puff in London?", "w")]]),
-     (at("IMG_1482", 4.79), tl[1][1] - 0.05, 0.64, [[("Not", "w"), ("THIS", "yel"), ("one", "w"), ("\U0001F440", "emo")]]),
-     (tl[2][0] + 0.15, tl[2][1] - 0.05, 0.42, [[("Masala", "yel")], [("filling", "w")]]),
-     (tl[7][0] + 0.10, tl[8][0] - 0.05, 0.40, [[("Hand", "w")], [("folded", "org")]]),
-     (at("IMG_1489", 2.00), at("IMG_1489", 2.68), 0.62, [[("Ek minute!", "w")]]),
-     (at("IMG_1489", 2.70), tl[9][1] - 0.05, 0.62, [[("Pehla", "w"), ("stuffing", "yel")]]),
-     (tl[11][0] + 0.05, tl[11][1] - 0.05, 0.40, [[("Paneer", "yel")]]),
-     (tl[12][0] + 0.10, tl[12][1] - 0.05, 0.40, [[("Makhani", "red")], [("tadka", "w")]]),
-     (at("IMG_1502", 4.56), at("IMG_1502", 5.32), 0.56, [[("Bolo kai?", "w")]]),
-     (at("IMG_1502", 5.36), tl[16][1] - 0.05, 0.56, [[("Street Food", "w")], [("Junction!", "org")]]),
-     (tl[19][0] + 0.05, tl[19][1] + 0.35, 0.36, [[("Ahhh", "cyan")]]),
-     (tl[23][0] + 0.15, tl[23][1] - 0.05, 0.36, [[("Paneer Makhani", "w")], [("Puff", "org")]]),
+    # (start, end, centre y as fraction of H, [(line, colour), ...]) - big 2-line titles like the reference:
+    # yellow line + white line, ~85 % of the frame wide; on people the person stands IN FRONT of the text.
+    return [
+     (0.05, at("IMG_1482", 4.76), 0.40, [("Had every puff", "yel"), ("in London?", "w")]),
+     (at("IMG_1482", 4.79), tl[1][1] - 0.05, 0.20, [("Not this", "yel"), ("one \U0001F440", "w")]),
+     (tl[2][0] + 0.15, tl[2][1] - 0.05, 0.42, [("Masala", "yel"), ("filling", "w")]),
+     (tl[7][0] + 0.10, tl[8][0] - 0.05, 0.40, [("Hand", "yel"), ("folded", "w")]),
+     (at("IMG_1489", 2.00), at("IMG_1489", 2.66), 0.135, [("Ek minute!", "yel")]),
+     (at("IMG_1489", 2.70), tl[9][1] - 0.05, 0.135, [("Pehla stuffing", "w")]),
+     (tl[11][0] + 0.05, tl[11][1] - 0.05, 0.40, [("Paneer", "yel")]),
+     (tl[12][0] + 0.10, tl[12][1] - 0.05, 0.40, [("Makhani", "yel"), ("tadka", "w")]),
+     (at("IMG_1502", 4.56), at("IMG_1502", 5.32), 0.19, [("Bolo kai?", "yel")]),
+     (at("IMG_1502", 5.36), tl[16][1] - 0.05, 0.19, [("Street Food", "yel"), ("Junction!", "w")], "front"),   # brand name: always fully readable
+     (tl[19][0] + 0.05, tl[19][1] + 0.35, 0.40, [("Ahhh", "yel")]),
+     (tl[23][0] + 0.15, tl[23][1] - 0.05, 0.36, [("Paneer Makhani", "yel"), ("Puff", "w")]),
     ]
+CAP_COL = {"yel": (255, 214, 10), "w": (255, 255, 255)}
 _cap_img = {}
-def _cap_word(txt, st):
-    key = (txt, st)
+def _cap_line(txt, col):
+    """one title line as RGBA: heavy rounded sans, soft shadow, sized to ~85 % of the frame width (capped in height)."""
+    key = (txt, col)
     if key in _cap_img: return _cap_img[key]
-    from PIL import Image, ImageDraw, ImageFont
-    if st == "emo":
-        f = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
-        im = Image.new("RGBA", (140, 140), (0, 0, 0, 0)); ImageDraw.Draw(im).text((8, 8), txt, font=f, embedded_color=True)
-        im = im.crop(im.getbbox()); h = int(0.062 * H)
-        arr = np.array(im.resize((int(im.width * h / im.height), h), Image.LANCZOS)); _cap_img[key] = arr; return arr
-    big = st != "w"
-    f = ImageFont.truetype(MONT, int((0.085 if big else 0.066) * H))
-    sw = 14 if big else 0
-    d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    x0, y0, x1, y1 = d0.textbbox((0, 0), txt, font=f, stroke_width=sw + 4)
-    pad = 30; im = Image.new("RGBA", (x1 - x0 + 2 * pad, y1 - y0 + 2 * pad), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    ox, oy = pad - x0, pad - y0
-    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
-    ds.text((ox + 5, oy + 9), txt, font=f, fill=(0, 0, 0, 170), stroke_width=sw + 3, stroke_fill=(0, 0, 0, 170))
-    from PIL import ImageFilter
-    im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(6))); d = ImageDraw.Draw(im)
-    if big:
-        d.text((ox, oy), txt, font=f, fill=STK[st] + (255,), stroke_width=sw, stroke_fill=(255, 255, 255, 255))
-        im = im.rotate(-5 if hash(txt) % 2 else 5, resample=Image.BICUBIC, expand=True)
-    else:
-        d.text((ox, oy), txt, font=f, fill=(255, 255, 255, 255), stroke_width=2, stroke_fill=(30, 30, 30, 255))
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    emo = None
+    if "\U0001F440" in txt:
+        txt = txt.replace("\U0001F440", "").strip(); emo = "\U0001F440"
+    size = int(0.115 * H)
+    while True:
+        f = ImageFont.truetype(MONT, size)
+        x0, y0, x1, y1 = ImageDraw.Draw(Image.new("RGBA", (1, 1))).textbbox((0, 0), txt, font=f)
+        tw = (x1 - x0) + (int(1.0 * (y1 - y0)) if emo else 0)
+        if tw <= 0.86 * W or size < 40: break
+        size -= 4
+    pad = 40; th = y1 - y0
+    im = Image.new("RGBA", (tw + 2 * pad, th + 2 * pad), (0, 0, 0, 0))
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).text((pad - x0 + 6, pad - y0 + 10), txt, font=f, fill=(0, 0, 0, 150))
+    im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(9)))
+    ImageDraw.Draw(im).text((pad - x0, pad - y0), txt, font=f, fill=CAP_COL[col] + (255,))
+    if emo:
+        fe = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
+        e = Image.new("RGBA", (140, 140), (0, 0, 0, 0)); ImageDraw.Draw(e).text((8, 8), emo, font=fe, embedded_color=True)
+        e = e.crop(e.getbbox()); e = e.resize((int(th * 0.95 * e.width / e.height), int(th * 0.95)), Image.LANCZOS)
+        im.alpha_composite(e, (pad + (x1 - x0) + int(0.12 * th), pad + int(0.05 * th)))
     arr = np.array(im); _cap_img[key] = arr; return arr
+def _shot_at(tt):
+    for i, (a_, b_) in enumerate(tl):
+        if a_ <= tt < b_: return i
+    return len(tl) - 1
 _caps = None
 def captions(fr, tt):
     global _caps
     if _caps is None: _caps = CAP_LIST()
-    out = None
-    for c0, c1, yf, lines in _caps:
+    out = None; behind = False
+    for cap in _caps:
+        c0, c1, yf, lines = cap[:4]
         if not (c0 <= tt <= c1 + 0.12): continue
         if out is None: out = fr.astype(np.float32)
-        k = 0; y = yf * H; rows = []
-        for ln in lines:
-            ims = [_cap_word(w, st) for w, st in ln]
-            rows.append((ims, ln)); 
-        heights = [max(i.shape[0] for i in ims) * 0.80 for ims, _ in rows]
-        y = yf * H - sum(heights) / 2
-        for (ims, ln), hh_ in zip(rows, heights):
-            gap = -0.01 * W
-            tw = sum(i.shape[1] for i in ims) + gap * (len(ims) - 1)
-            sc_fit = min(1.0, 0.9 * W / tw); x = W / 2 - tw * sc_fit / 2
-            for im, (w, st) in zip(ims, ln):
-                t_in = c0 + k * 0.12; k += 1
-                p = (tt - t_in) / 0.18
-                if p <= 0: x += (im.shape[1] + gap) * sc_fit; continue
-                bounce = 1.0 + 0.30 * np.exp(-5 * p) * np.cos(8 * p) if p < 2 else 1.0
-                sc = sc_fit * bounce * min(1.0, 0.4 + 0.6 * p)
-                q = (tt - c1) / 0.12                       # pop out: quick shrink + fade
-                alpha = min(1.0, p * 2)
-                if q > 0: sc *= 1 - 0.4 * min(q, 1); alpha *= max(0.0, 1 - q)
-                cx, cy = x + im.shape[1] * sc_fit / 2, y + hh_ / 2
-                hh2, ww2 = max(2, int(im.shape[0] * sc)), max(2, int(im.shape[1] * sc))
-                w_ = cv2.resize(im, (ww2, hh2), interpolation=cv2.INTER_AREA if sc < 1 else cv2.INTER_LINEAR).astype(np.float32)
-                x0, y0 = int(cx - ww2 / 2), int(cy - hh2 / 2)
-                xa, ya, xb, yb = max(x0, 0), max(y0, 0), min(x0 + ww2, W), min(y0 + hh2, H)
-                if xb > xa and yb > ya:
-                    sub = w_[ya - y0:yb - y0, xa - x0:xb - x0]; al = sub[..., 3:4] / 255 * alpha
-                    out[ya:yb, xa:xb] = out[ya:yb, xa:xb] * (1 - al) + sub[..., [2, 1, 0]] * al
-                x += (im.shape[1] + gap) * sc_fit
-            y += hh_
+        behind = behind or len(cap) < 5
+        ims = [_cap_line(t_, c_) for t_, c_ in lines]
+        step = [im.shape[0] - 80 for im in ims]                       # line height without the padding
+        y = yf * H - (sum(step) * 0.92) / 2
+        for k, im in enumerate(ims):
+            p = (tt - (c0 + k * 0.10)) / 0.20
+            if p <= 0: y += step[k] * 0.92; continue
+            sc = (1.0 + 0.22 * np.exp(-5 * p) * np.cos(8 * p) if p < 2 else 1.0) * min(1.0, 0.5 + 0.5 * p)
+            alpha = min(1.0, p * 2.5)
+            q = (tt - c1) / 0.12
+            if q > 0: sc *= 1 - 0.3 * min(q, 1); alpha *= max(0.0, 1 - q)
+            cx, cy = W / 2, y + step[k] / 2
+            hh2, ww2 = max(2, int(im.shape[0] * sc)), max(2, int(im.shape[1] * sc))
+            w_ = cv2.resize(im, (ww2, hh2), interpolation=cv2.INTER_AREA if sc < 1 else cv2.INTER_LINEAR).astype(np.float32)
+            x0, y0 = int(cx - ww2 / 2), int(cy - hh2 / 2)
+            xa, ya, xb, yb = max(x0, 0), max(y0, 0), min(x0 + ww2, W), min(y0 + hh2, H)
+            if xb > xa and yb > ya:
+                sub = w_[ya - y0:yb - y0, xa - x0:xb - x0]; al = sub[..., 3:4] / 255 * alpha
+                out[ya:yb, xa:xb] = out[ya:yb, xa:xb] * (1 - al) + sub[..., [2, 1, 0]] * al
+            y += step[k] * 0.92
+        if behind and SHOTS[_shot_at(tt)][3] == "person":          # person stands in front of the title
+            m = person_matte(fr)
+            out = out * (1 - m) + fr.astype(np.float32) * m
     return fr if out is None else out.astype(np.uint8)
 
 def transform(img, z, c, face):
@@ -506,7 +509,7 @@ def film_burn(fr, tt):
     return fr
 
 # ---------------- video ----------------
-name = "SFJ_puff_beatcut_v4" + ("" if NOECHO else "_echo") + ("_nomusic" if NOMUSIC else "")
+name = "SFJ_puff_beatcut_v5" + ("" if NOECHO else "_echo") + ("_nomusic" if NOMUSIC else "")
 vtmp = os.path.join(OUT, "tmp_" + name + "_video.mp4")
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", vtmp], stdin=subprocess.PIPE)
