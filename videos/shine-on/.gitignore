@@ -1,9 +1,11 @@
 film/fr*/
+full/fr*/
+full/still/
 film/*.png
-film/*.jpg
-film/*.mp4
-film/*.log
-vo/*.wav
-vo/*.mp3
+*.jpg
+*.mp4
+*.log
+*.wav
+*.mp3
 fonts/
 __pycache__/
