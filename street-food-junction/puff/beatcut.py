@@ -267,15 +267,11 @@ def CAP_LIST():
      (0.05, at("IMG_1482", 4.76), 0.40, [("Had every puff", "yel"), ("in London?", "w")]),
      (at("IMG_1482", 4.79), tl[1][1] - 0.05, 0.20, [("Not this", "yel"), ("one \U0001F440", "w")]),
      (tl[2][0] + 0.15, tl[2][1] - 0.05, 0.42, [("Masala", "yel"), ("filling", "w")]),
-     (tl[7][0] + 0.10, tl[8][0] - 0.05, 0.40, [("Hand", "yel"), ("folded", "w")]),
      (at("IMG_1489", 2.00), at("IMG_1489", 2.66), 0.135, [("Ek minute!", "yel")]),
      (at("IMG_1489", 2.70), tl[9][1] - 0.05, 0.135, [("Pehla stuffing", "w")]),
-     (tl[11][0] + 0.05, tl[11][1] - 0.05, 0.40, [("Paneer", "yel")]),
-     (tl[12][0] + 0.10, tl[12][1] - 0.05, 0.40, [("Makhani", "yel"), ("tadka", "w")]),
      (at("IMG_1502", 4.56), at("IMG_1502", 5.32), 0.19, [("Bolo kai?", "yel")]),
-     (at("IMG_1502", 5.36), tl[16][1] - 0.05, 0.19, [("Street Food", "yel"), ("Junction!", "w")], "front"),   # brand name: always fully readable
+     (at("IMG_1502", 5.36), at("IMG_1502", 7.30), 0.125, [("Street Food", "yel"), ("Junction!", "w")]),   # behind him, sits just above his head so only the middle-bottom tucks behind
      (tl[19][0] + 0.05, tl[19][1] + 0.35, 0.40, [("Ahhh", "yel")]),
-     (tl[23][0] + 0.15, tl[23][1] - 0.05, 0.36, [("Paneer Makhani", "yel"), ("Puff", "w")]),
     ]
 CAP_COL = {"yel": (255, 214, 10), "w": (255, 255, 255)}
 _cap_img = {}
@@ -287,7 +283,7 @@ def _cap_line(txt, col):
     emo = None
     if "\U0001F440" in txt:
         txt = txt.replace("\U0001F440", "").strip(); emo = "\U0001F440"
-    size = int(0.115 * H)
+    size = int((0.085 if txt in ("Street Food", "Junction!") else 0.115) * H)
     while True:
         f = ImageFont.truetype(MONT, size)
         x0, y0, x1, y1 = ImageDraw.Draw(Image.new("RGBA", (1, 1))).textbbox((0, 0), txt, font=f)
@@ -509,7 +505,7 @@ def film_burn(fr, tt):
     return fr
 
 # ---------------- video ----------------
-name = "SFJ_puff_beatcut_v5" + ("" if NOECHO else "_echo") + ("_nomusic" if NOMUSIC else "")
+name = "SFJ_puff_beatcut_v6" + ("" if NOECHO else "_echo") + ("_nomusic" if NOMUSIC else "")
 vtmp = os.path.join(OUT, "tmp_" + name + "_video.mp4")
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", vtmp], stdin=subprocess.PIPE)
