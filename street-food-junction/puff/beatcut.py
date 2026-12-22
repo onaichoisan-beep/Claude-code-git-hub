@@ -33,41 +33,50 @@ k1 = int(np.argmin(abs(half - 32.067)))   # first cut (hook shot -> her) lands o
 i0 = k1 + HOOK_H
 PRE = half[k1] - SONG_START               # hook shot length (~3.09 s) = VO line + small lead-in
 OFFSET = SONG_START
-def T(k):                                 # timeline time of beat k (k=0 -> end of hook = first cut)
-    return half[i0 - HOOK_H + k] - OFFSET
+def T(k):                                 # timeline time of beat k (k=0 -> end of hook = first cut); k may be x.5 (half-beat cut)
+    j = i0 - HOOK_H + k; j0 = int(np.floor(j)); f = j - j0
+    return half[j0] + f * (half[j0 + 1] - half[j0]) - OFFSET
 D = T(HOOK_H)
 
 # ---------------- edit ----------------
 # (clip, h, src_in, kind, audio) ; sync shots play 1x, others are speed-fitted to src_out
 # kind: person | food | walk | still ; audio: amb | mute | (sync handled by LINES)
-SHOTS = [   # lengths in BEATS (~0.766 s); the first shot is cut to the end of the VO line (PRE s)
- ("IMG_1505", 0, (1.60,3.15), "food","mute"),     # HOOK: payoff first - slow-mo push-in on the paneer, VO 'London ma puff to...' + headline
- ("IMG_1482", 3, (4.76,None), "person","mute"),   # '...pan paneer makhani puff khadho che kyare?' + 'Not THIS one' 
- # ---- DROP ----
- ("IMG_1467", 2, (0.20,1.75), "food","amb"),      # filling sizzling (v3: 2 beats, real speed)
- ("IMG_1477", 2, (3.50,5.30), "food","mute"),     # glove places filling (landscape, cropped)
- ("IMG_1479", 1, (0.60,2.10), "food","mute"),     # rows of filled squares
- ("IMG_1480", 1, (0.00,1.50), "food","mute"),     # rows, tracking
- ("IMG_1483", 1, (0.20,1.75), "food","mute"),     # folding - close
- ("IMG_1484", 2, (0.00,0.00), "food","mute"),     # SPEED RAMP: fast fold -> slow-mo press
- ("IMG_1485", 2, (0.50,4.45), "food","mute"),     # finished triangles
- ("IMG_1489", 3, (1.95,None), "person","mute"),   # 'Ek minute, pehla stuffing to joi lyo' + onion in  [whip in]
- ("IMG_1493", 2, (0.00,0.00), "food","amb"),      # SPEED RAMP: capsicum tipped in from the box (after her line)
- ("IMG_1494", 1, (0.20,1.70), "food","amb"),      # paneer + capsicum
- ("IMG_1495", 2, (0.70,2.90), "food","amb"),      # makhani sauce in
- ("IMG_1496", 2, (0.00,0.00), "food","amb"),      # SPEED RAMP: toss
- ("IMG_1497", 1, (0.00,1.03), "food","amb"),      # done, wok on the flame
- ("IMG_1498", 1, (0.00,1.23), "food","amb"),      # garnish
+SHOTS = [   # v7 fast pacing: lengths in BEATS (~0.766 s, x.5 = cut on the half-beat); first shot = VO length (PRE s)
+ ("IMG_1505", 0, (1.60,3.15), "food","mute"),     # HOOK: payoff first - slow-mo push-in on the paneer, VO 'London ma puff to...'
+ ("IMG_1482", 3, (4.76,None), "person","mute"),   # '...pan paneer makhani puff khadho che kyare?'
+ # ---- making ----
+ ("IMG_1467", 1, (0.20,1.20), "food","amb"),      # filling sizzling
+ ("IMG_1477", 1, (3.80,5.00), "food","mute"),     # glove places filling (landscape, cropped)
+ ("IMG_1478", 1, (4.20,5.40), "food","mute"),     # NEW: filling placed, top-down (zoom-through in)
+ ("IMG_1479", 0.5, (0.60,1.20), "food","mute"),   # rows of filled squares
+ ("IMG_1480", 0.5, (0.00,0.70), "food","mute"),   # rows, tracking (stabilised)
+ ("IMG_1483", 1, (0.20,1.45), "food","mute"),     # folding close (stabilised)
+ ("IMG_1484", 1.5, (0.00,0.00), "food","mute"),   # SPEED RAMP: fast fold -> slow-mo press
+ ("IMG_1485", 1, (0.50,2.00), "food","mute"),     # finished triangles
+ # ---- stuffing ----
+ ("IMG_1489", 3, (1.95,None), "person","mute"),   # 'Ek minute, pehla stuffing to joi lyo' + onion in  [film burn in]
+ ("IMG_1493", 1.5, (0.00,0.00), "food","amb"),    # SPEED RAMP: capsicum tipped in
+ ("IMG_1494", 1, (0.20,1.40), "food","amb"),      # paneer + capsicum
+ ("IMG_1495", 1, (0.70,2.20), "food","amb"),      # makhani sauce in (stabilised, zoom-through in)
+ ("IMG_1496", 1.5, (0.00,0.00), "food","amb"),    # SPEED RAMP: toss (stabilised)
+ ("IMG_1497", 0.5, (0.00,0.60), "food","amb"),    # done, wok on the flame
+ ("IMG_1498", 1, (0.00,1.10), "food","amb"),      # garnish
+ # ---- host ----
  ("IMG_1502", 8, (2.05,None), "person","mute"),   # host closing line  [whip in]
- ("IMG_1502", 2, (8.18,9.46), "food","mute"),     # ...he loads the puff - v3: ends as he holds it up (client frame), gentle 0.84x
- ("IMG_1503", 1, (0.00,1.05), "food","amb"),      # stuffed puff close - v3: ends before the motion blur
- ("IMG_1504", 1, (1.05,1.55), "food","mute"),     # MATCH CUT: puff in hand -> plate - v3: slow-mo 0.65x, ends before it goes soft
- ("IMG_1507", 2, (0.45,1.78), "food","mute"),     # pull-out reveal (v3: 2 beats, ~0.87x)
- ("IMG_1505", 2, (0.00,1.55), "food","mute"),     # push-in (wide part; the close slow-mo part opens the reel)
- ("IMG_1506", 1, (0.20,1.70), "food","mute"),     # push-in
- ("IMG_1508", 3, (2.15,3.57), "food","mute"),     # pull-out to the full plate - v3: slow-mo 0.62x hero ending
- ("END",      3, (0,0),       "end","mute"),      # SFJ logo end card
+ ("IMG_1502", 2, (8.18,9.46), "food","mute"),     # he loads the puff, ends as he holds it up (client frame)
+ # ---- plating ----  (1503 dropped: shake comes from the puff moving in his hand, can't be stabilised)
+ ("IMG_1504", 1, (1.05,1.55), "food","mute"),     # plate close, slow-mo (stabilised)
+ ("IMG_1507", 1, (0.60,1.50), "food","mute"),     # pull-out reveal (stabilised)
+ ("IMG_1505", 1, (0.30,1.40), "food","mute"),     # push-in (stabilised, zoom-through in)
+ ("IMG_1506", 1, (0.20,1.30), "food","mute"),     # push-in (stabilised)
+ ("IMG_1508", 2, (2.15,3.57), "food","mute"),     # pull-out to the full plate (stabilised)
+ ("END",      2.5, (0,0),     "end","mute"),      # SFJ logo end card
 ]
+STAB = {c: os.path.join(HERE, "..", "media", "stab", f"{c}.mp4") for c in
+        ["IMG_1480", "IMG_1495", "IMG_1496", "IMG_1504", "IMG_1505", "IMG_1506", "IMG_1507", "IMG_1508"]}
+STAB["IMG_1483"] = os.path.join(HERE, "..", "media", "stab", "IMG_1483b.mp4")   # stabilised + already tone-mapped to SDR
+def vsrc(clip):  # (path, tone-map filter) for the video of a clip
+    return (STAB[clip], "format=gbrp") if clip in STAB else (os.path.join(RAW, clip + ".MOV"), TONEMAP)
 RAMPS = {   # clip -> (beat inside the shot where the speed changes, source time at that beat, speed before, speed after)
  "IMG_1484": (1, 2.40, 2.2, 0.6),   # 60 fps: fast fold -> slow-mo
  "IMG_1493": (1, 6.00, 2.0, 1.0),   # 30 fps: fast -> real time as the capsicum drops
@@ -141,7 +150,22 @@ def zoom_at(idx, tloc, dur, src_t):
     if clip in FRAMING:      # static crop that lines up a match cut
         z, x0, y0 = FRAMING[clip]
         return z, (x0 + 0.5 / z, y0 + 0.5 / z), False
+    if SHOTS[idx][3] == "food":
+        return food_zoom(idx, tloc, dur), None, False
     return 1.0, None, False
+
+def food_zoom(idx, tloc, dur):
+    """v7 energy: every food shot either pushes in or pulls out (alternating), fast at the cut then easing out,
+    plus a soft swell on every beat inside the shot. All continuous - never reads as a hard punch-in."""
+    if idx == 0: return 1.0 + 0.06 * eio(tloc / dur)                # hook already a slow-mo push-in
+    p = 1 - (1 - min(tloc / max(dur, 0.3), 1.0)) ** 3                 # ease-out over the shot
+    zin = (idx % 2 == 0)
+    z = (1.0 + 0.14 * p) if zin else (1.14 - 0.14 * p)
+    t0 = tl[idx][0]
+    for b in beats_in(t0 - 0.02, t0 + dur + 0.02):
+        x = tloc - (b - t0)
+        if 0 <= x < 0.35: z += 0.035 * np.sin(np.pi * x / 0.35)       # beat swell
+    return z
 
 # ---------------- hook text behind the host ----------------
 HOOK_TEXT = [("PANEER MAKHANI", (255, 255, 255), 0.115), ("PUFF", (32, 123, 244), 0.30)]   # (text, BGR, cap height / frame width)
@@ -260,18 +284,19 @@ def at(clip, src, nth=0):
     ids = [i for i, x in enumerate(SHOTS) if x[0] == clip]; i = ids[nth]
     a_, b_, dur_ = src_range(i)
     return tl[i][0] + (src - a_) * dur_ / (b_ - a_) if b_ > a_ else tl[i][0]
+def si(clip, nth=0): return [i for i, x in enumerate(SHOTS) if x[0] == clip][nth]
 def CAP_LIST():
     # (start, end, centre y as fraction of H, [(line, colour), ...]) - big 2-line titles like the reference:
     # yellow line + white line, ~85 % of the frame wide; on people the person stands IN FRONT of the text.
     return [
      (0.05, at("IMG_1482", 4.76), 0.40, [("Had every puff", "yel"), ("in London?", "w")]),
      (at("IMG_1482", 4.79), tl[1][1] - 0.05, 0.20, [("Not this", "yel"), ("one \U0001F440", "w")]),
-     (tl[2][0] + 0.15, tl[2][1] - 0.05, 0.42, [("Masala", "yel"), ("filling", "w")]),
+     (tl[si("IMG_1467")][0] + 0.08, tl[si("IMG_1477")][1] - 0.05, 0.42, [("Masala", "yel"), ("filling", "w")]),
      (at("IMG_1489", 2.00), at("IMG_1489", 2.66), 0.135, [("Ek minute!", "yel")]),
-     (at("IMG_1489", 2.70), tl[9][1] - 0.05, 0.135, [("Pehla stuffing", "w")]),
+     (at("IMG_1489", 2.70), tl[si("IMG_1489")][1] - 0.05, 0.135, [("Pehla stuffing", "w")]),
      (at("IMG_1502", 4.56), at("IMG_1502", 5.32), 0.19, [("Bolo kai?", "yel")]),
      (at("IMG_1502", 5.36), at("IMG_1502", 7.30), 0.125, [("Street Food", "yel"), ("Junction!", "w")]),   # behind him, sits just above his head so only the middle-bottom tucks behind
-     (tl[19][0] + 0.05, tl[19][1] + 0.35, 0.40, [("Ahhh", "yel")]),
+     (tl[si("IMG_1504")][0] + 0.05, tl[si("IMG_1504")][1] + 0.30, 0.40, [("Ahhh", "yel")]),
     ]
 CAP_COL = {"yel": (255, 214, 10), "w": (255, 255, 255)}
 _cap_img = {}
@@ -356,6 +381,9 @@ TRANS = {}
 def set_trans():
     names = [s[0] for s in SHOTS]
     TRANS[names.index("IMG_1502")] = "whip"     # stuffing done -> the host
+    TRANS[names.index("IMG_1478")] = "zoomthru"
+    TRANS[names.index("IMG_1495")] = "zoomthru"
+    TRANS[names.index("IMG_1505", 1) if False else [i for i, n in enumerate(names) if n == "IMG_1505"][1]] = "zoomthru"
 set_trans()
 K = 4   # frames each side of a whip / zoom-through
 
@@ -424,11 +452,11 @@ def read_remap(clip, times, big):
     """generator: one frame per requested source time, from the native 60 fps source (real slow-mo)."""
     ww, hh = (1350, 2400) if big else (W, H)
     rate = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0",
-                           os.path.join(RAW, clip + ".MOV")], capture_output=True, text=True).stdout.strip().split("\n")[0].strip(",")
+                           vsrc(clip)[0]], capture_output=True, text=True).stdout.strip().split("\n")[0].strip(",")
     num, den = rate.split("/"); fps = float(num) / float(den)
     a = max(0.0, float(times[0]) - 0.02)
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{a:.3f}", "-t", f"{times[-1] - a + 0.1:.3f}", "-i", os.path.join(RAW, clip + ".MOV"),
-                          "-vf", f"setpts=PTS-STARTPTS,{TONEMAP},{geo(clip, ww, hh)}", "-fps_mode", "passthrough",
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{a:.3f}", "-t", f"{times[-1] - a + 0.1:.3f}", "-i", vsrc(clip)[0],
+                          "-vf", f"setpts=PTS-STARTPTS,{vsrc(clip)[1]},{geo(clip, ww, hh)}", "-fps_mode", "passthrough",
                           "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
     sz = ww * hh * 3; cur = None; ci = -1
     for t in times:
@@ -444,8 +472,8 @@ def read_frames(clip, a, b, n, big):
     """generator: n frames, speed-fitted, at 1350x2400 (headroom for zooms) or 1080x1920."""
     sp = (b - a) / (n / FPS)
     ww, hh = (1350, 2400) if big else (W, H)
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{a:.3f}", "-t", f"{b - a + 0.3:.3f}", "-i", os.path.join(RAW, clip + ".MOV"),
-           "-vf", f"setpts=(PTS-STARTPTS)/{sp:.5f},fps={FPS},{TONEMAP},{geo(clip, ww, hh)}", "-frames:v", str(n),
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{a:.3f}", "-t", f"{b - a + 0.3:.3f}", "-i", vsrc(clip)[0],
+           "-vf", f"setpts=(PTS-STARTPTS)/{sp:.5f},fps={FPS},{vsrc(clip)[1]},{geo(clip, ww, hh)}", "-frames:v", str(n),
            "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
     last = None; got = 0; sz = ww * hh * 3
     while got < n:
@@ -505,7 +533,7 @@ def film_burn(fr, tt):
     return fr
 
 # ---------------- video ----------------
-name = "SFJ_puff_beatcut_v6" + ("" if NOECHO else "_echo") + ("_nomusic" if NOMUSIC else "")
+name = "SFJ_puff_beatcut_v7" + ("" if NOECHO else "_echo") + ("_nomusic" if NOMUSIC else "")
 vtmp = os.path.join(OUT, "tmp_" + name + "_video.mp4")
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", vtmp], stdin=subprocess.PIPE)
