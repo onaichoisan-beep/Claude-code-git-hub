@@ -70,6 +70,9 @@ SHOTS = [   # v7 fast pacing: lengths in BEATS (~0.766 s, x.5 = cut on the half-
  ("IMG_1505", 1, (0.30,1.40), "food","mute"),     # push-in (stabilised, zoom-through in)
  ("IMG_1506", 1, (0.20,1.30), "food","mute"),     # push-in (stabilised)
  ("IMG_1508", 2, (2.15,3.57), "food","mute"),     # pull-out to the full plate (stabilised)
+ # ---- tasting (clip sent later by the client) ----
+ ("IMG_TASTE", 2, (2.60,4.60), "food","amb"),     # he bites into the puff (60 fps, ~1.3x, real bite sound)
+ ("IMG_TASTE2", 3, (13.20,None), "person","mute"),# 'Ek number puff bhai, ek number puff!' (IMG_TASTE2 = same file)
  ("END",      2.5, (0,0),     "end","mute"),      # SFJ logo end card
 ]
 STAB = {c: os.path.join(HERE, "..", "media", "stab", f"{c}.mp4") for c in
@@ -89,6 +92,7 @@ LINES = [   # (clip, src_in, src_out, anchor clip, speech_on, speech_off, gain_d
  ("IMG_1482", 4.76, 7.20, "IMG_1482", 4.80, 7.10, 0),
  ("IMG_1489", 1.95, 4.35, "IMG_1489", 2.00, 4.20, 0),
  ("IMG_1502", 2.05, 7.75, "IMG_1502", 2.20, 7.60, 2),   # closing line, a touch louder
+ ("IMG_TASTE2", 13.20, 15.50, "IMG_TASTE2", 13.40, 15.35, 1),   # tasting reaction
 ]
 _names = [x[0] for x in SHOTS]
 LINES = [(c, a_, b_, _names.index(an), on, off, g) for c, a_, b_, an, on, off, g in LINES]
@@ -123,7 +127,7 @@ def ease_cubic(x):
     return 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
 
 FACE_LEVELS = [1.00, 1.18, 1.05, 1.22, 1.02, 1.16, 1.06, 1.20]
-FACE_CENTRE = {"IMG_1482": (0.50, 0.38), "IMG_1489": (0.32, 0.17)}
+FACE_CENTRE = {"IMG_1482": (0.50, 0.38), "IMG_1489": (0.32, 0.17), "IMG_TASTE2": (0.52, 0.38)}
 MOVE = 0.38   # seconds per zoom move: quick enough to feel alive, slow enough to never read as a cut
 
 def face_zoom(idx, tloc, dur):
@@ -297,6 +301,7 @@ def CAP_LIST():
      (at("IMG_1502", 4.56), at("IMG_1502", 5.32), 0.19, [("Bolo kai?", "yel")]),
      (at("IMG_1502", 5.36), at("IMG_1502", 7.30), 0.125, [("Street Food", "yel"), ("Junction!", "w")]),   # behind him, sits just above his head so only the middle-bottom tucks behind
      (tl[si("IMG_1504")][0] + 0.05, tl[si("IMG_1504")][1] + 0.30, 0.40, [("Ahhh", "yel")]),
+     (at("IMG_TASTE2", 13.40), tl[si("IMG_TASTE2")][1] - 0.05, 0.27, [("Ek number", "yel"), ("puff bhai!", "w")]),
     ]
 CAP_COL = {"yel": (255, 214, 10), "w": (255, 255, 255)}
 _cap_img = {}
@@ -533,7 +538,7 @@ def film_burn(fr, tt):
     return fr
 
 # ---------------- video ----------------
-name = "SFJ_puff_beatcut_v8" + ("" if NOECHO else "_echo") + ("_nomusic" if NOMUSIC else "")
+name = "SFJ_puff_beatcut_v9" + ("" if NOECHO else "_echo") + ("_nomusic" if NOMUSIC else "")
 vtmp = os.path.join(OUT, "tmp_" + name + "_video.mp4")
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", vtmp], stdin=subprocess.PIPE)
