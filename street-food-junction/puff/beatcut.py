@@ -44,7 +44,7 @@ SHOTS = [   # lengths in BEATS (~0.766 s); the first shot is cut to the end of t
  ("IMG_1505", 0, (1.60,3.15), "food","mute"),     # HOOK: payoff first - slow-mo push-in on the paneer, VO 'London ma puff to...' + headline
  ("IMG_1482", 3, (4.76,None), "person","mute"),   # '...pan paneer makhani puff khadho che kyare?' + 'Not THIS one' 
  # ---- DROP ----
- ("IMG_1467", 1, (0.20,1.70), "food","amb"),      # filling sizzling
+ ("IMG_1467", 2, (0.20,1.75), "food","amb"),      # filling sizzling (v3: 2 beats, real speed)
  ("IMG_1477", 2, (3.50,5.30), "food","mute"),     # glove places filling (landscape, cropped)
  ("IMG_1479", 1, (0.60,2.10), "food","mute"),     # rows of filled squares
  ("IMG_1480", 1, (0.00,1.50), "food","mute"),     # rows, tracking
@@ -59,13 +59,13 @@ SHOTS = [   # lengths in BEATS (~0.766 s); the first shot is cut to the end of t
  ("IMG_1497", 1, (0.00,1.03), "food","amb"),      # done, wok on the flame
  ("IMG_1498", 1, (0.00,1.23), "food","amb"),      # garnish
  ("IMG_1502", 8, (2.05,None), "person","mute"),   # host closing line  [whip in]
- ("IMG_1502", 4, (8.18,11.60), "food","mute"),    # ...straight on: he loads the paneer into the puff
- ("IMG_1503", 2, (0.00,2.50), "food","amb"),      # stuffed puff close
- ("IMG_1504", 1, (1.85,2.55), "food","mute"),     # MATCH CUT: puff in hand -> same puff shape on the plate
- ("IMG_1507", 1, (0.45,1.78), "food","mute"),     # pull-out reveal
+ ("IMG_1502", 2, (8.18,9.46), "food","mute"),     # ...he loads the puff - v3: ends as he holds it up (client frame), gentle 0.84x
+ ("IMG_1503", 1, (0.00,1.05), "food","amb"),      # stuffed puff close - v3: ends before the motion blur
+ ("IMG_1504", 1, (1.05,1.55), "food","mute"),     # MATCH CUT: puff in hand -> plate - v3: slow-mo 0.65x, ends before it goes soft
+ ("IMG_1507", 2, (0.45,1.78), "food","mute"),     # pull-out reveal (v3: 2 beats, ~0.87x)
  ("IMG_1505", 2, (0.00,1.55), "food","mute"),     # push-in (wide part; the close slow-mo part opens the reel)
  ("IMG_1506", 1, (0.20,1.70), "food","mute"),     # push-in
- ("IMG_1508", 2, (2.15,3.57), "food","mute"),     # pull-out to the full plate
+ ("IMG_1508", 3, (2.15,3.57), "food","mute"),     # pull-out to the full plate - v3: slow-mo 0.62x hero ending
  ("END",      3, (0,0),       "end","mute"),      # SFJ logo end card
 ]
 RAMPS = {   # clip -> (beat inside the shot where the speed changes, source time at that beat, speed before, speed after)
@@ -249,6 +249,98 @@ def headline(fr, idx, tloc):
     return out.astype(np.uint8)
 HALFBEAT = float(np.median(np.diff(beats))) / 2
 
+# ---------------- v4 captions, styled like the reference reel ----------------
+# selective 1-3 word pop-ups (not full subtitles): white Montserrat Black with soft shadow, key words as tilted
+# coloured "stickers" with a thick white outline. Each pops in with a bounce, holds ~1-1.5 s, pops out.
+CAPS_ON = "--nocaps" not in sys.argv
+MONT = os.path.join(HERE, "..", "media", "brand", "Montserrat-Black.ttf")
+STK = {"red": (229, 57, 53), "yel": (255, 196, 0), "cyan": (0, 213, 224), "org": (244, 123, 32)}   # RGB
+def at(clip, src, nth=0):
+    """timeline time of source time `src` inside the nth shot using `clip`."""
+    ids = [i for i, x in enumerate(SHOTS) if x[0] == clip]; i = ids[nth]
+    a_, b_, dur_ = src_range(i)
+    return tl[i][0] + (src - a_) * dur_ / (b_ - a_) if b_ > a_ else tl[i][0]
+def CAP_LIST():
+    return [  # (start, end, y as fraction of H, [[(word, style), ...] per line])
+     (0.05, at("IMG_1482", 4.76), 0.20, [[("Had", "w"), ("EVERY", "red")], [("puff in London?", "w")]]),
+     (at("IMG_1482", 4.79), tl[1][1] - 0.05, 0.64, [[("Not", "w"), ("THIS", "yel"), ("one", "w"), ("\U0001F440", "emo")]]),
+     (tl[2][0] + 0.15, tl[2][1] - 0.05, 0.42, [[("Masala", "yel")], [("filling", "w")]]),
+     (tl[7][0] + 0.10, tl[8][0] - 0.05, 0.40, [[("Hand", "w")], [("folded", "org")]]),
+     (at("IMG_1489", 2.00), at("IMG_1489", 2.68), 0.62, [[("Ek minute!", "w")]]),
+     (at("IMG_1489", 2.70), tl[9][1] - 0.05, 0.62, [[("Pehla", "w"), ("stuffing", "yel")]]),
+     (tl[11][0] + 0.05, tl[11][1] - 0.05, 0.40, [[("Paneer", "yel")]]),
+     (tl[12][0] + 0.10, tl[12][1] - 0.05, 0.40, [[("Makhani", "red")], [("tadka", "w")]]),
+     (at("IMG_1502", 4.56), at("IMG_1502", 5.32), 0.56, [[("Bolo kai?", "w")]]),
+     (at("IMG_1502", 5.36), tl[16][1] - 0.05, 0.56, [[("Street Food", "w")], [("Junction!", "org")]]),
+     (tl[19][0] + 0.05, tl[19][1] + 0.35, 0.36, [[("Ahhh", "cyan")]]),
+     (tl[23][0] + 0.15, tl[23][1] - 0.05, 0.36, [[("Paneer Makhani", "w")], [("Puff", "org")]]),
+    ]
+_cap_img = {}
+def _cap_word(txt, st):
+    key = (txt, st)
+    if key in _cap_img: return _cap_img[key]
+    from PIL import Image, ImageDraw, ImageFont
+    if st == "emo":
+        f = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
+        im = Image.new("RGBA", (140, 140), (0, 0, 0, 0)); ImageDraw.Draw(im).text((8, 8), txt, font=f, embedded_color=True)
+        im = im.crop(im.getbbox()); h = int(0.062 * H)
+        arr = np.array(im.resize((int(im.width * h / im.height), h), Image.LANCZOS)); _cap_img[key] = arr; return arr
+    big = st != "w"
+    f = ImageFont.truetype(MONT, int((0.085 if big else 0.066) * H))
+    sw = 14 if big else 0
+    d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    x0, y0, x1, y1 = d0.textbbox((0, 0), txt, font=f, stroke_width=sw + 4)
+    pad = 30; im = Image.new("RGBA", (x1 - x0 + 2 * pad, y1 - y0 + 2 * pad), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    ox, oy = pad - x0, pad - y0
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
+    ds.text((ox + 5, oy + 9), txt, font=f, fill=(0, 0, 0, 170), stroke_width=sw + 3, stroke_fill=(0, 0, 0, 170))
+    from PIL import ImageFilter
+    im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(6))); d = ImageDraw.Draw(im)
+    if big:
+        d.text((ox, oy), txt, font=f, fill=STK[st] + (255,), stroke_width=sw, stroke_fill=(255, 255, 255, 255))
+        im = im.rotate(-5 if hash(txt) % 2 else 5, resample=Image.BICUBIC, expand=True)
+    else:
+        d.text((ox, oy), txt, font=f, fill=(255, 255, 255, 255), stroke_width=2, stroke_fill=(30, 30, 30, 255))
+    arr = np.array(im); _cap_img[key] = arr; return arr
+_caps = None
+def captions(fr, tt):
+    global _caps
+    if _caps is None: _caps = CAP_LIST()
+    out = None
+    for c0, c1, yf, lines in _caps:
+        if not (c0 <= tt <= c1 + 0.12): continue
+        if out is None: out = fr.astype(np.float32)
+        k = 0; y = yf * H; rows = []
+        for ln in lines:
+            ims = [_cap_word(w, st) for w, st in ln]
+            rows.append((ims, ln)); 
+        heights = [max(i.shape[0] for i in ims) * 0.80 for ims, _ in rows]
+        y = yf * H - sum(heights) / 2
+        for (ims, ln), hh_ in zip(rows, heights):
+            gap = -0.01 * W
+            tw = sum(i.shape[1] for i in ims) + gap * (len(ims) - 1)
+            sc_fit = min(1.0, 0.9 * W / tw); x = W / 2 - tw * sc_fit / 2
+            for im, (w, st) in zip(ims, ln):
+                t_in = c0 + k * 0.12; k += 1
+                p = (tt - t_in) / 0.18
+                if p <= 0: x += (im.shape[1] + gap) * sc_fit; continue
+                bounce = 1.0 + 0.30 * np.exp(-5 * p) * np.cos(8 * p) if p < 2 else 1.0
+                sc = sc_fit * bounce * min(1.0, 0.4 + 0.6 * p)
+                q = (tt - c1) / 0.12                       # pop out: quick shrink + fade
+                alpha = min(1.0, p * 2)
+                if q > 0: sc *= 1 - 0.4 * min(q, 1); alpha *= max(0.0, 1 - q)
+                cx, cy = x + im.shape[1] * sc_fit / 2, y + hh_ / 2
+                hh2, ww2 = max(2, int(im.shape[0] * sc)), max(2, int(im.shape[1] * sc))
+                w_ = cv2.resize(im, (ww2, hh2), interpolation=cv2.INTER_AREA if sc < 1 else cv2.INTER_LINEAR).astype(np.float32)
+                x0, y0 = int(cx - ww2 / 2), int(cy - hh2 / 2)
+                xa, ya, xb, yb = max(x0, 0), max(y0, 0), min(x0 + ww2, W), min(y0 + hh2, H)
+                if xb > xa and yb > ya:
+                    sub = w_[ya - y0:yb - y0, xa - x0:xb - x0]; al = sub[..., 3:4] / 255 * alpha
+                    out[ya:yb, xa:xb] = out[ya:yb, xa:xb] * (1 - al) + sub[..., [2, 1, 0]] * al
+                x += (im.shape[1] + gap) * sc_fit
+            y += hh_
+    return fr if out is None else out.astype(np.uint8)
+
 def transform(img, z, c, face):
     hh, ww = img.shape[:2]
     if c is None: c = (0.5, 0.5)
@@ -414,13 +506,15 @@ def film_burn(fr, tt):
     return fr
 
 # ---------------- video ----------------
-name = "SFJ_puff_beatcut_v2" + ("" if NOECHO else "_echo") + ("_nomusic" if NOMUSIC else "")
+name = "SFJ_puff_beatcut_v4" + ("" if NOECHO else "_echo") + ("_nomusic" if NOMUSIC else "")
 vtmp = os.path.join(OUT, "tmp_" + name + "_video.mp4")
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", vtmp], stdin=subprocess.PIPE)
 FRAME = [0]
 def put(fr):
-    fr = film_burn(fr, FRAME[0] / FPS); FRAME[0] += 1
+    fr = film_burn(fr, FRAME[0] / FPS)
+    if CAPS_ON: fr = captions(fr, FRAME[0] / FPS)
+    FRAME[0] += 1
     enc.stdin.write(np.ascontiguousarray(fr).tobytes())
 held = []          # last K frames of the previous shot, held back in case the next cut has a transition
 report = []
@@ -455,7 +549,6 @@ for idx, s_ in enumerate(SHOTS):
         else:
             z, c, face = zoom_at(idx, tloc, t1 - t0, (rt[j] if clip in RAMPS else a + tloc * sp))
             fr = transform(fr, z, c, face)
-            if idx in HEADLINES: fr = headline(fr, idx, tloc)
             if tr == "zoomthru" and j < K: fr = apply_in(fr, j, tr)
             if tr == "whip" and j < K:
                 whip_ins.append(fr)
