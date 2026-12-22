@@ -1,7 +1,12 @@
 from base import *
 def guitar(p,c,loc=(0,-.33,1.0)):
     g=empty(loc,p); g.rotation_euler=(0,R(62),0); m=mat('g'+c,c,.25); dk=mat('dark','221f22')
-    cyl(.2,.1,(0,0,-.1),m,g,(90,0,0),bev=.03); cyl(.15,.1,(0,0,.14),m,g,(90,0,0),bev=.03); box((.06,.05,.62),(0,-.04,.5),mat('neck','5e3522',.5),.01,g); box((.1,.05,.15),(0,-.04,.86),dk,.015,g); cyl(.05,.105,(0,-.002,.02),dk,g,(90,0,0)); return g
+    cr=mat('pick','efe2c6',.5); br=mat('neck','5e3522',.5)
+    cyl(.215,.1,(0,0,-.13),m,g,(90,0,0),bev=.014,v=64); cyl(.165,.107,(0,0,.13),m,g,(90,0,0),bev=.014,v=64); box((.25,.094,.2),(0,0,.03),m,.014,g)
+    cyl(.075,.004,(0,-.055,.03),cr,g,(90,0,0),v=48); cyl(.06,.008,(0,-.055,.03),dk,g,(90,0,0),v=48); box((.15,.02,.035),(0,-.055,-.17),br,.006,g)
+    box((.065,.03,.62),(0,-.058,.42),br,.008,g); box((.11,.03,.15),(0,-.058,.79),dk,.012,g)
+    for x in(-.018,0,.018): box((.004,.004,.95),(x,-.077,.3),cr,0,g)
+    return g
 def stage():
     bg((.10,.06,.08),.3); random.seed(2); dk=mat('dark','221f22',.45); al=mat('chrome','b9b4aa',.25,0,.8)
     for i in range(26): box((.48,9,.1),(-6+i*.5,1,-.05),mat('sf%d'%(i%2),['5a3626','4e2e20'][i%2],.35),.01)
@@ -17,7 +22,7 @@ def stage():
     ro=character((1.15,.75,0),-8,skin='d99a72',top='3f6a66',hair='5a3422',sad=-.02,brow=6,arms=((-48,0,30),(-58,0,14)))
     ri=character((-1.75,1.25,0),24,skin='d9a07c',top='7d3a44',hair='9a6a3c',sad=-.02,brow=6,arms=((-62,0,6),(-62,0,-6)))
     ni=character((.35,2.35,.3),0,skin='d99a72',top='c9964f',hair='3a2018',sad=-.03,brow=6,arms=((-70,0,10),(-70,0,-10)))
-    guitar(sy['root'],'e6dcc6'); guitar(ro['root'],'a8432f')
+    guitar(sy['root'],'d9b884'); guitar(ro['root'],'a8432f')
     k=empty((-1.55,.72,0)); k.rotation_euler.z=R(24); box((1.15,.36,.16),(0,0,.98),mat('org','7a3b2a',.4),.03,k); box((1.0,.2,.03),(0,-.05,1.07),mat('keys','f1e6cf',.4),.005,k)
     for x in(-.45,.45): box((.06,.3,.9),(x,0,.45),dk,.01,k)
     dr=mat('drum','b5563c',.35); sk=mat('skin2','efe6d2',.6)

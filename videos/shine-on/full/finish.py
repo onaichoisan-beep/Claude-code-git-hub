@@ -8,7 +8,7 @@ CAP=[(.07,1.42,"What if you wrote a song",0),(1.42,2.72,"for someone you’d los
 (42.35,43.75,"The band was Pink Floyd.",0),(44.05,44.95,"And the song…",0),(45.2,47.8,"Shine On You Crazy Diamond.",1),(52.5,54.15,"Sometimes, you miss someone…",0),(54.45,56.55,"who’s sitting right in front of you.",1)]
 def cap(txt,it):
     f=ImageFont.truetype(D+'/fonts/Gelasio'+('-Italic' if it else '')+'.ttf',60); f.set_variation_by_axes([460])
-    im=Image.new('RGBA',(W,H)); m=Image.new('L',(W,H)); d=ImageDraw.Draw(m); w=d.textlength(txt,font=f); assert w<W-160,(txt,w)
+    im=Image.new('RGBA',(W,H)); m=Image.new('L',(W,H)); d=ImageDraw.Draw(m); w=d.textlength(txt,font=f); assert w<W-150,(txt,w)
     d.text((W/2,1385),txt,font=f,fill=255,anchor='mm'); sh=m.filter(ImageFilter.GaussianBlur(26)).point(lambda v:min(255,int(v*2.6))); s2=m.filter(ImageFilter.GaussianBlur(4))
     a=np.maximum(np.asarray(sh)*.62,np.asarray(s2)*.8)/255; t=np.asarray(m)/255; return a[...,None],t[...,None]
 caps=[(a,b,*cap(t,i)) for a,b,t,i in CAP]

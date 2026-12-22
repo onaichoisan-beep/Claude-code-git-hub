@@ -97,7 +97,7 @@ if __name__=='__main__':
     m=sys.argv[1]
     if m=='still':
         for a in sys.argv[2:]:
-            n,q=a.split(':'); n=int(n); N=SH[n][2]; run(n,[int(float(x)*N) for x in q.split(',')],D+f'/still/{n:02d}_%03d.png',432,768,8)
+            n,q=a.split(':'); n=int(n); N=SH[n][2]; run(n,[int(float(x)*N) for x in q.split(',')],D+f'/{os.environ.get("SD","still")}/{n:02d}_%03d.png',432,768,8)
     elif m=='photo':   # picture for the frame: the two friends, warm
         s=reset(420,520,48); S=stage(); hide([S['ri']['root'],S['ni']['root']]); play(S,1.2); face(S['sy'],0,0,10); face(S['ro'],0,0,-6); S['ro']['root'].location=(.98,.1,0); S['cam']=camera((.32,-4.3,1.7),(.32,0,1.35),44,4); s.render.filepath=D+'/photo.png'; bpy.ops.render.render(write_still=True)
     else:
