@@ -454,5 +454,5 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vtmp, "-i", atmp, "-af", ln
                 "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", final], check=True)
 os.remove(vtmp); os.remove(atmp)
 json.dump({"drop": D, "total": TOTAL, "song_offset": OFFSET, "shots": report, "speech": speech},
-          open(os.path.join(HERE, name + "_timeline.json"), "w"), indent=1)
+          open(os.path.join(OUT, name + "_timeline.json"), "w"), indent=1)
 print("DONE", final)
