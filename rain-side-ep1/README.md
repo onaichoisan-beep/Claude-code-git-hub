@@ -1,6 +1,6 @@
 # It Only Rains on Her Side (Ep 1)
 
-2:29 vertical 3D story reel, 1080x1920, 30 fps. Final file: `rain-side-ep1.mp4`.
+2:29 vertical 3D story reel, 1080x1920, 30 fps. Rendered file: `rain-side-ep1.mp4` (not committed, rebuild below).
 Original story, characters, music and sound, all built in code.
 
 ## Why the reference reels work (the formula)
