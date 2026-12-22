@@ -533,7 +533,7 @@ def film_burn(fr, tt):
     return fr
 
 # ---------------- video ----------------
-name = "SFJ_puff_beatcut_v7" + ("" if NOECHO else "_echo") + ("_nomusic" if NOMUSIC else "")
+name = "SFJ_puff_beatcut_v8" + ("" if NOECHO else "_echo") + ("_nomusic" if NOMUSIC else "")
 vtmp = os.path.join(OUT, "tmp_" + name + "_video.mp4")
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", vtmp], stdin=subprocess.PIPE)
@@ -620,11 +620,10 @@ for clip, a, b, si, on, off, gdb in LINES:
     speech.append((tl[si][0] + on - a, tl[si][0] + off - a))
 for idx, s in enumerate(SHOTS):
     if s[4] != "amb": continue
-    if s[0] in RAMPS:   # sizzle under a speed ramp: take the same source span at its average speed
-        rt = ramp_times(idx); a, b = float(rt[0]), float(rt[-1]) + 1 / FPS; dur = tl[idx][1] - tl[idx][0]
-    else:
-        a, b, dur = src_range(idx)
-    x = sosfilt(hp, load(s[0], a, b, (b - a) / dur)).astype(np.float32)
+    # v8: kitchen sound always plays at REAL speed (sped-up clatter against the dhol made the music feel sped up)
+    a = float(ramp_times(idx)[0]) if s[0] in RAMPS else src_range(idx)[0]
+    dur = tl[idx][1] - tl[idx][0]
+    x = sosfilt(hp, load(s[0], a, a + dur)).astype(np.float32)
     x *= min(10 ** ((-31 - rms_db(x)) / 20), 4.0)                    # faint natural sizzle
     x = fade(x, 15); st = int(round(tl[idx][0] * SR)); amb[st:st + len(x)] += x
 
