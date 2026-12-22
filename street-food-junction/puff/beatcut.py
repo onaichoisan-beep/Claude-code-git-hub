@@ -26,11 +26,13 @@ if not os.path.exists(BEATS):
     json.dump([float(x) for x in b], open(BEATS, "w"))
 beats = np.array(json.load(open(BEATS)))
 half = beats   # v2: cuts on FULL beats only (half-beat cuts put later shots on the off-beat)
-DROP_SONG = 29.025                        # dhol + bass come in after the quiet build (24.4-28.9 s)
-i0 = int(np.argmin(abs(half - DROP_SONG)))
-HOOK_H = 3                                # beats of the woman's question before the drop
-PRE = 2.75                                # first shot (VO) length (s): ends right after the line, cut on a beat
-OFFSET = half[i0 - HOOK_H] - PRE          # song time at timeline 0
+# v2: the song starts ON the dhol entry (29.0 s) so frame 1 already hits hard - no quiet build under the hook
+SONG_START = 28.975
+HOOK_H = 3                                # beats of the woman's question before the first making shot
+k1 = int(np.argmin(abs(half - 32.067)))   # first cut (hook shot -> her) lands on this beat
+i0 = k1 + HOOK_H
+PRE = half[k1] - SONG_START               # hook shot length (~3.09 s) = VO line + small lead-in
+OFFSET = SONG_START
 def T(k):                                 # timeline time of beat k (k=0 -> end of hook = first cut)
     return half[i0 - HOOK_H + k] - OFFSET
 D = T(HOOK_H)
@@ -39,8 +41,8 @@ D = T(HOOK_H)
 # (clip, h, src_in, kind, audio) ; sync shots play 1x, others are speed-fitted to src_out
 # kind: person | food | walk | still ; audio: amb | mute | (sync handled by LINES)
 SHOTS = [   # lengths in BEATS (~0.766 s); the first shot is cut to the end of the VO line (PRE s)
- ("IMG_1478", 0, (1.10,None), "food","mute"),     # VO 'London ma puff to bahu badha khadha hashe...' over filling on the squares
- ("IMG_1482", 3, (4.76,None), "person","mute"),   # '...pan paneer makhani puff khadho che kyare?' + text behind her
+ ("IMG_1505", 0, (1.60,3.15), "food","mute"),     # HOOK: payoff first - slow-mo push-in on the paneer, VO 'London ma puff to...' + headline
+ ("IMG_1482", 3, (4.76,None), "person","mute"),   # '...pan paneer makhani puff khadho che kyare?' + 'Not THIS one' 
  # ---- DROP ----
  ("IMG_1467", 1, (0.20,1.70), "food","amb"),      # filling sizzling
  ("IMG_1477", 2, (3.50,5.30), "food","mute"),     # glove places filling (landscape, cropped)
@@ -61,7 +63,7 @@ SHOTS = [   # lengths in BEATS (~0.766 s); the first shot is cut to the end of t
  ("IMG_1503", 2, (0.00,2.50), "food","amb"),      # stuffed puff close
  ("IMG_1504", 1, (1.85,2.55), "food","mute"),     # MATCH CUT: puff in hand -> same puff shape on the plate
  ("IMG_1507", 1, (0.45,1.78), "food","mute"),     # pull-out reveal
- ("IMG_1505", 3, (0.00,0.00), "food","mute"),     # SPEED RAMP: push-in, slow-mo on the paneer
+ ("IMG_1505", 2, (0.00,1.55), "food","mute"),     # push-in (wide part; the close slow-mo part opens the reel)
  ("IMG_1506", 1, (0.20,1.70), "food","mute"),     # push-in
  ("IMG_1508", 2, (2.15,3.57), "food","mute"),     # pull-out to the full plate
  ("END",      3, (0,0),       "end","mute"),      # SFJ logo end card
@@ -70,12 +72,11 @@ RAMPS = {   # clip -> (beat inside the shot where the speed changes, source time
  "IMG_1484": (1, 2.40, 2.2, 0.6),   # 60 fps: fast fold -> slow-mo
  "IMG_1493": (1, 6.00, 2.0, 1.0),   # 30 fps: fast -> real time as the capsicum drops
  "IMG_1496": (1, 1.60, 2.0, 1.0),   # 30 fps: fast -> real time on the toss
- "IMG_1505": (2, 2.50, 1.6, 0.5),   # 60 fps: fast push-in -> slow-mo on the paneer (sharp part)
 }
 CROPX = {"IMG_1477": 0.25}          # landscape clip -> 9:16 window (left edge as a fraction of the width)
 FRAMING = {}
 LINES = [   # (clip, src_in, src_out, anchor clip, speech_on, speech_off, gain_db)
- ("IMG_1478", 1.10, 3.90, "IMG_1478", 1.20, 3.80, 0),
+ ("IMG_1478", 0.85, 3.93, "IMG_1505", 1.20, 3.80, 0),   # VO from 1478 laid over the hook shot
  ("IMG_1482", 4.76, 7.20, "IMG_1482", 4.80, 7.10, 0),
  ("IMG_1489", 1.95, 4.35, "IMG_1489", 2.00, 4.20, 0),
  ("IMG_1502", 2.05, 7.75, "IMG_1502", 2.20, 7.60, 2),   # closing line, a touch louder
@@ -193,6 +194,61 @@ def text_behind(img, tloc):
     bg = f * (1 - al) + rgb * al
     return (np.clip(bg * (1 - m) + f * m, 0, 1) * 255).astype(np.uint8)
 
+# ---------------- v2 hook headline: words pop in on the half-beats (screen space, upper safe area) ----------------
+HEADLINES = {0: [("HAD", 0), ("EVERY", 1), ("PUFF", 0), ("IN", 0), ("LONDON?", 0)],
+             1: [("NOT", 0), ("THIS", 1), ("ONE", 0), ("\U0001F440", 2)]}
+HL_TOP = 0.125; HL_LINE = [[0, 1], [2, 3, 4]], [[0, 1, 2, 3]]
+_hl = {}
+def _word_img(txt, style):
+    from PIL import Image, ImageDraw, ImageFont
+    if style == 2:     # colour emoji (Noto renders only at 109 px)
+        f = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
+        im = Image.new("RGBA", (140, 140), (0, 0, 0, 0)); ImageDraw.Draw(im).text((8, 8), txt, font=f, embedded_color=True)
+        im = im.crop(im.getbbox()); h = int(0.085 * H); return np.array(im.resize((int(im.width * h / im.height), h), Image.LANCZOS))
+    f = ImageFont.truetype(os.path.join(HERE, "..", "media", "brand", "Anton-Regular.ttf"), int(0.105 * H if style else 0.075 * H))
+    d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    x0, y0, x1, y1 = d0.textbbox((0, 0), txt, font=f, stroke_width=10)
+    im = Image.new("RGBA", (x1 - x0 + 20, y1 - y0 + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    fill = (244, 123, 32, 255) if style else (255, 255, 255, 255)
+    d.text((10 - x0 + 6, 10 - y0 + 8), txt, font=f, fill=(0, 0, 0, 120), stroke_width=10, stroke_fill=(0, 0, 0, 120))   # soft shadow
+    d.text((10 - x0, 10 - y0), txt, font=f, fill=fill, stroke_width=7, stroke_fill=(0, 0, 0, 255))
+    return np.array(im)
+def _layout(idx):
+    if idx in _hl: return _hl[idx]
+    words = HEADLINES[idx]; imgs = [_word_img(w, st) for w, st in words]
+    lines = HL_LINE[idx]; pos = [None] * len(words); y = HL_TOP * H
+    for ln in lines:
+        hh_ = max(imgs[i].shape[0] for i in ln); gap = 0.012 * W
+        tw = sum(imgs[i].shape[1] for i in ln) + gap * (len(ln) - 1); x = (W - tw) / 2
+        for i in ln:
+            pos[i] = (x + imgs[i].shape[1] / 2, y + hh_ - imgs[i].shape[0] / 2 - (0.01 * H if words[i][1] == 2 else 0)); x += imgs[i].shape[1] + gap
+        y += hh_ - 0.012 * H
+    xs = [p[0] - im.shape[1] / 2 for p, im in zip(pos, imgs)] + [p[0] + im.shape[1] / 2 for p, im in zip(pos, imgs)]
+    span = max(xs) - min(xs)
+    if span > 0.84 * W:        # keep every line inside the safe width
+        k = 0.84 * W / span; ty = HL_TOP * H
+        imgs = [cv2.resize(im, (int(im.shape[1] * k), int(im.shape[0] * k)), interpolation=cv2.INTER_AREA) for im in imgs]
+        pos = [(W / 2 + (x - W / 2) * k, ty + (y_ - ty) * k) for x, y_ in pos]
+    _hl[idx] = (imgs, pos); return _hl[idx]
+def headline(fr, idx, tloc):
+    imgs, pos = _layout(idx)
+    out = fr.astype(np.float32)
+    for i, (im, (cx, cy)) in enumerate(zip(imgs, pos)):
+        t_in = 0.04 + i * HALFBEAT * (0.5 if idx == 0 else 0.75)    # hook words land every quarter-beat-ish, next line every 3/8 beat
+        p = (tloc - t_in) / 0.16
+        if p <= 0: continue
+        sc = 1.0 + 0.35 * np.exp(-6 * p) * np.cos(7 * p) if p < 1.5 else 1.0          # pop: overshoot then settle
+        sc = max(sc * min(1, 0.55 + p), 0.3)
+        hh_, ww_ = im.shape[:2]; nh, nw = max(2, int(hh_ * sc)), max(2, int(ww_ * sc))
+        w_ = cv2.resize(im, (nw, nh), interpolation=cv2.INTER_LINEAR).astype(np.float32)
+        x0, y0 = int(cx - nw / 2), int(cy - nh / 2)
+        xa, ya, xb, yb = max(x0, 0), max(y0, 0), min(x0 + nw, W), min(y0 + nh, H)
+        if xb <= xa or yb <= ya: continue
+        sub = w_[ya - y0:yb - y0, xa - x0:xb - x0]; al = sub[..., 3:4] / 255 * min(1, p * 2)
+        out[ya:yb, xa:xb] = out[ya:yb, xa:xb] * (1 - al) + sub[..., [2, 1, 0]] * al
+    return out.astype(np.uint8)
+HALFBEAT = float(np.median(np.diff(beats))) / 2
+
 def transform(img, z, c, face):
     hh, ww = img.shape[:2]
     if c is None: c = (0.5, 0.5)
@@ -208,7 +264,6 @@ def transform(img, z, c, face):
 TRANS = {}
 def set_trans():
     names = [s[0] for s in SHOTS]
-    TRANS[names.index("IMG_1489")] = "whip"     # puffs folded -> the stuffing
     TRANS[names.index("IMG_1502")] = "whip"     # stuffing done -> the host
 set_trans()
 K = 4   # frames each side of a whip / zoom-through
@@ -321,12 +376,52 @@ def end_card(n):
     cv2.putText(img, "[placeholder - swap for SFJ logo]", (250, 1200), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (90, 90, 90), 2, cv2.LINE_AA)
     return [img] * n
 
+# ---------------- v2 film burns (organic warm light leak that peaks on the cut and hides it) ----------------
+_names2 = [x[0] for x in SHOTS]
+BURNS = [tl[1][1], tl[_names2.index("IMG_1489")][0], tl[_names2.index("END")][0]]   # hook->making (old drop), into the stuffing, into the logo
+BURN_PRE, BURN_POST = 0.30, 0.45
+_burn_cache = {}
+def _burn_field(k, t):
+    """low-res animated burn intensity 0..1 for burn k at time t (s) relative to its cut."""
+    rng = np.random.default_rng(11 + 7 * k)
+    if k not in _burn_cache:
+        _burn_cache[k] = [cv2.GaussianBlur(rng.random((96, 54)).astype(np.float32), (0, 0), s) for s in (9, 5, 3)]
+    f0, f1, f2 = _burn_cache[k]
+    dirx = (1, -1, 1)[k % 3]
+    sh = lambda a, dx, dy: np.roll(np.roll(a, int(dy), 0), int(dx), 1)
+    n = 0.55 * sh(f0, dirx * 60 * t, 25 * t) + 0.3 * sh(f1, -dirx * 90 * t, 40 * t) + 0.15 * sh(f2, dirx * 140 * t, -30 * t)
+    n = (n - n.min()) / (np.ptp(n) + 1e-6)
+    yy, xx = np.mgrid[0:96, 0:54] / np.array([96, 54])[:, None, None]
+    side = xx if dirx > 0 else 1 - xx                         # the burn sweeps in from one edge
+    env = np.exp(-((t) / (0.17 if t < 0 else 0.26)) ** 2)    # rises into the cut, decays after
+    front = np.clip((side - 1 + 1.9 * (t + BURN_PRE) / (BURN_PRE + BURN_POST)) * 2.2, 0, 1)
+    return np.clip(((n * 2.4 - 0.85) * (0.3 + 0.7 * front) + 0.08) * env, 0, 1)
+_LUT = np.array([[0, 0, 0], [10, 10, 120], [10, 40, 210], [20, 100, 255], [60, 170, 255], [140, 215, 255]], np.float32)   # BGR: deep red -> orange -> amber, never pure white
+def film_burn(fr, tt):
+    for k, c in enumerate(BURNS):
+        dt = tt - c
+        if -BURN_PRE <= dt <= BURN_POST:
+            v = cv2.resize(cv2.GaussianBlur(_burn_field(k, dt), (0, 0), 2.5), (W, H), interpolation=cv2.INTER_CUBIC)
+            v = cv2.GaussianBlur(v, (0, 0), 12)                    # soft organic edges, no blocks
+            idx = np.clip(v * (len(_LUT) - 1), 0, len(_LUT) - 1.001); i0_ = idx.astype(int); w_ = (idx - i0_)[..., None]
+            col = (_LUT[i0_] * (1 - w_) + _LUT[i0_ + 1] * w_) / 255
+            f = fr.astype(np.float32) / 255
+            f = 1 - (1 - f) * (1 - col * 0.95)                 # screen blend
+            f = f * (1 + 0.10 * v[..., None])                  # slight exposure lift where it burns
+            g = np.random.default_rng(int(tt * 1000)).normal(0, 0.025 * float(v.mean() * 3 + 0.2), (H // 2, W // 2)).astype(np.float32)
+            f += cv2.resize(g, (W, H))[..., None]              # film grain while burning
+            return (np.clip(f, 0, 1) * 255).astype(np.uint8)
+    return fr
+
 # ---------------- video ----------------
-name = "SFJ_puff_beatcut_v1" + ("" if NOECHO else "_echo") + ("_nomusic" if NOMUSIC else "")
+name = "SFJ_puff_beatcut_v2" + ("" if NOECHO else "_echo") + ("_nomusic" if NOMUSIC else "")
 vtmp = os.path.join(OUT, "tmp_" + name + "_video.mp4")
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", vtmp], stdin=subprocess.PIPE)
-def put(fr): enc.stdin.write(np.ascontiguousarray(fr).tobytes())
+FRAME = [0]
+def put(fr):
+    fr = film_burn(fr, FRAME[0] / FPS); FRAME[0] += 1
+    enc.stdin.write(np.ascontiguousarray(fr).tobytes())
 held = []          # last K frames of the previous shot, held back in case the next cut has a transition
 report = []
 for idx, s_ in enumerate(SHOTS):
@@ -358,9 +453,9 @@ for idx, s_ in enumerate(SHOTS):
             fr = transform(fr, lerp(1.10, 1.0, eio(tloc / 0.8)), None, False)
             fr = (fr.astype(np.float32) * q).astype(np.uint8)
         else:
-            if clip == "IMG_1482": fr = text_behind(fr, tloc)
             z, c, face = zoom_at(idx, tloc, t1 - t0, (rt[j] if clip in RAMPS else a + tloc * sp))
             fr = transform(fr, z, c, face)
+            if idx in HEADLINES: fr = headline(fr, idx, tloc)
             if tr == "zoomthru" and j < K: fr = apply_in(fr, j, tr)
             if tr == "whip" and j < K:
                 whip_ins.append(fr)
@@ -415,13 +510,15 @@ for idx, s in enumerate(SHOTS):
 
 # music gain envelope: duck under every line, fast back up, gradual 1 s fade before the final line
 t = np.arange(N) / SR
-duck, base = 10 ** (-14 / 20), 1.0
+duck, base = 10 ** (-17 / 20), 1.0      # v2: music louder overall, ducks a bit deeper so lines stay clear
 pts = [(0, duck * 0.0), (0.35, duck)]   # start under the hook line, fade-in
 env_t, env_v = [], []
 g = np.full(N, base, np.float32)
 def ramp(x): x = np.clip(x, 0, 1); return 0.5 - 0.5 * np.cos(np.pi * x)   # smooth S-curve
 for i, (s0, s1) in enumerate(speech):
-    att = 1.0 if i == len(speech) - 1 else 0.5                        # music fades down over 0.5 s before each line
+    att = 1.0 if i == len(speech) - 1 else 0.6                        # music fades down over 0.6 s before each line
+    if i == 0: att = 0.3                                              # hook: the dhol hits full on frame 1, then glides under the VO
+    duck = 10 ** ((-12 if i == 0 else -19) / 20)
     rel = 0.6                                                         # and fades back up over 0.6 s after it
     s1e = s1                                                          # music starts rising the moment the line ends
     m = np.ones(N, np.float32)
@@ -429,18 +526,45 @@ for i, (s0, s1) in enumerate(speech):
     m[(t >= s0) & (t < s1e)] = duck
     r2 = (t >= s1e) & (t < s1e + rel); m[r2] = duck + (1 - duck) * ramp((t[r2] - s1e) / rel)
     g = np.minimum(g, m)
-g[t < 0.4] *= t[t < 0.4] / 0.4
-fo = (t > TOTAL - 1.4); g[fo] *= np.clip((TOTAL - t[fo]) / 1.4, 0, 1)   # smooth fade-out over the end card
+g[t < 0.02] *= t[t < 0.02] / 0.02                                   # no fade-in: hit on frame 1
+FO = TOTAL - tl[-1][0]                                               # fade-out across the whole logo card
+fo = (t > TOTAL - FO); g[fo] *= ramp((TOTAL - t[fo]) / FO)
 raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{OFFSET:.4f}", "-t", f"{TOTAL + 1:.3f}", "-i", SONG, "-ac", "2", "-ar", str(SR),
                       "-f", "f32le", "-"], capture_output=True, check=True).stdout
 mus = np.frombuffer(raw, np.float32).reshape(-1, 2)[:N].copy()
 mus = np.pad(mus, ((0, N - len(mus)), (0, 0)))
-mus *= (10 ** (-7 / 20)) * g[:, None]
-mix = np.stack([voice + amb] * 2, 1)
+mus *= (10 ** (3 / 20)) * g[:, None]
+# film-burn SFX: whoosh swelling into the cut + soft low thump + film crackle tail; a lighter whoosh on the whip
+def sfx_burn(seed, dur_pre=0.45, dur_post=0.7, gain=1.0):
+    r = np.random.default_rng(seed); n1, n2 = int(dur_pre * SR), int(dur_post * SR)
+    tt = np.arange(n1 + n2) / SR - dur_pre
+    noise = r.normal(0, 1, n1 + n2).astype(np.float32)
+    out = np.zeros(n1 + n2, np.float32)
+    for k, (lo, hi) in enumerate([(300, 900), (900, 2200), (2200, 5000)]):   # rising sweep = 3 bands faded in sequence
+        band = sosfilt(butter(2, [lo, hi], "bandpass", fs=SR, output="sos"), noise).astype(np.float32)
+        out += band * np.exp(-((tt + 0.18 - 0.09 * k) / 0.16) ** 2)
+    out *= np.where(tt < 0, 1.0, np.exp(-tt / 0.18))
+    thump = np.sin(2 * np.pi * (55 + 40 * np.exp(-np.maximum(tt, 0) * 25)) * np.maximum(tt, 0)) * np.exp(-np.maximum(tt, 0) / 0.18) * (tt >= 0)
+    out = out / (np.abs(out).max() + 1e-9) * 0.5 + 0.55 * thump
+    crk = np.zeros_like(out); idx = r.integers(n1, n1 + n2, 70); crk[idx] = r.uniform(-1, 1, 70)
+    crk = sosfilt(butter(2, 1500, "highpass", fs=SR, output="sos"), crk).astype(np.float32) * np.exp(-np.maximum(tt, 0) / 0.35) * 2.5
+    out = (out + crk) * gain
+    return out.astype(np.float32), n1
+sfx = np.zeros(N, np.float32)
+def place(x, n1, at, db):
+    st = int(round(at * SR)) - n1
+    a = max(0, -st); e = min(len(x), N - st)
+    if e > a: sfx[st + a:st + e] += x[a:e] * 10 ** (db / 20)
+for k, c in enumerate(BURNS): x, n1 = sfx_burn(5 + k); place(x, n1, c, -15)
+for idx, kind in TRANS.items():
+    if kind == "whip": x, n1 = sfx_burn(40 + idx, 0.3, 0.25); place(x, n1, tl[idx][0], -21)
+mix = np.stack([voice + amb + sfx] * 2, 1)
 if not NOMUSIC: mix = mix + mus
 mix = mix[:int(TOTAL * SR)]
 atmp = os.path.join(OUT, "tmp_" + name + ".wav")
 import wave
+pk = np.abs(mix).max()
+if pk > 0.98: mix *= 0.98 / pk                                      # headroom before loudnorm, never clip
 pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
 with wave.open(atmp, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 # two-pass loudnorm to -14 LUFS
