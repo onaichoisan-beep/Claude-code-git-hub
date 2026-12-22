@@ -1,0 +1,6 @@
+node_modules
+**/bundle.js
+**/parts
+*.mp4
+**/mix.wav
+**/__pycache__
