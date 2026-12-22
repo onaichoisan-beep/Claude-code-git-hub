@@ -3,7 +3,7 @@ from PIL import Image,ImageDraw,ImageFont,ImageFilter
 D=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); NF=[65,37,52,92,33,33,75,132,67,62,87,60,46,82,45,43,144,96,110,106]; W,H=1080,1920
 CAP=[(.07,1.42,"What if you wrote a song",0),(1.42,2.72,"for someone you’d lost…",1),(3.0,4.1,"And they walked in…",0),(4.5,6.1,"and you didn’t recognize them?",1),(6.58,8.36,"In June 1975,",0),(8.4,10.1,"a band was at Abbey Road.",0),
 (10.45,11.6,"They were finishing a song",0),(11.62,12.85,"about an old friend.",1),(13.25,14.75,"He’d started it all with them.",0),(14.85,16.2,"He gave the band its name…",0),(16.35,17.85,"and wrote their first songs.",0),
-(18.15,19.1,"Then slowly…",0),(19.15,20.95,"something behind his eyes went out.",1),(22.12,22.95,"And one night,",0),(22.98,24.2,"on the way to a show,",0),(24.24,26.2,"they just… didn’t pick him up.",1),
+(18.15,19.1,"Then slowly…",0),(19.15,20.27,"something behind his eyes",0),(20.29,21.3,"went out.",1),(22.12,22.95,"And one night,",0),(22.98,24.2,"on the way to a show,",0),(24.24,26.2,"they just… didn’t pick him up.",1),
 (27.15,28.25,"Seven years later,",0),(28.35,30.35,"a stranger sat down behind them.",0),(30.65,31.35,"No hair.",0),(31.7,32.65,"No eyebrows.",0),(33.1,34.8,"And no one knew who he was.",0),(35.55,37.4,"Until someone finally saw it.",0),(38.7,39.9,"It was him.",1),(40.5,41.75,"It was Syd.",1),
 (42.35,43.75,"The band was Pink Floyd.",0),(44.05,44.95,"And the song…",0),(45.2,47.8,"Shine On You Crazy Diamond.",1),(52.5,54.15,"Sometimes, you miss someone…",0),(54.45,56.55,"who’s sitting right in front of you.",1)]
 def cap(txt,it):
