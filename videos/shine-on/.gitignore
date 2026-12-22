@@ -1,0 +1,9 @@
+film/fr*/
+film/*.png
+film/*.jpg
+film/*.mp4
+film/*.log
+vo/*.wav
+vo/*.mp3
+fonts/
+__pycache__/
