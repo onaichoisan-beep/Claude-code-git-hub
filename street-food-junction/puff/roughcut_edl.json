@@ -1,0 +1,221 @@
+{
+ "segments": [
+  {
+   "id": "01",
+   "part": "HOOK",
+   "clip": "IMG_1478",
+   "in": 1.05,
+   "out": 3.95,
+   "audio": "sync",
+   "label": "VO: 'London ma puff to bahu badha khadha hashe...'"
+  },
+  {
+   "id": "02",
+   "part": "HOOK",
+   "clip": "IMG_1482",
+   "in": 4.65,
+   "out": 7.25,
+   "audio": "sync",
+   "label": "Woman: '...pan paneer makhani puff khadho che kyare?'"
+  },
+  {
+   "id": "03",
+   "part": "MAKING",
+   "clip": "IMG_1467",
+   "in": 0.2,
+   "out": 3.3,
+   "audio": "amb",
+   "label": "Filling sizzling in the pan"
+  },
+  {
+   "id": "04",
+   "part": "MAKING",
+   "clip": "IMG_1477",
+   "in": 3.5,
+   "out": 5.3,
+   "audio": "mute",
+   "label": "Glove places filling on the puff squares (landscape, cropped)",
+   "xcrop": 0.25
+  },
+  {
+   "id": "05",
+   "part": "MAKING",
+   "clip": "IMG_1479",
+   "in": 0.0,
+   "out": 2.85,
+   "audio": "mute",
+   "label": "Rows of filled squares"
+  },
+  {
+   "id": "06",
+   "part": "MAKING",
+   "clip": "IMG_1480",
+   "in": 0.0,
+   "out": 2.15,
+   "audio": "mute",
+   "label": "Rows of filled squares, tracking"
+  },
+  {
+   "id": "07",
+   "part": "MAKING",
+   "clip": "IMG_1483",
+   "in": 0.0,
+   "out": 2.0,
+   "audio": "mute",
+   "label": "Folding into a triangle - close"
+  },
+  {
+   "id": "08",
+   "part": "MAKING",
+   "clip": "IMG_1484",
+   "in": 0.0,
+   "out": 3.45,
+   "audio": "mute",
+   "label": "Folding the triangle"
+  },
+  {
+   "id": "09",
+   "part": "MAKING",
+   "clip": "IMG_1485",
+   "in": 0.0,
+   "out": 4.45,
+   "audio": "mute",
+   "label": "Folding, finished triangles"
+  },
+  {
+   "id": "10",
+   "part": "STUFFING",
+   "clip": "IMG_1489",
+   "in": 1.85,
+   "out": 4.35,
+   "audio": "sync",
+   "label": "Woman: 'Ek minute, pehla stuffing to joi lyo' + onion into the wok"
+  },
+  {
+   "id": "11",
+   "part": "STUFFING",
+   "clip": "IMG_1493",
+   "in": 4.35,
+   "out": 7.3,
+   "audio": "amb",
+   "label": "Capsicum tipped in from the box"
+  },
+  {
+   "id": "12",
+   "part": "STUFFING",
+   "clip": "IMG_1494",
+   "in": 0.0,
+   "out": 2.6,
+   "audio": "amb",
+   "label": "Paneer + capsicum + onion in the wok"
+  },
+  {
+   "id": "13",
+   "part": "STUFFING",
+   "clip": "IMG_1495",
+   "in": 0.6,
+   "out": 6.0,
+   "audio": "amb",
+   "label": "Makhani sauce ladled in, stirred"
+  },
+  {
+   "id": "14",
+   "part": "STUFFING",
+   "clip": "IMG_1496",
+   "in": 0.0,
+   "out": 2.8,
+   "audio": "amb",
+   "label": "Tossing the paneer in the sauce"
+  },
+  {
+   "id": "15",
+   "part": "STUFFING",
+   "clip": "IMG_1497",
+   "in": 0.0,
+   "out": 1.03,
+   "audio": "amb",
+   "label": "Paneer makhani done, wok on the flame"
+  },
+  {
+   "id": "16",
+   "part": "STUFFING",
+   "clip": "IMG_1498",
+   "in": 0.0,
+   "out": 1.23,
+   "audio": "amb",
+   "label": "Garnish sprinkled"
+  },
+  {
+   "id": "17",
+   "part": "SERVE",
+   "clip": "IMG_1502",
+   "in": 2.05,
+   "out": 11.6,
+   "audio": "sync",
+   "label": "Host: 'Puff na shokhin maate to ek j jagya - bolo kai? Street Food Junction!' + stuffs the puff"
+  },
+  {
+   "id": "18",
+   "part": "SERVE",
+   "clip": "IMG_1503",
+   "in": 0.0,
+   "out": 2.5,
+   "audio": "amb",
+   "label": "Stuffed puff close-up"
+  },
+  {
+   "id": "19",
+   "part": "PLATING",
+   "clip": "IMG_1507",
+   "in": 0.45,
+   "out": 1.78,
+   "audio": "mute",
+   "label": "Pull-out reveal of the plate"
+  },
+  {
+   "id": "20",
+   "part": "PLATING",
+   "clip": "IMG_1505",
+   "in": 0.0,
+   "out": 3.6,
+   "audio": "mute",
+   "label": "Push-in on the plated puff"
+  },
+  {
+   "id": "21",
+   "part": "PLATING",
+   "clip": "IMG_1504",
+   "in": 0.0,
+   "out": 2.5,
+   "audio": "mute",
+   "label": "Push-in (cut before it blurs)"
+  },
+  {
+   "id": "22",
+   "part": "PLATING",
+   "clip": "IMG_1506",
+   "in": 0.0,
+   "out": 1.8,
+   "audio": "mute",
+   "label": "Push-in close (cut before it blurs)"
+  },
+  {
+   "id": "23",
+   "part": "PLATING",
+   "clip": "IMG_1508",
+   "in": 2.15,
+   "out": 3.57,
+   "audio": "mute",
+   "label": "Pull-out to the full plate"
+  },
+  {
+   "id": "24",
+   "part": "END",
+   "clip": "BLACK",
+   "in": 0,
+   "out": 2.0,
+   "audio": "mute",
+   "label": "End card - SFJ logo"
+  }
+ ]
+}
