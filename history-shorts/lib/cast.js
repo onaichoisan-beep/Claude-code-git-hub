@@ -41,7 +41,7 @@ export const hairs={
  bowl(h,c){box(h,c,.82,.34,.74,0,.56,-.03,.14);box(h,c,.8,.4,.24,0,.36,-.28,.1);for(const s of[-1,1])box(h,c,.1,.36,.5,s*.4,.38,-.06,.05)},
  none(){}};
 /* ---- people ---- */
-const pOpt=o=>({skin:o.sk??'#f0c09a',top:o.top??'#5a6a8a',pants:o.pants??'#3a3f4c',shoes:o.shoes??'#2a2220',sole:o.sole??'#15110f',scale:o.s??1,noface:o.noface,shorts:o.shorts,
+const pOpt=o=>({skin:o.sk??'#f0c09a',top:o.top??'#5a6a8a',pants:o.pants??'#3a3f4c',shoes:o.shoes??'#2a2220',sole:o.sole??'#15110f',bare:o.bare,scale:o.s??1,noface:o.noface,shorts:o.shorts,
  face:{browCol:o.hc??'#3a2616',browW:o.st?14:12,iris:o.iris??'#4a3a2c',mouthY:o.st?300:undefined,wrinkle:o.wr,lashes:o.la,...o.face},
  dressTorso:t=>{if(o.coat){box(t,o.coat,.88,.5,.56,0,-.14,0,.07)}if(o.skirt)box(t,o.skirt,.92,.74,.62,0,-.25,0,.1);if(o.vest){for(const s of[-1,1])box(t,o.vest,.27,.66,.05,s*.23,.38,.225,.02);box(t,o.vest,.8,.5,.05,0,.38,-.225,.02)}
   if(o.shirt){box(t,o.shirt,.26,.62,.03,0,.42,.222,.01);for(const s of[-1,1]){const l=box(t,o.lap??o.top,.14,.5,.045,s*.16,.46,.235,.01);l.rotation.z=s*.22}}if(o.tie)box(t,o.tie,.1,.46,.03,0,.42,.24,.02);if(o.bow){for(const s of[-1,1]){const b=box(t,o.bow,.12,.1,.05,s*.07,.66,.25,.02);b.rotation.z=s*.2}}

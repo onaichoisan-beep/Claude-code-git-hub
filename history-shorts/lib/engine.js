@@ -112,7 +112,7 @@ export class Char{
     for(const[k,q]of[['L',1],['R',-1]]){
       const l=grp(this.hip,q*.2,.02,0),bt=o.boots?.[k];
       if(bt){box(l,pants,.3,.3,.32,0,-.17,0);const bm=M(bt,{roughness:.25,pop:.8});box(l,bm,.35,.42,.37,0,-.5,0,.06);box(l,bm,.35,.2,.5,0,-.645,.07,.07);box(l,M(k==='L'?'#237a45':'#b32222',{pop:.8}),.37,.05,.52,0,-.74,.07,.02)}
-      else{box(l,pants,.34,o.shorts?.42:.6,.36,0,o.shorts?-.2:-.3,0,.05);if(o.shorts)box(l,skin,.27,.3,.28,0,-.48,0,.05);const sh=M(o.shoes??'#e8e2d8');box(l,sh,.33,.17,.5,0,-.65,.06,.06);box(l,M(o.sole??'#fff'),.35,.055,.52,0,-.735,.06,.02)}
+      else{box(l,pants,.34,o.shorts?.42:.6,.36,0,o.shorts?-.2:-.3,0,.05);if(o.shorts)box(l,skin,.27,.3,.28,0,-.48,0,.05);const nb=o.bare&&k==='L',sh=nb?skin:M(o.shoes??'#e8e2d8');box(l,sh,.33,.17,.5,0,-.65,.06,.06);box(l,nb?skin:M(o.sole??'#fff'),.35,.055,.52,0,-.735,.06,.02)}
       this.legs[k]=l;
       const a=grp(this.torso,q*.515,.64,0);box(a,top,.26,.6,.29,0,-.24,0,.07);box(a,skin,.235,.22,.26,0,-.62,0,.07);if(longCoat)box(a,top,.29,.09,.32,0,-.5,0,.03);
       a.hand=grp(a,0,-.7,0);this.arms[k]=a;
