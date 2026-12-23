@@ -22,6 +22,8 @@ Fifteen 1080x1920 history videos, drawn and scored entirely by code. No stock fo
 
 Also here: `eps/incursion`, a 52 s fiction short with no voice (a second Earth appears; the world reacts; the two touch). Original 12/8 ballad. Its `score.py` also writes `mix-sfx.wav`, effects only, for posting with a licensed song added in the app. Cuts sit on a 0.9 s beat, 3.6 s bars. The Earth itself is `lib/earth.js`.
 
+`eps/incursion2` is the darker remake: six long shots, an upside-down city overhead, no text. It uses the optional `grade` (contrast, teal shadows, amber highlights) and `rays` (light beams) a shot can return to `lib/main.js`; videos that don't return them look the same as before.
+
 Finished videos go to `out/` and are not committed.
 
 ## Change something
