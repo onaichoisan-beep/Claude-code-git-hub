@@ -20,6 +20,8 @@ Fifteen 1080x1920 history videos, drawn and scored entirely by code. No stock fo
 | `eps/petrov` | Stanislav Petrov, 1983 | 52 s | cold synth pulse, then dawn |
 | `eps/pepsi` | Pepsi's submarine deal, 1989 | 38 s | surf guitar and balalaika |
 
+Also here: `eps/incursion`, a 52 s fiction short with no voice (a second Earth appears; the world reacts; the two touch). Original 12/8 ballad. Its `score.py` also writes `mix-sfx.wav`, effects only, for posting with a licensed song added in the app. Cuts sit on a 0.9 s beat, 3.6 s bars. The Earth itself is `lib/earth.js`.
+
 Finished videos go to `out/` and are not committed.
 
 ## Change something

@@ -2,5 +2,5 @@ node_modules
 **/bundle.js
 **/parts
 *.mp4
-**/mix.wav
+**/mix*.wav
 **/__pycache__
