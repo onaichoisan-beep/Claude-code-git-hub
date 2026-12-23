@@ -1,0 +1,37 @@
+import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../lib'))
+from band import *
+# cold-war pulse in F# minor: hammered dulcimer, analog bass, low strings; opens to A major with horns when the balloon rises
+DU,AB,ST,HN,PN,CL,BX=0,1,2,3,4,5,6
+for c,p,r in((DU,15,60),(AB,39,25),(ST,48,75),(HN,60,75),(PN,0,65),(CL,71,65),(BX,10,65),(9,48,50)):prog(c,p,r)
+T1='c#5 f#5 a5 g#5 f#5 c#5 e5 d5 | b4 d5 f#5 e5 d5 b4 c#5:2'
+def pulse(a,b,ch='F#m D Bm C#7',u=.13,v=66,m=T1,dr='tick'):
+    back(a,b,ch,u,'ost',AB,None,v,dr=dr);back(a,b,ch,u,'pad',None,ST,v-16,c0=57)
+    if m:mel(DU,a,b,m,u,v+12)
+pulse(.02,s('a2')-.1,'F#m D A E',.13,68)
+b=s('a2')-.05;back(b,s('a3')-.1,'F#m C#7',.17,'march',AB,ST,62,dr='march',DRv=60);mel(HN,b,s('a3')-.1,'c#4:3 c#4 f#4:4 e4:2 d4:2 c#4:4',.17,72)
+c=s('a3')-.05;back(c,s('a4')-.1,'D A',.22,'pad',AB,ST,54,c0=66);mel(BX,c,s('a4')-.1,'a5 d6 f#6 a6 g#6 e6 c#6 a5',.22,62)
+d=s('a4')-.05;back(d,s('a5')-.1,'F#m Bm D E',.15,'oom',AB,DU,54,c0=60);mel(CL,d,s('a5')-.1,'c#5:2 f#5:2 a5:3 g#5 f#5:2 e5:2 d5:4',.15,68)
+e_=s('a5')-.05;x=w('a5','leaks')-.05;mel(CL,e_,x,'c#5 e5 a5',.17,70)
+for i in range(16):n(CL,x+i*.12,81-i,.13,72-i*2)
+f=s('a6')-.05;back(f,w('a6','short')-.05,'D A E',.13,'ost',AB,ST,62,dr='tick');mel(HN,w('a6','short'),s('a7')-.15,'c#4:2 b3:2 a3:4',.17,66,loop=False)
+g=s('a7')-.05;back(g,s('a8')-.1,'F#m F#m G G',.14,'tick',AB,None,70);
+for p,t in((54,g),(61,g+.8),(67,g+1.6)):n(ST,t,p,s('a8')-t-.1,54)
+h=s('a8')-.05;pulse(h,s('a9')-.1,'F#m D A E Bm C#7',.105,74,dr='rock')
+i0=s('a9')-.05;back(i0,s('a10')-.1,'D E',.15,'pad',AB,ST,62,per=8,c0=64);mel(PN,i0,s('a10')-.1,'a4 d5 f#5 a5 b4 e5 g#5 b5',.15,60);roll(s('a10')-.7,s('a10')-.05,47,30,86,.07)
+j=s('a10')-.05;back(j,s('a11')-.1,'A E F#m D',.13,'ost',AB,ST,82,dr='rock',c0=66);mel(HN,j,s('a11')-.1,'e4:2 a4:4 b4:2 c#5:4 b4:2 g#4:2 a4:4 f#4:4',.13,98);mel(DU,j,s('a11')-.1,'a5 c#6 e6 c#6 g#5 b5 e6 b5',.13,72)
+k=w('a11','runs')-.1;q=w('a11','crash')
+for z in range(int((q-k)/.09)):n(BX,k+z*.09,88-z,.1,66)
+hit(q,'F#m',(AB,ST),.4,88);n(PN,q+.7,42,1.4,50)
+l=s('a12')-.05;n(AB,l,42,s('a13')-l-.1,42);n(ST,l,54,s('a13')-l-.1,40);n(ST,l+.4,61,s('a13')-l-.5,38);mel(PN,w('a12','are')-.05,e('a12'),'c#5 f#5 g#5',.24,58,loop=False)
+m=s('a13')-.05;hit(m,'A',(HN,ST,AB),.5,98);back(m+.5,D-.55,'D A',.115,'rock',AB,ST,82,dr='rock',c0=66);mel(DU,m+.5,D-.55,'f#6 e6 d6 a5 c#6 b5 a5 e5',.115,84);hit(D-.5,'A',(HN,ST,AB),.45,100)
+mus=gate(render_score(),[(q+.45,l-.02,.3),(e('a12')+.05,m-.03,.0)])
+def burner(d):return fade(bp(noise(d),200,2600)*(1+.3*np.sin(2*np.pi*13*tt(d))),.06,.2)
+put(.2,burner(1.4),.13);put(2.0,burner(1.2),.12);feet(b,c-.1,.38,.25,140);put(b+.8,vox(300,220,.16,.6,300,2200),.18);put(b+1.1,vox(300,220,.16,.6,300,2200),.18)
+put(c,wind(1.6,420),.06);rep(d,e_-.1,.075,lambda:bp(noise(.03),1500,6000)*np.exp(-tt(.03)*120),.3,.1,0);put(x-.1,fade(bp(noise(1.6),700,5000)*np.linspace(1,.1,int(1.6*SR)),.03,.5),.16)
+put(w('a6','short'),thunk(80),.7);put(w('a6','short')+.1,creak(.5),.2);put(g,wind(2,350),.07);put(g+.5,growl(.7),.22)
+rep(h,w('a8','buying')-.1,.05,lambda:bp(noise(.025),1500,6000)*np.exp(-tt(.025)*140),.3,.1,0)
+for z in range(4):put(w('a8','buying')+z*.3,whoosh(.2,500,2000),.12)
+put(i0,burner(s('a10')-i0),.12);put(j,burner(1.5),.17);put(w('a10','searchlights')-.05,siren(1.6,380,760,.5),.05)
+put(k,wind(q-k,700),.2);put(q,boom(.9,60,5),.6);put(q+.05,creak(.7,140),.3);put(q+.1,clack(),.4);feet(w('a12','walk'),w('a12','are')-.1,.36,.3)
+put(m,crowd(D-m,1,3000),.12)
+finish(mus,.05,.3)
