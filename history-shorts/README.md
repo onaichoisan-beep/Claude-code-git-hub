@@ -1,6 +1,6 @@
 # History shorts
 
-Fifteen 1080x1920 history videos, drawn and scored entirely by code. No stock footage, no paid tools.
+Thirty-five 1080x1920 history videos, drawn and scored entirely by code. No stock footage, no paid tools.
 
 | Folder | Topic | Length | Music |
 |---|---|---|---|
@@ -19,6 +19,26 @@ Fifteen 1080x1920 history videos, drawn and scored entirely by code. No stock fo
 | `eps/erfurt` | Erfurt latrine disaster, 1184 | 32 s | mock-solemn medieval court |
 | `eps/petrov` | Stanislav Petrov, 1983 | 52 s | cold synth pulse, then dawn |
 | `eps/pepsi` | Pepsi's submarine deal, 1989 | 38 s | surf guitar and balalaika |
+| `eps/mike` | Mike the headless chicken, 1945 | 37 s | harmonica barn dance |
+| `eps/whale` | Oregon's exploding whale, 1970 | 34 s | 70s funk |
+| `eps/beavers` | Idaho drops 76 beavers by parachute, 1948 | 39 s | scout march with bassoon |
+| `eps/boxbrown` | Henry Box Brown mails himself to freedom, 1849 | 48 s | solo cello, then a hymn |
+| `eps/popetrial` | The trial of a dead pope, 897 | 34 s | organ and harpsichord |
+| `eps/juliane` | Juliane Koepcke falls two miles, 1971 | 48 s | piano and kalimba |
+| `eps/onoda` | Hiroo Onoda keeps fighting until 1974 | 53 s | shakuhachi, koto and taiko |
+| `eps/lawnchair` | Lawnchair Larry, 1982 | 43 s | 80s synth-pop |
+| `eps/pigwar` | The Pig War, 1859 | 42 s | fife jig against an oboe minuet |
+| `eps/poonlim` | Poon Lim, 133 days on a raft, 1942 | 42 s | bandoneon and ukulele |
+| `eps/balloon` | East German balloon escape, 1979 | 43 s | dulcimer and pulsing bass |
+| `eps/chicago` | Chicago lifts itself up, 1850s-60s | 44 s | parlour ragtime |
+| `eps/batbomb` | The bat bomb, 1943 | 41 s | minor swing |
+| `eps/lightning` | Roy Sullivan, struck seven times | 37 s | surf-western guitar |
+| `eps/cooper` | D. B. Cooper, 1971 | 46 s | after-hours vibraphone jazz |
+| `eps/goat` | The Gävle goat | 41 s | Swedish polska with sleigh bells |
+| `eps/rabbits` | Napoleon and the rabbits, 1807 | 40 s | mock-Classical overture |
+| `eps/deadspy` | Operation Mincemeat, 1943 | 51 s | spy film brass and strings |
+| `eps/traincrash` | The Crash at Crush, 1896 | 45 s | Texas two-step with train rhythm |
+| `eps/spycat` | Acoustic Kitty, 1960s | 40 s | lounge-spy bongos and flute |
 
 Also here: `eps/incursion`, a 52 s fiction short with no voice (a second Earth appears; the world reacts; the two touch). Original 12/8 ballad. Its `score.py` also writes `mix-sfx.wav`, effects only, for posting with a licensed song added in the app. Cuts sit on a 0.9 s beat, 3.6 s bars. The Earth itself is `lib/earth.js`.
 
@@ -32,6 +52,8 @@ Finished videos go to `out/` and are not committed.
 - **Picture:** edit `eps/<ep>/ep.js`, preview with `./sheet.sh <ep>`, then `./render.sh <ep>` (about 6 minutes on 4 cores).
   `./lib/peek.sh <ep> 1.2,3.4` draws only the moments you name.
 - **Music or sound:** edit `eps/<ep>/score.py`, then `./remix.sh <ep>`. This keeps the rendered picture.
+- **Fix a few seconds:** `./lib/patch.sh <ep> 5-8 24-26` re-renders only the chunks that cover those seconds.
+- **New episode:** write the shots with the shared shelf in `lib/stock.js` and the score with `lib/band.py`; `lib/mkep.py` fills in the imports.
 - **Check:** `./lib/check.sh <ep>` prints size, loudness, black frames and what a speech recogniser hears. `lib/hear.py` does only the last part.
 
 Needs: Node with Playwright, `npm install`, ffmpeg, fluidsynth with a FluidR3 soundfont, and Python with numpy, scipy, soundfile, mido and faster-whisper.
@@ -43,6 +65,10 @@ These phrases are hedged because the sources are: "reportedly painted the tank b
 Same for the second batch: truce "much of the front" and "some letters mention" football; marathon nap "reportedly"; Mona Lisa "partly because" and "reportedly hides her"; Lustig only "tries" the second sale; Ghost Army "about 30,000"; Wojtek "reportedly loves beer" and "soldiers said"; Erfurt king "reportedly" in the window; Petrov "may have"; Pepsi "made a deal for", the sixth-biggest-navy line is called a myth, and the boss "reportedly told". Newspapers, papers, ID cards and signs in the pictures are illustrations.
 
 Main sources for the second batch: Imperial War Museums, Smithsonian, NPR, History.com, 64 Parishes, toureiffel.paris, ghostarmy.org, Foreign Policy, Wikipedia.
+
+Third batch: whale "they say"; Larry's reason is his own quote; Poon Lim's record line is his own quote; lightning says nothing about how he later died; goat's arrow is "reportedly" by Santa; the rabbits end with "one of his generals told it" because the story comes from a memoir; "at least two" killed at Crush, and "reportedly" hired back; Acoustic Kitty gives both versions of the taxi story because former officers disagree. Letters, reports, ID cards and maps in the pictures are illustrations.
+
+Looked up for the third batch: Wikipedia (Gävle goat, Crash at Crush, Raising of Chicago, beaver drop, balloon escape, Lawnchair Larry, bat bomb, Henry Box Brown), the Texas Historical Commission marker for Crush, Smithsonian, National Geographic, National Park Service. The other twelve scripts were written from general knowledge and have not been checked line by line; check them before posting where accuracy matters.
 
 ## Licences
 
