@@ -68,7 +68,7 @@ Main sources for the second batch: Imperial War Museums, Smithsonian, NPR, Histo
 
 Third batch: whale "they say"; Larry's reason is his own quote; Poon Lim's record line is his own quote; lightning says nothing about how he later died; goat's arrow is "reportedly" by Santa; the rabbits end with "one of his generals told it" because the story comes from a memoir; "at least two" killed at Crush, and "reportedly" hired back; Acoustic Kitty gives both versions of the taxi story because former officers disagree. Letters, reports, ID cards and maps in the pictures are illustrations.
 
-Looked up for the third batch: Wikipedia (Gävle goat, Crash at Crush, Raising of Chicago, beaver drop, balloon escape, Lawnchair Larry, bat bomb, Henry Box Brown), the Texas Historical Commission marker for Crush, Smithsonian, National Geographic, National Park Service. The other twelve scripts were written from general knowledge and have not been checked line by line; check them before posting where accuracy matters.
+Looked up for the third batch: Wikipedia (Gävle goat, Crash at Crush, Raising of Chicago, beaver drop, balloon escape, Lawnchair Larry, bat bomb, Henry Box Brown), the Texas Historical Commission marker for Crush, Smithsonian, National Geographic, National Park Service. The other twelve were written from memory, then their main claims were checked against Wikipedia (rabbits: a web search of several articles). Two rest on thin evidence: nobody else saw Sullivan's strikes happen, and Onoda's islanders are "up to 30" and alleged in some accounts. A few small details, such as Koepcke's one sandal, were not found in that check.
 
 ## Licences
 
