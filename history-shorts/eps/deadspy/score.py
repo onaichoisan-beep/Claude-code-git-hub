@@ -1,0 +1,32 @@
+import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../lib'))
+from band import *
+# wartime spy film in F minor: low brass, clarinet, ticking strings; a plain Welsh-hymn-like tune for strings at the end (own melody)
+BR,CL,ST,CB,HN,PZ,HP,CH=0,1,2,3,4,5,6,7
+for c,p,r in((BR,61,60),(CL,71,65),(ST,48,80),(CB,43,50),(HN,60,75),(PZ,45,50),(HP,46,70),(CH,14,80),(9,48,50)):prog(c,p,r)
+SP='f3:2 ab3 c4 e4:2 eb4:2 | d4 db4 c4:2 ab3 bb3 g3:2'
+def spy(a,b,ch='Fm Fm Db C7',u=.15,v=62,c=CL,m=SP,mv=78,tr=12,dr='tick'):
+    back(a,b,ch,u,'tick',CB,None,v,dr=dr);back(a,b,ch,u,'stab',None,PZ,v-10,c0=62);m and mel(c,a,b,m,u,mv,tr=tr)
+n(CH,.05,41,2.2,72);back(.02,s('a2')-.1,'Fm Db',.24,'pad',CB,ST,56,c0=56);mel(HN,.3,s('a2')-.1,'c4:2 f4:3 e4 eb4:4',.22,76,loop=False)
+b=s('a2')-.05;back(b,s('a3')-.1,'Fm Bbm C7',.17,'march',CB,BR,58,dr='snr',DRv=46);mel(HN,b,s('a3')-.1,'c4:2 f4:2 ab4:3 g4 | bb4:2 ab4 g4 f4:4 | e4:2 g4:2 c5:4',.17,76)
+c=s('a3')-.05;k=w('a3','turn')-.2;back(c,k,'Fm',.25,'pad',CB,ST,48,c0=56);mel(CL,c,k,'c4:3 b3 c4:4',.25,58);spy(k,s('a4')-.1)
+d=s('a4')-.05;spy(d,s('a5')-.1,'Fm C7')
+e_=s('a5')-.05;back(e_,s('a6')-.1,'Db Ab Bbm C7',.17,'oom',PZ,HP,56,c0=62);mel(CL,e_,s('a6')-.1,'ab4:2 f4 db5:3 c5:2 | eb5:2 c5 ab4:5 | f4 g4 ab4 bb4 db5:2 c5:2 | bb4:2 g4:2 e4:4',.17,74)
+for t in(w('a5','theatre'),w('a5','love'),w('a5','photo')):n(HP,t-.05,84,.5,74);n(HP,t+.02,89,.5,68)
+f=s('a6')-.05;g=w('a6','greece')-.1;spy(f,g,'Fm Db',.14,66);hit(g,'Fm',(BR,ST,CB),.5,94)
+h=s('a7')-.05;back(h,s('a8')-.1,'Fm Db Bbm C',.22,'arp',CB,HP,54,c0=60);mel(ST,h,s('a8')-.1,'c5:4 ab4:4 f4:4 g4:4',.22,62)
+i0=s('a8')-.05;l=w('a8','letters')-.1;back(i0,l,'Db C',.17,'pad',CB,ST,54);mel(CL,i0,l,'f5 e5 f5 ab5 g5:2 e5:2',.15,70);spy(l,s('a9')-.1,mv=84)
+m=s('a9')-.05;q=w('a9','sends')-.1;back(m,q,'Fm C7',.16,'march',CB,BR,60,dr='march',DRv=54);mel(BR,q,s('a10')-.1,'f3 f3 c4:2 ab3 g3 f3:2',.13,92)
+o=s('a10')-.05;y=w('a10','in')-.1;back(o,s('a11')-.15,'F Bb C F',.13,'march',CB,BR,74,dr='march',DRv=70,c0=62);mel(HN,o,s('a11')-.15,'c4 f4:2 a4 c5:4 | d5:2 c5 bb4 a4:4 | g4:2 c5:2 e5:4 | f5:8',.13,96)
+p=s('a11')-.05;HY='c5:2 f5:3 g5 a5:2 | bb5:2 a5:2 g5:4 | a5:2 f5:2 d5:3 e5 | f5:8'
+back(p,s('a12')-.05,'Fm Db',.24,'pad',CB,ST,50,c0=58);mel(HN,p,s('a12')-.05,'c4:4 f4:4 eb4:4 db4:4',.24,60)
+r=s('a12')-.05;back(r,s('a13')-.1,'F Bb F C',.2,'pad',CB,ST,54,c0=60);mel(CL,r,s('a13')-.1,HY,.2,72)
+t=s('a13')-.05;back(t,D-.9,'Bb C',.2,'pad',CB,ST,62,c0=60);mel(ST,t,D-.9,'d5:2 f5:2 bb5:4 c6:2 bb5:2 g5:4',.2,78,loop=False)
+for q_ in(41,53,60,65,69,77):n(ST,D-.85,q_,.8,64);n(HP,D-.85,q_+12,.8,50)
+n(CH,D-.85,53,.8,66)
+mus=render_score()
+put(0,waves(b),.18);put(0,wind(b,350),.05);put(b+.2,paper(.4),.2);put(k,thunk(120),.25);put(d+.1,paper(.35),.35);put(d+.2,thunk(170),.35)
+for t_ in(w('a5','theatre'),w('a5','love'),w('a5','photo')):put(t_-.1,paper(.3),.35)
+put(f+.05,clack(),.5);put(w('a6','fake')-.2,creak(.35,170),.25);put(w('a6','fake'),paper(.4),.35)
+put(h,waves(i0-h,.4),.22);put(h+.2,fade(rumble(i0-h-.4,40,120),.4,.5),.18);put(w('a7','go')-.05,splash(.9),.5);put(i0,waves(m-i0,.4),.16);put(i0+.3,gullc(),.05,.5);put(i0+.35,gasp(),.18);put(l,paper(.4),.35)
+put(q,vox(220,150,.3,.7,300,2200,.2),.16);feet(q+.2,o-.1,.22,.25,150);put(o,waves(p-o,.5),.10);put(o+.45,clang(200,.7),.3,-.4);put(o+.55,clang(180,.7),.3,.4);feet(o+.6,p-.1,.13,.4,150);put(p,wind(r-p,350),.06);put(r,rainy(t-r),.13);put(t,bird(2700),.08,.4);put(t+1.0,bird(2300),.06,-.4)
+finish(mus,.05,.5)
