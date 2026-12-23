@@ -73,7 +73,7 @@ Sources: Drive folder "money spent" (old clips + `NEW_Dec`) and the new 2nd-year
 | `lab-hall-pan` | B | 0 | 5.9 s | IMG_7987 (newbrolls2nd year) |  |
 | `lab-hall-walk-to-bench` | B | 1 | 3.8 s | 5D64FC48 (CollegeNMCH) | shaky |
 | `lab-reagent-bottle-in-hand` | B | 0 | 5.2 s | IMG_7982 (newbrolls2nd year) |  |
-| `lab-spirit-lamp-topview` | B | 0 | 3.7 s | IMG_7977 (newbrolls2nd year) |  |
+| `lab-spirit-lamp-topview` | B | 0 | 3.7 s | IMG_7977 (newbrolls2nd year) | FILMED UPSIDE DOWN: always add "transpose": "1,transpose=1" |
 | `lab-testtube-holder-close` | B | 0 | 7.1 s | IMG_7985 (newbrolls2nd year) |  |
 | `lab-testtube-over-flame-1` | B | 0 | 3.1 s | IMG_7983 (newbrolls2nd year) |  |
 
@@ -139,7 +139,7 @@ Sources: Drive folder "money spent" (old clips + `NEW_Dec`) and the new 2nd-year
 | `campus-building-trees-sun` | B | 0 | 6.6 s | IMG_7930 (newbrolls2nd year) |  |
 | `campus-buildings-driveway` | B | 0 | 1.9 s | IMG_7855 (newbrolls2nd year) | short |
 | `campus-night-lit-college` | C | 13 | 2.2 s | E56BD187 (CollegeNMCH) | OVERUSED (13x) |
-| `campus-old-building-trees` | B | 0 | 4.3 s | IMG_7871 (newbrolls2nd year) | old heritage building |
+| `campus-old-building-trees` | B | 0 | 4.3 s | IMG_7871 (newbrolls2nd year) | FILMED UPSIDE DOWN: always add "transpose": "1,transpose=1" |
 | `campus-palm-tilt-to-building` | B | 0 | 3.7 s | IMG_7904 (newbrolls2nd year) |  |
 | `campus-playground-evening-pan` | B | 0 | 3.4 s | 8D7244A6 (newbrolls2nd year) | motion blur mid-pan |
 | `campus-tree-lined-road` | B | 0 | 6.3 s | IMG_7974 (newbrolls2nd year) |  |

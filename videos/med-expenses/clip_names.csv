@@ -20,7 +20,7 @@ campus-buildings-driveway,IMG_7855,IMG_7855.MOV,newbrolls2nd year,1.9,B,0,short
 campus-college-sign-building,IMG_6261,IMG_6261.MOV,CollegeNMCH,2.4,C,10,OVERUSED
 campus-golden-hour-building,IMG_7954,IMG_7954.MOV,newbrolls2nd year,5.9,A,0,
 campus-night-lit-college,E56BD187-34C6-451D-AA4E-0B03F0C9EF80,E56BD187-34C6-451D-AA4E-0B03F0C9EF80.mp4,CollegeNMCH,2.2,C,13,OVERUSED (13x)
-campus-old-building-trees,IMG_7871,IMG_7871.MOV,newbrolls2nd year,4.3,B,0,old heritage building
+campus-old-building-trees,IMG_7871,IMG_7871.MOV,newbrolls2nd year,4.3,C,0,"FILMED UPSIDE DOWN: always add ""transpose"": ""1,transpose=1"""
 campus-palm-lane-evening,IMG_7941,IMG_7941.MOV,newbrolls2nd year,4.2,A,0,
 campus-palm-lane-short,IMG_7940,IMG_7940.MOV,newbrolls2nd year,1.1,C,0,"1 s, face edge"
 campus-palm-tilt-to-building,IMG_7904,IMG_7904.MOV,newbrolls2nd year,3.7,B,0,
@@ -68,7 +68,7 @@ lab-hall-walk-to-bench,5D64FC48-2FF9-49ED-BE3A-9D856C66A865,5D64FC48-2FF9-49ED-B
 lab-lighting-spirit-lamp-wide,IMG_7976,IMG_7976.MOV,newbrolls2nd year,19.2,A,0,"19 s biochem practical, flame"
 lab-pouring-into-testtube,IMG_7978,IMG_7978.MOV,newbrolls2nd year,11.5,A,0,
 lab-reagent-bottle-in-hand,IMG_7982,IMG_7982.MOV,newbrolls2nd year,5.2,B,0,
-lab-spirit-lamp-topview,IMG_7977,IMG_7977.MOV,newbrolls2nd year,3.7,B,0,
+lab-spirit-lamp-topview,IMG_7977,IMG_7977.MOV,newbrolls2nd year,3.7,B,0,"FILMED UPSIDE DOWN: always add ""transpose"": ""1,transpose=1"""
 lab-testtube-holder-close,IMG_7985,IMG_7985.MOV,newbrolls2nd year,7.1,B,0,
 lab-testtube-over-flame-1,IMG_7983,IMG_7983.MOV,newbrolls2nd year,3.1,B,0,
 lab-testtube-over-flame-2,IMG_7984,IMG_7984.MOV,newbrolls2nd year,8.1,A,0,"close, steady"

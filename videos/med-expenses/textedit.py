@@ -141,7 +141,9 @@ for i, s in enumerate(SHOTS):
                 bh = int(FW * 9 / 16) // 2 * 2
                 vf += [f"crop={FW}:{bh}:0:(ih-{bh})*{s.get('by', .5)}", f"pad={FW}:{FH}:0:(oh-ih)/2:black"]
             if s.get("fit"):   # whole landscape/rotated frame, centred over a blurred copy: no crop, no zoom
-                pre = ([f"transpose={s['transpose']}"] if "transpose" in s else []) + [f"scale={FW}:-2"]
+                fz = s.get("fz", 1.0)   # fit zoom: >1 enlarges the landscape strip, cropping its sides (cx picks which part)
+                pre = ([f"transpose={s['transpose']}"] if "transpose" in s else []) + [f"scale={int(FW * fz) // 2 * 2}:-2"] + (
+                    [f"crop={FW}:ih:(iw-{FW})*{s.get('cx', .5)}:0"] if fz > 1 else [])
                 post = (f"split[fa][fb];[fa]scale={FW}:{FH}:force_original_aspect_ratio=increase,crop={FW}:{FH},"
                         f"boxblur=40:4,eq=brightness=-0.08[fbg];[fbg][fb]overlay=(W-w)/2:(H-h)/2,setpts=PTS/{sp},fps={FPS},setsar=1")
                 span = ["-ss", str(sin), "-t", f"{d * sp + 0.2:.3f}", "-i", src]
