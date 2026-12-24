@@ -1,0 +1,72 @@
+[
+ [
+  "a1",
+  "N",
+  "He owned 10% of Apple. And he sold it for $800.",
+  0.32,
+  "He owned ten percent of Apple. And he sold it for eight hundred dollars."
+ ],
+ [
+  "a2",
+  "N",
+  "It's 1976. Two guys named Steve start a company.",
+  0.32,
+  "It's nineteen seventy six. Two guys named Steve start a company."
+ ],
+ [
+  "a3",
+  "N",
+  "They bring in Ronald Wayne. The grown up.",
+  0.32
+ ],
+ [
+  "a4",
+  "N",
+  "He writes the contract. He even draws the first logo.",
+  0.32
+ ],
+ [
+  "a5",
+  "N",
+  "But if it fails, he's the one with stuff to lose.",
+  0.32
+ ],
+ [
+  "a6",
+  "N",
+  "So after 12 days, he quits.",
+  0.32,
+  "So after twelve days, he quits."
+ ],
+ [
+  "a7",
+  "N",
+  "Today, a share like that could be worth hundreds of billions.",
+  0.32
+ ],
+ [
+  "a8",
+  "N",
+  "And it gets worse. He kept his copy of the contract. And sold it for $500.",
+  0.32,
+  "And it gets worse. He kept his copy of the contract. And sold it for five hundred dollars."
+ ],
+ [
+  "a9",
+  "N",
+  "Years later, it sold again. For two and a half million.",
+  0.32
+ ],
+ [
+  "a10",
+  "N",
+  "He says he doesn't regret leaving Apple.",
+  0.32
+ ],
+ [
+  "a11",
+  "N",
+  "The contract? Yeah. That one hurts.",
+  0.8
+ ]
+]

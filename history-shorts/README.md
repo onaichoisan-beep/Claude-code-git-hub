@@ -1,6 +1,6 @@
 # History shorts
 
-Thirty-eight 1080x1920 videos (36 true stories and 2 "what if" science shorts), drawn and scored entirely by code. No stock footage, no paid tools.
+Forty-five 1080x1920 videos (40 true stories and 5 "what if" science shorts), drawn and scored entirely by code. No stock footage, no paid tools.
 
 | Folder | Topic | Length | Music |
 |---|---|---|---|
@@ -42,6 +42,13 @@ Thirty-eight 1080x1920 videos (36 true stories and 2 "what if" science shorts), 
 | `eps/jet` | The Pepsi fighter jet, 1996 | 41 s | 90s slap-bass funk |
 | `eps/nosun` | What if the Sun went out? | 45 s | steel drums that die, then celesta and choir |
 | `eps/hole` | What if you fell through the Earth? | 38 s | 50s sci-fi cha-cha |
+| `eps/nomoon` | What if the Moon disappeared? | 37 s | music-box waltz with a mouse bossa nova |
+| `eps/stopspin` | What if Earth stopped spinning for one second? | 32 s | disco that slams to a stop |
+| `eps/vanish` | What if every human vanished? | 38 s | doo-wop on an old record |
+| `eps/landfill` | The hard drive with 8,000 bitcoin in the dump, 2013 | 36 s | New Orleans street band |
+| `eps/pizza` | 10,000 bitcoin for two pizzas, 2010 | 33 s | Italian tarantella |
+| `eps/wayne` | The man who sold 10% of Apple for $800, 1976 | 36 s | 70s soft rock |
+| `eps/paperclip` | One red paperclip traded up to a house, 2005 | 39 s | whistled folk stomp |
 
 Also here: `eps/incursion`, a 52 s fiction short with no voice (a second Earth appears; the world reacts; the two touch). Original 12/8 ballad. Its `score.py` also writes `mix-sfx.wav`, effects only, for posting with a licensed song added in the app. Cuts sit on a 0.9 s beat, 3.6 s bars. The Earth itself is `lib/earth.js`.
 
@@ -74,6 +81,12 @@ Third batch: whale "they say"; Larry's reason is his own quote; Poon Lim's recor
 Looked up for the third batch: Wikipedia (Gävle goat, Crash at Crush, Raising of Chicago, beaver drop, balloon escape, Lawnchair Larry, bat bomb, Henry Box Brown), the Texas Historical Commission marker for Crush, Smithsonian, National Geographic, National Park Service. The other twelve were written from memory, then their main claims were checked against Wikipedia (rabbits: a web search of several articles). Two rest on thin evidence: nobody else saw Sullivan's strikes happen, and Onoda's islanders are "up to 30" and alleged in some accounts. A few small details, such as Koepcke's one sandal, were not found in that check.
 
 Jet: the cheque was $700,008.50 and the jet about $37 million (Wikipedia, Leonard v. Pepsico). Nosun: temperatures from Popular Science, 2008; "most of the world is frozen" means the average is below 0°F; the Moon going dark a second or two later is light-travel arithmetic. Hole: "after 38 minutes" and "almost 18,000 miles an hour" are Klotz's figures (arXiv 1308.1342) and ignore air and heat, which the script says. The penguins, the quilt and the crabs' dinner are jokes.
+
+Nomoon: tides, turtles and the tilt are from [Live Science](https://www.livescience.com/55477-what-if-the-moon-disappeared.html), [Astronomy](https://www.astronomy.com/science/what-if-the-moon-disappeared-tomorrow/) and [Space.com](https://space.com/33513-what-if-the-moon-disappeared.html); the owl and mice, and ice reaching the jungle, are illustration. Stopspin: speeds, wind and ocean are from [Astronomy](https://www.astronomy.com/science/what-happens-if-earth-stops-rotating/) and [Discover](https://www.discovermagazine.com/what-would-happen-if-the-earth-stopped-spinning-42324); those articles cover a full stop, so the one-second version and the safe-ish pole are reasoning, and the penguin is a joke. Vanish follows [The World Without Us](https://en.wikipedia.org/wiki/The_World_Without_Us) (also [NPR](https://www.npr.org/2007/09/08/14194915/nobody-home-earth-without-man-would-recover)); "day 3", "year 1", "year 50" and "year 300" are round figures for its ranges, and one summary of the book gives pet dogs worse odds than the pack here.
+
+Landfill ([Wikipedia](https://en.wikipedia.org/wiki/Bitcoin_buried_in_Newport_landfill)): the $700,000,000 stamp is a round figure near the late-2024 price and moves with bitcoin; he said in August 2025 that he had given up the dig. Pizza ([Fortune](https://fortune.com/article/pizza-bitcoin-day-story-laszlo-hanyecz-papa-johns-pizzas-value/), [Nasdaq](https://www.nasdaq.com/articles/bitcoin-pizza-day-15-years-10000-btc-bought-two-pizzas-and-changed-everything)): "$60 million a slice" assumes 16 slices and a total just over $1 billion. Wayne ([Wikipedia](https://en.wikipedia.org/wiki/Ronald_Wayne), [Fortune](https://fortune.com/2025/12/12/apple-cofounder-ronald-wayne-sold-10-percent-stake-early-today-worth-400-billion-steve-jobs-steve-wozniak/)): he got another $1,500 a year later, and Wozniak disputes the 12 days; the contract made $1.59 million in 2011 and $2.5 million in 2026. The drawing of the first logo is a simplified redraw. Paperclip ([Wikipedia](https://en.wikipedia.org/wiki/One_red_paperclip)): the video skips four of the 14 trades. These four are about real, living people: keep edits respectful.
+
+`lib/extra.js` holds props shared by these seven: starfield, coins, courtroom and gavel, penguin, dog, smiling Moon.
 
 ## Licences
 
