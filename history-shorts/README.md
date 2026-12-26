@@ -54,6 +54,8 @@ Also here: `eps/incursion`, a 52 s fiction short with no voice (a second Earth a
 
 `eps/incursion2` is the darker remake: six long shots, an upside-down city overhead, no text. It uses the optional `grade` (contrast, teal shadows, amber highlights) and `rays` (light beams) a shot can return to `lib/main.js`; videos that don't return them look the same as before.
 
+`eps/worlds` ("Leave the light on", 27 s) has its own engine, because it is one unbroken shot through textured block worlds: `vox.js` (block terrain, pixel textures, lantern light), `lands.js` (harbour and snow village), `planet.js` (block planets that split into plates), `people.js`, `words.js` (words built from glowing blocks) and `main.js` (camera, timing, picture finish). `build.sh` uses an episode's own `main.js` when it has one. `QS='&nowords=1'` renders it without the words, and `score.py` also writes `mix-sfx.wav`, for posting with a licensed song added in the app.
+
 Finished videos go to `out/` and are not committed.
 
 ## Change something
