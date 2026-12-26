@@ -1,0 +1,285 @@
+{
+ "segments": [
+  {
+   "id": "01",
+   "part": "HOOK",
+   "clip": "IMG_1592",
+   "in": 0.95,
+   "out": 8.15,
+   "audio": "sync",
+   "label": "Host: 'Hu nano hato ne tyare mane mari maa na haath na dhokla bau j bhavta... tamaru pan avu j che ne?'"
+  },
+  {
+   "id": "02",
+   "part": "HOOK",
+   "clip": "IMG_1599",
+   "in": 2.15,
+   "out": 5.85,
+   "audio": "sync",
+   "label": "Woman: 'Aavo, e taste ni yaado ne fari taaji kariye' (leftover 'karu to' + 2 s pause cut)"
+  },
+  {
+   "id": "03",
+   "part": "KHAMAN BATTER",
+   "clip": "IMG_1600",
+   "in": 1.5,
+   "out": 5.0,
+   "audio": "mute",
+   "label": "Spices + oil going into the besan (landscape, cropped on the bowl)",
+   "xcrop": 0.32
+  },
+  {
+   "id": "04",
+   "part": "KHAMAN BATTER",
+   "clip": "IMG_1601",
+   "in": 0.0,
+   "out": 2.0,
+   "audio": "mute",
+   "label": "Coriander on top of the dry mix (landscape, cropped)",
+   "xcrop": 0.39
+  },
+  {
+   "id": "05",
+   "part": "KHAMAN BATTER",
+   "clip": "IMG_1602",
+   "in": 0.0,
+   "out": 3.5,
+   "audio": "amb",
+   "label": "Water poured into the bowl"
+  },
+  {
+   "id": "06",
+   "part": "KHAMAN BATTER",
+   "clip": "IMG_1603",
+   "in": 0.5,
+   "out": 4.5,
+   "audio": "mute",
+   "label": "Mixing the batter by hand"
+  },
+  {
+   "id": "07",
+   "part": "KHAMAN BATTER",
+   "clip": "IMG_1604",
+   "in": 0.0,
+   "out": 3.4,
+   "audio": "mute",
+   "label": "Beating the batter smooth"
+  },
+  {
+   "id": "08",
+   "part": "INTO THE STEAMER",
+   "clip": "IMG_1605",
+   "in": 0.0,
+   "out": 3.3,
+   "audio": "amb",
+   "label": "Batter poured into the steamer plate"
+  },
+  {
+   "id": "09",
+   "part": "INTO THE STEAMER",
+   "clip": "IMG_1606",
+   "in": 0.0,
+   "out": 2.5,
+   "audio": "mute",
+   "label": "Pouring, second angle"
+  },
+  {
+   "id": "10",
+   "part": "INTO THE STEAMER",
+   "clip": "IMG_1617",
+   "in": 0.4,
+   "out": 4.0,
+   "audio": "sync",
+   "label": "Woman pours: 'Dar kalake be kalake live j banaviye'"
+  },
+  {
+   "id": "11",
+   "part": "STEAMING",
+   "clip": "IMG_1607",
+   "in": 0.0,
+   "out": 4.3,
+   "audio": "mute",
+   "label": "Batter in the steamer, lid goes on"
+  },
+  {
+   "id": "12",
+   "part": "STEAMING",
+   "clip": "IMG_1608",
+   "in": 0.3,
+   "out": 5.0,
+   "audio": "amb",
+   "label": "Lid off: steam, khaman risen"
+  },
+  {
+   "id": "13",
+   "part": "STEAMING",
+   "clip": "IMG_1609",
+   "in": 1.0,
+   "out": 4.0,
+   "audio": "mute",
+   "label": "Close on the spongy khaman"
+  },
+  {
+   "id": "14",
+   "part": "WHITE DHOKLA",
+   "clip": "IMG_1615",
+   "in": 0.0,
+   "out": 2.48,
+   "audio": "mute",
+   "label": "White dhokla batter in the steamer, close"
+  },
+  {
+   "id": "15",
+   "part": "WHITE DHOKLA",
+   "clip": "IMG_1613",
+   "in": 0.8,
+   "out": 3.6,
+   "audio": "mute",
+   "label": "Lid goes on"
+  },
+  {
+   "id": "16",
+   "part": "WHITE DHOKLA",
+   "clip": "IMG_1614",
+   "in": 0.0,
+   "out": 3.0,
+   "audio": "sync",
+   "label": "Lid off with steam: 'Ej desi reet ane ej desi taste'"
+  },
+  {
+   "id": "17",
+   "part": "MASALA DHOKLA",
+   "clip": "IMG_1618",
+   "in": 0.3,
+   "out": 4.3,
+   "audio": "mute",
+   "label": "Coriander sprinkled on the batter"
+  },
+  {
+   "id": "18",
+   "part": "MASALA DHOKLA",
+   "clip": "IMG_1619",
+   "in": 0.8,
+   "out": 5.5,
+   "audio": "mute",
+   "label": "Red chilli sprinkled on top"
+  },
+  {
+   "id": "19",
+   "part": "MASALA DHOKLA",
+   "clip": "IMG_1622",
+   "in": 0.6,
+   "out": 6.5,
+   "audio": "amb",
+   "label": "Lid off: steam, topped dhokla ready"
+  },
+  {
+   "id": "20",
+   "part": "CUT + TADKA",
+   "clip": "IMG_1626",
+   "in": 1.0,
+   "out": 8.0,
+   "audio": "mute",
+   "label": "Cutting the khaman into squares"
+  },
+  {
+   "id": "21",
+   "part": "CUT + TADKA",
+   "clip": "IMG_1627",
+   "in": 0.0,
+   "out": 4.4,
+   "audio": "mute",
+   "label": "Cut squares"
+  },
+  {
+   "id": "22",
+   "part": "CUT + TADKA",
+   "clip": "IMG_1616",
+   "in": 0.0,
+   "out": 2.7,
+   "audio": "amb",
+   "label": "Tadka: chillies + mustard seeds sizzling"
+  },
+  {
+   "id": "23",
+   "part": "CUT + TADKA",
+   "clip": "IMG_1629",
+   "in": 0.0,
+   "out": 6.0,
+   "audio": "amb",
+   "label": "Tadka poured over the khaman, mixed"
+  },
+  {
+   "id": "24",
+   "part": "CUT + TADKA",
+   "clip": "IMG_1630",
+   "in": 0.5,
+   "out": 5.0,
+   "audio": "mute",
+   "label": "Tossed khaman in the bowl (off-camera chatter after 5.5 s, cut)"
+  },
+  {
+   "id": "25",
+   "part": "CHUTNEY",
+   "clip": "IMG_1623",
+   "in": 0.0,
+   "out": 3.2,
+   "audio": "amb",
+   "label": "Red chutney stirred"
+  },
+  {
+   "id": "26",
+   "part": "CHUTNEY",
+   "clip": "IMG_1624",
+   "in": 0.0,
+   "out": 2.48,
+   "audio": "mute",
+   "label": "Sesame sprinkled on the red chutney"
+  },
+  {
+   "id": "27",
+   "part": "CHUTNEY",
+   "clip": "IMG_1625",
+   "in": 0.0,
+   "out": 4.6,
+   "audio": "mute",
+   "label": "Coriander on the red chutney"
+  },
+  {
+   "id": "28",
+   "part": "SPREAD",
+   "clip": "IMG_1643",
+   "in": 0.0,
+   "out": 2.83,
+   "audio": "mute",
+   "label": "Counter spread: chutneys, kadhi, khaman, dhokla"
+  },
+  {
+   "id": "29",
+   "part": "SPREAD",
+   "clip": "IMG_1644",
+   "in": 0.0,
+   "out": 4.5,
+   "audio": "mute",
+   "label": "Spread, second pass along the trays"
+  },
+  {
+   "id": "30",
+   "part": "TASTING",
+   "clip": "IMG_1651",
+   "in": 2.9,
+   "out": 10.75,
+   "audio": "sync",
+   "label": "Host tastes: 'Aahaha! Mane to mara mummy na haath na dhokla-khaman no taste mali gayo... to tame kyare aavo cho?'"
+  },
+  {
+   "id": "31",
+   "part": "END",
+   "clip": "BLACK",
+   "in": 0,
+   "out": 2.0,
+   "audio": "mute",
+   "label": "SFJ logo end card"
+  }
+ ]
+}
