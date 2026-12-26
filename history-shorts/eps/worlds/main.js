@@ -88,7 +88,7 @@ function poseA(T,sub){SA.uTime.value=T;
  gl1.set(tv2.copy(lB).applyQuaternion(skyB.quaternion).multiplyScalar(R*1.05).add(PBpos),.13,(.55+.75*(ss(4.45,4.6,T)*(1-ss(4.8,4.95,T))+ss(5.05,5.2,T)))*(.9+.1*Math.sin(T*7))*ss(3.9,4.3,T));
  const dp=PBpos.clone().sub(cam.position).normalize(),D=34;wdA.begin();if(!NOWORDS){const c=(yo)=>cam.position.clone().add(dp.clone().multiplyScalar(D)).add(V(-.2,yo,0));const q=cam.quaternion;
   if(T<5.6){WA.c1=c(1.6);WA.q=q.clone()}const c1=WA.c1??c(1.6),qq=WA.q??q;
-  wdA.put(T,[{t:'IF THE',w:7,y:3.4,a:-.5},{t:'SKY',w:9.6,y:-2.1,a:.45,s:19}],c1,qq,2.15);wdA.put(T,[{t:'FALLS',w:11.6,y:-.6,a:2.35,s:19}],c1,qq,3.65);wdA.put(T,[{t:'TONIGHT',w:12.6,y:-.4,a:3.95,s:18}],c1,qq,5.75,{od:.8,sp:1.5})}wdA.end();
+  wdA.put(T,[{t:'IF THE',w:7,y:3.4,a:-.5},{t:'SKY',w:9.6,y:-2.1,a:.45,s:19}],c1,qq,2.15);wdA.put(T,[{t:'FALLS',w:11.6,y:-.6,a:2.35,s:19}],c1,qq,3.65);wdA.put(T,[{t:'TONIGHT',w:12.6,y:-.4,a:3.95,s:18}],c1,qq,5.3,{od:.6,sp:1.2})}wdA.end();
  return sa}
 const WA={};
 const GY=13;

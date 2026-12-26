@@ -91,7 +91,7 @@ put(MG,chime(1175,1.7),.2);put(MG,chime(587,1.7),.16);put(MG-.35,whoosh(.4,1500,
 def ticks(t,d,m,g=.05):
     for i in range(m):putw(t+d*i/m+R.uniform(0,.02),plink(R.uniform(900,2100),.05),g*R.uniform(.5,1),R.uniform(-.5,.5))
 for t,m in((.45,12),(2.35,14),(3.95,16),(8.35,12),(10.75,8),(11.15,14),(11.95,8),(14.75,8),(15.15,12),(16.0,10)):ticks(t,.38,m);putw(t+.36,thunk(170),.12)
-for t in(2.15,3.65,5.75,9.65,13.1):ticks(t,.35,14,.03)
+for t in(2.15,3.65,5.3,9.65,13.1):ticks(t,.35,14,.03)
 fx=fx[:N]*.62*np.interp(x,[0,6.5,6.7,TC-.05,TC,TF+.6,TF+1.5],[1,1,.8,.8,.42,.42,.8])[:,None];wfx=wfx[:N]*.62
 hole=np.interp(x,[TF-.09,TF-.07,TF-.01,TF],[1,.02,.02,1])[:,None]
 rms=lambda y:np.sqrt(np.mean(y**2));env=np.interp(x,[0,5.6,6.7,7.2,13.4,14,16.8,TC,TB-.02,TB,TF-.1,TF+.1,D],[3.3,3.3,1.9,3.1,3.0,4.6,2.0,1.15,1.15,1.35,1.35,3.0,3.4])[:,None]
