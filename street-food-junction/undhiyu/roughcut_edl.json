@@ -1,0 +1,531 @@
+{
+ "segments": [
+  {
+   "id": "01",
+   "part": "HOOK",
+   "clip": "IMG_1784",
+   "in": 3.15,
+   "out": 13.35,
+   "audio": "sync",
+   "label": "Host stirring: 'Are, patang ne dori vagar na chale, jalebi ne fafda vagar na chale... to pachhi Uttarayan na divse Undhiyu vagar kai chaltu hase, vala!'"
+  },
+  {
+   "id": "02",
+   "part": "PREP: SWEET POTATO",
+   "clip": "IMG_1736",
+   "in": 0.0,
+   "out": 4.0,
+   "audio": "amb",
+   "label": "Sweet potato cut"
+  },
+  {
+   "id": "03",
+   "part": "PREP: SWEET POTATO",
+   "clip": "IMG_1738",
+   "in": 0.0,
+   "out": 3.6,
+   "audio": "mute",
+   "label": "Sweet potato chopped on the board (crew chatter muted)"
+  },
+  {
+   "id": "04",
+   "part": "PREP: SWEET POTATO",
+   "clip": "IMG_1740",
+   "in": 0.0,
+   "out": 1.45,
+   "audio": "mute",
+   "label": "Knife + sweet potato (landscape, cropped)",
+   "xcrop": 0.36
+  },
+  {
+   "id": "05",
+   "part": "PREP: SWEET POTATO",
+   "clip": "IMG_1741",
+   "in": 0.0,
+   "out": 2.25,
+   "audio": "amb",
+   "label": "Chopping into cubes"
+  },
+  {
+   "id": "06",
+   "part": "PREP: PURPLE YAM",
+   "clip": "IMG_1742",
+   "in": 0.0,
+   "out": 4.4,
+   "audio": "mute",
+   "label": "Purple yam peeled"
+  },
+  {
+   "id": "07",
+   "part": "PREP: BRINJAL",
+   "clip": "IMG_1743",
+   "in": 0.5,
+   "out": 4.0,
+   "audio": "mute",
+   "label": "Baby brinjal slit for stuffing"
+  },
+  {
+   "id": "08",
+   "part": "PREP: BRINJAL",
+   "clip": "IMG_1745",
+   "in": 0.0,
+   "out": 4.1,
+   "audio": "mute",
+   "label": "Slitting brinjals"
+  },
+  {
+   "id": "09",
+   "part": "PREP: BRINJAL",
+   "clip": "IMG_1746",
+   "in": 0.0,
+   "out": 3.7,
+   "audio": "mute",
+   "label": "Slitting brinjals, pile"
+  },
+  {
+   "id": "10",
+   "part": "PREP: SURAN/YAM",
+   "clip": "IMG_1747",
+   "in": 0.0,
+   "out": 4.3,
+   "audio": "amb",
+   "label": "Peeled yam sliced"
+  },
+  {
+   "id": "11",
+   "part": "PREP: SURAN/YAM",
+   "clip": "IMG_1748",
+   "in": 0.5,
+   "out": 4.5,
+   "audio": "amb",
+   "label": "Slicing"
+  },
+  {
+   "id": "12",
+   "part": "PREP: SURAN/YAM",
+   "clip": "IMG_1749",
+   "in": 0.5,
+   "out": 4.5,
+   "audio": "amb",
+   "label": "Slicing, second angle"
+  },
+  {
+   "id": "13",
+   "part": "PREP: POTATO",
+   "clip": "IMG_1750",
+   "in": 0.0,
+   "out": 3.9,
+   "audio": "amb",
+   "label": "Potato pieces cut"
+  },
+  {
+   "id": "14",
+   "part": "PREP: POTATO",
+   "clip": "IMG_1751",
+   "in": 0.0,
+   "out": 2.7,
+   "audio": "amb",
+   "label": "Cutting potato"
+  },
+  {
+   "id": "15",
+   "part": "PREP: RAW BANANA",
+   "clip": "IMG_1752",
+   "in": 0.0,
+   "out": 2.0,
+   "audio": "mute",
+   "label": "Raw banana"
+  },
+  {
+   "id": "16",
+   "part": "PREP: RAW BANANA",
+   "clip": "IMG_1753",
+   "in": 0.0,
+   "out": 3.0,
+   "audio": "amb",
+   "label": "Raw bananas scored"
+  },
+  {
+   "id": "17",
+   "part": "PREP: RAW BANANA",
+   "clip": "IMG_1754",
+   "in": 0.0,
+   "out": 3.9,
+   "audio": "amb",
+   "label": "Raw banana cut into rounds"
+  },
+  {
+   "id": "18",
+   "part": "PREP: RAW BANANA",
+   "clip": "IMG_1755",
+   "in": 0.0,
+   "out": 3.1,
+   "audio": "amb",
+   "label": "Banana pieces"
+  },
+  {
+   "id": "19",
+   "part": "PREP: PURPLE YAM",
+   "clip": "IMG_1757",
+   "in": 0.0,
+   "out": 5.0,
+   "audio": "amb",
+   "label": "Purple yam cut into wedges"
+  },
+  {
+   "id": "20",
+   "part": "PREP: PURPLE YAM",
+   "clip": "IMG_1758",
+   "in": 0.0,
+   "out": 4.7,
+   "audio": "amb",
+   "label": "Purple yam chopped"
+  },
+  {
+   "id": "21",
+   "part": "PREP: MIX",
+   "clip": "IMG_1759",
+   "in": 1.0,
+   "out": 4.5,
+   "audio": "mute",
+   "label": "Potato + yam on the board (crew chatter muted)"
+  },
+  {
+   "id": "22",
+   "part": "PREP: MIX",
+   "clip": "IMG_1760",
+   "in": 0.0,
+   "out": 2.8,
+   "audio": "amb",
+   "label": "Chopping"
+  },
+  {
+   "id": "23",
+   "part": "PREP: MIX",
+   "clip": "IMG_1761",
+   "in": 0.0,
+   "out": 3.1,
+   "audio": "amb",
+   "label": "Purple yam + potato chopped"
+  },
+  {
+   "id": "24",
+   "part": "PREP: MIX",
+   "clip": "IMG_1762",
+   "in": 0.5,
+   "out": 6.5,
+   "audio": "amb",
+   "label": "All veg pushed into the bowl"
+  },
+  {
+   "id": "25",
+   "part": "FRY",
+   "clip": "IMG_1763",
+   "in": 2.0,
+   "out": 7.5,
+   "audio": "amb",
+   "label": "Veg into hot oil"
+  },
+  {
+   "id": "26",
+   "part": "FRY",
+   "clip": "IMG_1764",
+   "in": 0.0,
+   "out": 3.7,
+   "audio": "amb",
+   "label": "Frying, stirring"
+  },
+  {
+   "id": "27",
+   "part": "FRY",
+   "clip": "IMG_1765",
+   "in": 0.0,
+   "out": 6.0,
+   "audio": "mute",
+   "label": "Frying, lifting with the strainer (landscape, cropped; chatter muted)",
+   "xcrop": 0.34
+  },
+  {
+   "id": "28",
+   "part": "FRY",
+   "clip": "IMG_1766",
+   "in": 0.0,
+   "out": 2.7,
+   "audio": "mute",
+   "label": "Frying, wide (chatter muted)"
+  },
+  {
+   "id": "29",
+   "part": "FRY",
+   "clip": "IMG_1768",
+   "in": 0.0,
+   "out": 5.4,
+   "audio": "amb",
+   "label": "Fried veg in the bowl"
+  },
+  {
+   "id": "30",
+   "part": "FRY",
+   "clip": "IMG_1769",
+   "in": 0.5,
+   "out": 5.0,
+   "audio": "mute",
+   "label": "Fried veg lifted into the bowl (chatter muted)"
+  },
+  {
+   "id": "31",
+   "part": "FRY",
+   "clip": "IMG_1770",
+   "in": 0.0,
+   "out": 4.4,
+   "audio": "mute",
+   "label": "Fried veg close-up (chatter muted)"
+  },
+  {
+   "id": "32",
+   "part": "FRY",
+   "clip": "IMG_1774",
+   "in": 0.0,
+   "out": 6.6,
+   "audio": "amb",
+   "label": "Frying the next batch"
+  },
+  {
+   "id": "33",
+   "part": "STUFFED BRINJAL",
+   "clip": "IMG_1775",
+   "in": 0.0,
+   "out": 5.9,
+   "audio": "mute",
+   "label": "Masala stuffed into brinjals (landscape, cropped)",
+   "xcrop": 0.3
+  },
+  {
+   "id": "34",
+   "part": "STUFFED BRINJAL",
+   "clip": "IMG_1776",
+   "in": 2.0,
+   "out": 7.0,
+   "audio": "mute",
+   "label": "Stuffing brinjals (landscape, cropped)",
+   "xcrop": 0.3
+  },
+  {
+   "id": "35",
+   "part": "STUFFED BRINJAL",
+   "clip": "IMG_1777",
+   "in": 0.3,
+   "out": 4.5,
+   "audio": "mute",
+   "label": "Stuffing, top-down (landscape, cropped)",
+   "xcrop": 0.22
+  },
+  {
+   "id": "36",
+   "part": "COOK",
+   "clip": "IMG_1779",
+   "in": 3.5,
+   "out": 8.9,
+   "audio": "amb",
+   "label": "Host pours oil from the tin"
+  },
+  {
+   "id": "37",
+   "part": "COOK",
+   "clip": "IMG_1780",
+   "in": 2.0,
+   "out": 10.0,
+   "audio": "amb",
+   "label": "Tempering: bay leaf, red chillies, whole spices, masala"
+  },
+  {
+   "id": "38",
+   "part": "COOK",
+   "clip": "IMG_1781",
+   "in": 0.0,
+   "out": 3.4,
+   "audio": "amb",
+   "label": "Masala in the oil"
+  },
+  {
+   "id": "39",
+   "part": "COOK",
+   "clip": "IMG_1782",
+   "in": 0.5,
+   "out": 3.8,
+   "audio": "mute",
+   "label": "Host adds green peas (his first partial take of the hook line removed)"
+  },
+  {
+   "id": "40",
+   "part": "COOK",
+   "clip": "IMG_1783",
+   "in": 0.5,
+   "out": 5.0,
+   "audio": "mute",
+   "label": "Host adds beans"
+  },
+  {
+   "id": "41",
+   "part": "COOK",
+   "clip": "IMG_1785",
+   "in": 0.0,
+   "out": 3.7,
+   "audio": "amb",
+   "label": "Gravy stirred"
+  },
+  {
+   "id": "42",
+   "part": "COOK",
+   "clip": "IMG_1786",
+   "in": 2.2,
+   "out": 11.4,
+   "audio": "sync",
+   "label": "Host tips the fried veg in: 'Aa Undhiyu Uttarayan maate nathi, aa to mara catering na order maate che... Mitro, Uttarayan na divse to hu tamne garam garam ane live Undhiyu j khavdavish'"
+  },
+  {
+   "id": "43",
+   "part": "COOK",
+   "clip": "IMG_1790",
+   "in": 1.4,
+   "out": 6.0,
+   "audio": "sync",
+   "label": "Host pours the green palak: 'Surti green Undhiyu to aa palak vagar adhuru che'"
+  },
+  {
+   "id": "44",
+   "part": "COOK",
+   "clip": "IMG_1791",
+   "in": 4.5,
+   "out": 9.5,
+   "audio": "amb",
+   "label": "Muthia tipped in"
+  },
+  {
+   "id": "45",
+   "part": "COOK",
+   "clip": "IMG_1792",
+   "in": 0.0,
+   "out": 4.85,
+   "audio": "amb",
+   "label": "Stirring the muthia in"
+  },
+  {
+   "id": "46",
+   "part": "COOK",
+   "clip": "IMG_1796",
+   "in": 0.0,
+   "out": 4.75,
+   "audio": "amb",
+   "label": "Simmering, ladle"
+  },
+  {
+   "id": "47",
+   "part": "COOK",
+   "clip": "IMG_1797",
+   "in": 0.0,
+   "out": 1.7,
+   "audio": "amb",
+   "label": "Simmering close"
+  },
+  {
+   "id": "48",
+   "part": "COOK",
+   "clip": "IMG_1798",
+   "in": 0.0,
+   "out": 3.7,
+   "audio": "amb",
+   "label": "Lid on"
+  },
+  {
+   "id": "49",
+   "part": "COOK",
+   "clip": "IMG_1802",
+   "in": 0.5,
+   "out": 5.5,
+   "audio": "mute",
+   "label": "Lid off, steam (chatter muted)"
+  },
+  {
+   "id": "50",
+   "part": "COOK",
+   "clip": "IMG_1803",
+   "in": 1.0,
+   "out": 5.0,
+   "audio": "mute",
+   "label": "Steaming undhiyu stirred (chatter muted)"
+  },
+  {
+   "id": "51",
+   "part": "PURI",
+   "clip": "IMG_1799",
+   "in": 0.0,
+   "out": 5.4,
+   "audio": "amb",
+   "label": "Puri puffing in the oil"
+  },
+  {
+   "id": "52",
+   "part": "PURI",
+   "clip": "IMG_1800",
+   "in": 0.0,
+   "out": 3.3,
+   "audio": "mute",
+   "label": "Puri on the tray (chatter muted)"
+  },
+  {
+   "id": "53",
+   "part": "PURI",
+   "clip": "IMG_1801",
+   "in": 0.0,
+   "out": 5.9,
+   "audio": "mute",
+   "label": "Second puri added (chatter muted)"
+  },
+  {
+   "id": "54",
+   "part": "SERVE",
+   "clip": "IMG_1804",
+   "in": 0.5,
+   "out": 7.5,
+   "audio": "mute",
+   "label": "Hot undhiyu ladled out next to the puris, steam (chatter muted)"
+  },
+  {
+   "id": "55",
+   "part": "OUTRO",
+   "clip": "IMG_1809",
+   "in": 0.0,
+   "out": 4.5,
+   "audio": "mute",
+   "label": "Shop front: SFJ sign, host with the plate (wide)"
+  },
+  {
+   "id": "56",
+   "part": "OUTRO",
+   "clip": "IMG_1809",
+   "in": 10.95,
+   "out": 17.05,
+   "audio": "sync",
+   "label": "Host walks up: 'London ma Uttarayan vakhte patang male ke na male, pan Street Food Junction ni andar live Undhiyu to malshe j'"
+  },
+  {
+   "id": "57",
+   "part": "OUTRO",
+   "clip": "IMG_1814",
+   "in": 0.6,
+   "out": 3.3,
+   "audio": "sync",
+   "label": "Host in the shop: 'To advance order maate thai jao taiyar!'"
+  },
+  {
+   "id": "58",
+   "part": "END",
+   "clip": "BLACK",
+   "in": 0,
+   "out": 2.0,
+   "audio": "mute",
+   "label": "SFJ logo end card"
+  }
+ ]
+}
