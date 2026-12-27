@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SFJ dhokla & khaman reel (video 3) - beat cut on Chogada (Loveyatri), chorus section. Every cut after the hook lands on a beat.
+"""SFJ dhokla & khaman reel (video 3) - beat cut v2 on Chogada (Loveyatri): every rough-cut clip in order, host on camera, chorus drop on the making. Every cut after the hook lands on a beat.
 HLG HDR footage is tone-mapped to SDR. Usage: python3 beatcut.py [--nomusic] [--echo]
 Needs: ffmpeg, numpy, scipy, opencv-python-headless(<5), librosa (beat grid, cached in beats.json)."""
 import json, os, subprocess, sys
@@ -20,8 +20,10 @@ ORANGE = (32, 123, 244)  # BGR of #F47B20
 # ---------------- beat grid ----------------
 beats = np.array(json.load(open(os.path.join(HERE, "beats.json")))["beats"])   # librosa, 129 BPM (0.465 s/beat)
 half = beats
-OFFSET = 93.95                              # song in-point: just before the "Cho-gada tara" chorus (dhol heavy to ~142 s)
-i0 = int(np.argmin(abs(beats - 94.203)))    # first chorus downbeat = beat 0
+HOOK_BEATS = 23                             # host (15) + chef (8) talk on the softer pre-chorus
+ic = int(np.argmin(abs(beats - 94.203)))    # first "Cho-gada tara" chorus downbeat -> lands on the first making shot
+i0 = ic - HOOK_BEATS
+OFFSET = beats[i0]                          # timeline 0 = a beat
 HOOK_H = 0
 def T(k):                                   # timeline time of beat k (k may be fractional)
     j = i0 + k; j0 = int(np.floor(j)); f = j - j0
@@ -31,59 +33,60 @@ D = T(0)
 # ---------------- edit ----------------
 # (clip, h, src_in, kind, audio) ; sync shots play 1x, others are speed-fitted to src_out
 # kind: person | food | walk | still ; audio: amb | mute | (sync handled by LINES)
-SHOTS = [   # (clip, beats, (src_in, src_out|None=1x), kind, audio)
- # ---- hook: payoff first, host VO over it ----
- ("IMG_1622", 4, (0.60,2.40), "food","amb"),      # lid off, steam bursts over masala dhokla
- ("IMG_1629", 3, (3.40,5.20), "food","mute"),     # tadka spooned over khaman
- ("IMG_1643", 3, (0.00,2.40), "food","mute"),     # the counter spread
- ("IMG_1592", 5, (5.75,None), "person","mute"),   # host: 'tamaru pan avu j che ne?'   [whip in]
+SHOTS = [   # v2: EVERY rough-cut clip, in rough-cut order. (clip, beats, (src_in, src_out|None=1x), kind, audio)
+ ("IMG_1592", 15, (0.95,None), "person","mute"),  # host on camera, full line: 'Hu nano hato... tamaru pan avu j che ne?'
  ("IMG_1599", 8, (2.10,None), "person","mute"),   # chef: 'Aavo, e taste ni yaado ne fari taaji kariye'
- # ---- khaman batter ----
+ # ---- khaman batter ----  (chorus drop)
  ("IMG_1600", 2, (1.50,3.20), "food","mute"),     # spices + oil into the besan (landscape, cropped)  [film burn in]
  ("IMG_1601", 1.5, (0.20,1.60), "food","mute"),   # coriander (landscape, cropped)
  ("IMG_1602", 1.5, (0.30,1.70), "food","amb"),    # water in
  ("IMG_1603", 2, (0.50,2.50), "food","mute"),     # mixing
+ ("IMG_1604", 1.5, (0.30,1.80), "food","mute"),   # beating the batter
  # ---- into the steamer ----
  ("IMG_1605", 2, (0.80,2.60), "food","amb"),      # batter poured into the plate
+ ("IMG_1606", 1.5, (0.30,1.80), "food","mute"),   # pouring, second angle
  ("IMG_1617", 6, (0.40,None), "food","mute"),     # chef pours: 'Dar kalake be kalake live j banaviye'
  ("IMG_1607", 1.5, (1.80,3.00), "food","mute"),   # lid on
- ("IMG_1608", 3, (1.00,3.00), "food","amb"),      # lid off, steam, risen khaman  [zoom-through in]
+ ("IMG_1608", 3, (1.00,3.00), "food","amb"),      # lid off, steam  [zoom-through in]
  ("IMG_1609", 1.5, (1.00,2.50), "food","mute"),   # sponge close-up
  # ---- white dhokla ----
+ ("IMG_1615", 1.5, (0.00,1.40), "food","mute"),   # white batter close
  ("IMG_1613", 1.5, (1.30,2.60), "food","mute"),   # lid on
  ("IMG_1614", 6, (0.00,None), "food","mute"),     # lid off + 'Ej desi reet ane ej desi taste'  [zoom-through in]
  # ---- masala dhokla ----
- ("IMG_1618", 1.5, (0.50,2.50), "food","mute"),   # coriander sprinkled
- ("IMG_1619", 1.5, (1.50,3.50), "food","mute"),   # red chilli sprinkled
+ ("IMG_1618", 1.5, (0.50,2.50), "food","mute"),   # coriander
+ ("IMG_1619", 1.5, (1.50,3.50), "food","mute"),   # red chilli
+ ("IMG_1622", 3, (0.60,2.60), "food","amb"),      # lid off, steam burst
  # ---- cut + tadka ----
  ("IMG_1626", 2, (3.00,5.90), "food","mute"),     # knife through the khaman
  ("IMG_1627", 1, (1.50,3.00), "food","mute"),     # squares
- ("IMG_1616", 2, (0.00,2.40), "food","amb"),      # tadka sizzling (stabilised)  [film burn in]
+ ("IMG_1616", 2, (0.00,2.40), "food","amb"),      # tadka sizzling  [film burn in]
  ("IMG_1629", 3, (0.30,2.40), "food","amb"),      # tadka over the khaman  [zoom-through in]
  ("IMG_1630", 2, (0.50,2.50), "food","mute"),     # tossed khaman
  # ---- chutney + spread ----
- ("IMG_1623", 1.5, (0.00,1.60), "food","amb"),    # red chutney stirred (stabilised)
+ ("IMG_1623", 1.5, (0.00,1.60), "food","amb"),    # red chutney stirred
  ("IMG_1624", 1.5, (0.20,1.60), "food","mute"),   # sesame
  ("IMG_1625", 1.5, (1.00,3.00), "food","mute"),   # coriander
- ("IMG_1648", 2.5, (0.00,2.40), "food","mute"),   # counter spread
+ ("IMG_1643", 2.5, (0.00,2.40), "food","mute"),   # counter spread
+ ("IMG_1644", 2.5, (0.00,2.50), "food","mute"),   # spread, second pass
  # ---- tasting ----
  ("IMG_1651", 13, (4.70,None), "person","mute"),  # 'Aahaha! ...mummy na haath na dhokla-khaman no taste... tame kyare aavo cho?'  [whip in]
  ("END",      5, (0,0),     "end","mute"),        # SFJ logo
 ]
-STAB = {c: os.path.join(HERE, "..", "media", "stab3", f"{c}.mp4") for c in ["IMG_1616", "IMG_1623"]}   # vidstab only where it measurably helped
+STAB = {}   # v2: every clip plays as shot (no stabilised versions)
 def vsrc(clip):
     return (STAB[clip], "format=gbrp") if clip in STAB else (os.path.join(RAW, clip + ".MOV"), TONEMAP)
 RAMPS = {}
 CROPX = {"IMG_1600": 0.32, "IMG_1601": 0.39}
 FRAMING = {}
 LINES = [   # (clip, src_in, src_out, anchor clip, speech_on, speech_off, gain_db)
- ("IMG_1592", 0.95, 5.45, "IMG_1622", 1.00, 5.40, 0),   # host VO over the hook food shots
- ("IMG_1592", 5.75, 8.10, "IMG_1592", 5.85, 8.00, 0),
- ("IMG_1599", 2.10, 5.85, "IMG_1599", 2.20, 5.80, 0),
- ("IMG_1617", 0.40, 3.10, "IMG_1617", 0.50, 2.90, 0),
- ("IMG_1614", 0.00, 2.85, "IMG_1614", 0.10, 2.75, 0),
- ("IMG_1651", 4.70, 10.70, "IMG_1651", 4.80, 10.60, 1),
+ ("IMG_1592", 0.95, 8.10, "IMG_1592", 1.00, 8.05, 5),   # host, on camera, +5 dB
+ ("IMG_1599", 2.10, 5.85, "IMG_1599", 2.20, 5.80, 2),
+ ("IMG_1617", 0.40, 3.10, "IMG_1617", 0.50, 2.90, 2),
+ ("IMG_1614", 0.00, 2.85, "IMG_1614", 0.10, 2.75, 2),
+ ("IMG_1651", 4.70, 10.70, "IMG_1651", 4.80, 10.60, 5), # host tasting, +5 dB
 ]
+HOST = {"IMG_1592", "IMG_1651"}
 _names = [x[0] for x in SHOTS]
 LINES = [(c, a_, b_, _names.index(an), on, off, g) for c, a_, b_, an, on, off, g in LINES]
 FACES = {}
@@ -282,8 +285,8 @@ def si(clip, nth=0): return [i for i, x in enumerate(SHOTS) if x[0] == clip][nth
 def CAP_LIST():
     E = "\U0001F440"
     return [
-     (0.05, tl[2][1] - 0.05, 0.40, [("Missing mummy's", "yel"), ("dhokla? " + E, "w")]),
-     (tl[3][0] + 0.06, tl[3][1] - 0.05, 0.22, [("Tamaru pan", "yel"), ("avu j che ne?", "w")]),
+     (at("IMG_1592", 1.00), at("IMG_1592", 5.60), 0.22, [("Missing mummy's", "yel"), ("dhokla? " + E, "w")]),
+     (at("IMG_1592", 5.80), tl[0][1] - 0.05, 0.22, [("Tamaru pan", "yel"), ("avu j che ne?", "w")]),
      (at("IMG_1599", 2.20), tl[si("IMG_1599")][1] - 0.05, 0.20, [("Yaado taaji", "yel"), ("kariye!", "w")]),
      (at("IMG_1617", 0.50), tl[si("IMG_1617")][1] - 0.05, 0.70, [("Dar 1-2 kalake", "yel"), ("fresh!", "w")]),
      (at("IMG_1614", 0.10), tl[si("IMG_1614")][1] - 0.05, 0.30, [("Ej desi reet,", "yel"), ("ej desi taste!", "w")]),
@@ -374,11 +377,10 @@ def transform(img, z, c, face):
 TRANS = {}
 def set_trans():
     names = [s[0] for s in SHOTS]
-    TRANS[names.index("IMG_1592")] = "whip"
     TRANS[names.index("IMG_1651")] = "whip"
     TRANS[names.index("IMG_1608")] = "zoomthru"
     TRANS[names.index("IMG_1614")] = "zoomthru"
-    TRANS[[i for i, n in enumerate(names) if n == "IMG_1629"][1]] = "zoomthru"
+    TRANS[names.index("IMG_1629")] = "zoomthru"
 set_trans()
 K = 4   # frames each side of a whip / zoom-through
 
@@ -528,7 +530,7 @@ def film_burn(fr, tt):
     return fr
 
 # ---------------- video ----------------
-name = "SFJ_dhokla_beatcut_v1" + ("" if NOECHO else "_echo") + ("_nomusic" if NOMUSIC else "")
+name = "SFJ_dhokla_beatcut_v2" + ("" if NOECHO else "_echo") + ("_nomusic" if NOMUSIC else "")
 vtmp = os.path.join(OUT, "tmp_" + name + "_video.mp4")
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", vtmp], stdin=subprocess.PIPE)
@@ -612,7 +614,7 @@ for clip, a, b, si, on, off, gdb in LINES:
     e = sosfilt(bp, x).astype(np.float32) * 10 ** (-14 / 20)         # ONE clean repeat, 350 ms, -14 dB, lows/highs cut
     d = st + int(0.35 * SR)
     if not NOECHO: voice[d:d + len(e)] += e[:max(0, N - d)]
-    speech.append((tl[si][0] + on - a, tl[si][0] + off - a))
+    speech.append((tl[si][0] + on - a, tl[si][0] + off - a, clip in HOST))
 for idx, s in enumerate(SHOTS):
     if s[4] != "amb": continue
     # v8: kitchen sound always plays at REAL speed (sped-up clatter against the dhol made the music feel sped up)
@@ -629,25 +631,29 @@ pts = [(0, duck * 0.0), (0.35, duck)]   # start under the hook line, fade-in
 env_t, env_v = [], []
 g = np.full(N, base, np.float32)
 def ramp(x): x = np.clip(x, 0, 1); return 0.5 - 0.5 * np.cos(np.pi * x)   # smooth S-curve
-for i, (s0, s1) in enumerate(speech):
-    att = 1.0 if i == len(speech) - 1 else 0.6                        # music fades down over 0.6 s before each line
-    if i == 0: att = 0.3                                              # hook: the dhol hits full on frame 1, then glides under the VO
-    duck = 10 ** ((-12 if i == 0 else -19) / 20)
-    rel = 0.6                                                         # and fades back up over 0.6 s after it
-    s1e = s1                                                          # music starts rising the moment the line ends
+# v2: natural ducking - host lines duck deeper (-22 dB, voice +3 dB), others -19 dB; slow S-curve fades (0.8 s);
+# lines closer than 1.5 s are bridged so the music never pumps up between them
+segs = []
+for s0, s1, host in sorted(speech):
+    dd = -22 if host else -19
+    if segs and s0 - segs[-1][1] < 1.5: segs[-1] = [segs[-1][0], max(segs[-1][1], s1), min(segs[-1][2], dd)]
+    else: segs.append([s0, s1, dd])
+for s0, s1, dd in segs:
+    duck = 10 ** (dd / 20); att = rel = 0.8
     m = np.ones(N, np.float32)
     r1 = (t >= s0 - att) & (t < s0); m[r1] = 1 - (1 - duck) * ramp((t[r1] - (s0 - att)) / att)
-    m[(t >= s0) & (t < s1e)] = duck
-    r2 = (t >= s1e) & (t < s1e + rel); m[r2] = duck + (1 - duck) * ramp((t[r2] - s1e) / rel)
+    m[(t >= s0) & (t < s1)] = duck
+    r2 = (t >= s1) & (t < s1 + rel); m[r2] = duck + (1 - duck) * ramp((t[r2] - s1) / rel)
+    if s0 < att: m[t < s0] = duck                                     # opening line: music starts already under him
     g = np.minimum(g, m)
-g[t < 0.02] *= t[t < 0.02] / 0.02                                   # no fade-in: hit on frame 1
+fi = t < 0.6; g[fi] *= ramp(t[fi] / 0.6)                            # soft fade-in under the host
 FO = TOTAL - tl[-1][0]                                               # fade-out across the whole logo card
 fo = (t > TOTAL - FO); g[fo] *= ramp((TOTAL - t[fo]) / FO)
 raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{OFFSET:.4f}", "-t", f"{TOTAL + 1:.3f}", "-i", SONG, "-ac", "2", "-ar", str(SR),
                       "-f", "f32le", "-"], capture_output=True, check=True).stdout
 mus = np.frombuffer(raw, np.float32).reshape(-1, 2)[:N].copy()
 mus = np.pad(mus, ((0, N - len(mus)), (0, 0)))
-mus *= (10 ** (3 / 20)) * g[:, None]
+mus *= (10 ** (0 / 20)) * g[:, None]
 # film-burn SFX: whoosh swelling into the cut + soft low thump + film crackle tail; a lighter whoosh on the whip
 def sfx_burn(seed, dur_pre=0.45, dur_post=0.7, gain=1.0):
     r = np.random.default_rng(seed); n1, n2 = int(dur_pre * SR), int(dur_post * SR)
