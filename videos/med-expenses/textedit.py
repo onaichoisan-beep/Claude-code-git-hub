@@ -266,7 +266,7 @@ for i, s in enumerate(SHOTS):
     fo = XD if XFADE and i + 1 < len(SHOTS) else 0.06
     t1 = t1 + (XD if XFADE and i + 1 < len(SHOTS) else 0) - (0 if XFADE else 0)
     chain.append(f"[{k}:v]format=rgba,fade=t=in:st={t0 + (XD*0.5 if XFADE and i else 0)}:d={fi}:alpha=1,fade=t=out:st={t1-fo}:d={fo}:alpha=1[x{k}]")
-    yy = spec.get("MID_Y", 0.5) if MID else s.get('ty', 0.40)
+    yy = s.get("my", spec.get("MID_Y", 0.5)) if MID else s.get('ty', 0.40)
     chain.append(f"[{last}][x{k}]overlay=0:{int(FH*yy) - h//2}:enable='between(t,{t0},{t1})'[o{k}]"); last = f"o{k}"
 
 # single white flash on a hard cut (FLASH = time), no crossfade
