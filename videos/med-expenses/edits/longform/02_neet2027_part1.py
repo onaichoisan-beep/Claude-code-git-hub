@@ -1,0 +1,103 @@
+# Long video "NEET 2027: Agar tumhe 120 din wapas mil jaayein?" · PART 1 (hook, intro, steps 1-3, recap, part-2 teaser).
+# Talking head recorded by the creator (Drive folder "tips": IMG_9580..9586), edited in the reference style.
+WORDS = "/tmp/claude-0/s/061544474447/scratchpad/p1/words.json"
+GAP = 0.55
+SEGS = [   # (id, clip, in, out, caption text in Roman Hinglish)
+    ("h1", "IMG_9580", 0.70, 4.78, "Imagine karo. June 2027. NEET ka result aa gaya hai."),
+    ("h2", "IMG_9580", 6.80, 11.45, "Tum phone pe apna roll number daalte ho… aur tumhara naam list mein nahi hai."),
+    ("h3", "IMG_9580", 12.48, 13.98, "Ab main tumse ek sawaal poochta hoon."),
+    ("h4", "IMG_9580", 14.96, 18.85, "Agar main tumhe 120 din wapas de doon… toh kya karoge?"),
+    ("h5", "IMG_9580", 19.42, 24.60, "Kyunki pichle saal bhi 1 January ko tumne kaha tha: is baar pakka."),
+    ("h6", "IMG_9580", 27.60, 34.75, "Shayad ghar mein kuch hua. Tabiyat kharab hui. Ya dimaag mein ek ladai chal rahi thi, jo sirf tum jaante ho."),
+    ("h7", "IMG_9580", 35.20, 37.65, "Wo sab tumhari galti nahi thi."),
+    ("h8", "IMG_9580", 38.02, 40.38, "Par wo reels? Raat ke 2 baje tak scrolling?"),
+    ("h9", "IMG_9580", 41.70, 44.66, "Wo 'bas 5 minute'… wo tumhari choice thi."),
+    ("h10", "IMG_9580", 45.42, 46.60, "Toh good news suno."),
+    ("h11", "IMG_9580", 47.02, 53.20, "Wo 120 din abhi tumhare paas hain. Aaj 1 January hai. NEET 2027."),
+    ("i1", "IMG_9581", 0.00, 9.90, "Hey everyone, mera naam Rishish hai. Main second year MBBS student hoon, maine NEET first attempt mein clear kiya tha, aur aaj ek government medical college mein padhta hoon."),
+    ("i2", "IMG_9581", 17.96, 25.90, "Aur agar mujhe aaj 1 January se NEET 2027 ki taiyari karni hoti, toh ye wo exact plan hai jo main aaj se follow karta."),
+    ("i3", "IMG_9581", 33.72, 39.10, "6 steps. Koi gyaan nahi, koi faltu baat nahi. Bas end tak dekhna."),
+    ("s1a", "IMG_9582", 0.00, 2.70, "Step 1. Pehle hisaab lagao."),
+    ("s1b", "IMG_9582", 3.20, 5.20, "Phone kholo, screen time dekho."),
+    ("s1c", "IMG_9582", 5.84, 7.64, "Maan lo 3 ghante roz."),
+    ("s1d", "IMG_9582", 7.98, 12.42, "Sunne mein kam lagta hai. Ab isko 120 din se multiply karo."),
+    ("s1e", "IMG_9582", 12.76, 18.46, "360 ghante. Matlab poore 15 din. Din aur raat, sirf aur sirf scrolling."),
+    ("s1f", "IMG_9582", 20.10, 34.76, "Tumhe poori Bio NCERT ek baar padhne ke liye utna time bhi nahi chahiye. Main tumhe phone chhodne ko nahi bol raha. Bas roz ke 2 ghante wapas le lo. 120 din mein wo 240 ghante hain."),
+    ("s1g", "IMG_9582", 41.06, 44.45, "Aur 240 ghante ek rank badalne ke liye kaafi hain."),
+    ("s2a", "IMG_9583", 3.50, 4.58, "Step 2."),
+    ("s2b", "IMG_9583", 4.94, 11.02, "Main MBBS kar raha hoon, toh ek cheez main tumhe doctor ki tarah samjhaata hoon."),
+    ("s2c", "IMG_9583", 12.86, 22.32, "Jab doctor dawai likhta hai, toh wo 'jitna mann kare utna kha lo' nahi likhta. Wo likhta hai: dose kitni, din mein kitni baar, kitne din tak."),
+    ("s2d", "IMG_9583", 23.66, 26.58, "Tumhari padhai bhi bilkul aisi hi honi chahiye."),
+    ("s2e", "IMG_9583", 30.06, 37.88, "Biology NCERT mein Class 11th aur 12th milakar around 32 chapters hain. Tumhare paas 120 din hain."),
+    ("s2f", "IMG_9583", 38.86, 45.72, "Toh prescription hai: roz ek chapter. 120 din mein poori NCERT teen baar se zyada ho jayegi."),
+    ("s2g", "IMG_9583", 46.28, 52.74, "Physics mein roz 30 se 40 questions karo. Chemistry mein roz ek topic aur uske questions solve karo."),
+    ("s2h", "IMG_9583", 58.32, 64.60, "Ye dose bahut chhoti lagti hai, par dawai ka kaam dose se nahi, consistency se poora hota hai."),
+    ("s2i", "IMG_9583", 70.36, 76.70, "Ek din das goli kha loge toh usse kuch nahi hoga. Tumhe das din, ek goli khaani hoti hai."),
+    ("s3a", "IMG_9585", 0.00, 12.38, "Step 3. Hospital mein patient aata hai toh sabse pehle vitals check hote hain: BP, pulse, temperature. Vitals batate hain andar kya chal raha hai. Tumhare mock test tumhare vitals hain."),
+    ("s3b", "IMG_9585", 13.24, 19.38, "Par zyada tar aspirants kya karte hain? Mock test dete hain aur chhod dete hain. Analysis bilkul nahi karte."),
+    ("s3c", "IMG_9585", 21.72, 25.18, "Ye waise hi hai jaise BP naapo aur report phaad do."),
+    ("s3d", "IMG_9585", 25.72, 35.10, "Har mock ke baad ek ghanta sirf analysis. Galat kyun hua? Concept nahi aata tha, silly mistake thi, ya time khatam hua? Ye tumhe check karna hai."),
+    ("s3e", "IMG_9585", 35.80, 40.12, "Har hafte, kam se kam, ek full test diya karo."),
+    ("s3f", "IMG_9585", 48.00, 54.60, "Har ek honest analysis tumhe utna sikha dega, jitna tum 100 videos dekh ke nahi seekhoge."),
+    ("r1", "IMG_9586", 2.02, 12.80, "Toh abhi tak: Step 1 mein 240 ghante wapas liye. Step 2 mein padhai ka prescription likha. Step 3 mein mock ko vitals ki tarah padhna seekha."),
+    ("r2", "IMG_9586", 14.26, 20.30, "Is video ka Part 2 main iske baad upload karunga."),
+    ("r3", "IMG_9586", 20.98, 24.72, "Toh tab tak like karo, aur Part 2 ke liye subscribe karo."),
+]
+B = lambda clip, i=0.0, by=0.5, **k: dict(clip=clip, **{"in": i, "by": by}, **k)
+OVER = [   # (segment, kind, params, start, end)   start/end relative to the segment; end None = segment end
+    # ---- HOOK: cinematic B-roll + giant words
+    ("h1", "broll", B("sunset-over-field", 0.0, 0.55, text="JUNE 2027"), 0, None),
+    ("h2", "broll", B("hospital-building-sunny-pan", 2.0, 0.5, text="RESULT"), 0, 2.0),
+    ("h2", "mg", dict(type="result"), 2.0, None),
+    ("h4", "broll", B("lecture-hall-empty-pan", 3.87, 0.55, text="120 DIN", color=(255, 212, 0)), 0, None),
+    ("h5", "broll", B("library-shelves-1", 0.4, 0.6, text="\"IS BAAR PAKKA\""), 0, None),
+    ("h6", "broll", B("sky-birds-over-roof", 0.0, 0.5), 0, 2.2),
+    ("h6", "broll", B("campus-rainy-road", 0.0, 0.5, text="LADAI"), 2.2, None),
+    ("h8", "mg", dict(type="phone", text="RAAT 2 BAJE"), 0, None),
+    ("h9", "black", dict(text="CHOICE"), 2.0, None),
+    ("h11", "broll", B("ride-entering-college-gate", 0.2, 0.45), 0, 1.1),
+    ("h11", "broll", B("campus-tree-tunnel-path", 0.7, 0.6, text="120 DIN", color=(255, 212, 0)), 1.1, 3.9),
+    ("h11", "mg", dict(type="calendar", day="1", month="JANUARY 2027", sub="NEET 2027 shuru"), 3.9, None),
+    # ---- INTRO
+    ("i1", "lower", dict(title="Rishish", sub="2nd year MBBS · NEET cleared in 1st attempt"), 0.8, 6.5),
+    ("i2", "broll", B("lab-lighting-spirit-lamp-wide", 2.2, 0.8), 2.6, 4.6),
+    ("i3", "mg", dict(type="journey", open=0, title="6 STEPS · NEET 2027 PLAN", sub="koi gyaan nahi, bas plan"), 0, None),
+    # ---- STEP 1
+    ("s1a", "mg", dict(type="journey", open=0, new=1, title="STEP 1", sub="120 din ka hisaab"), 0, None),
+    ("s1d", "mg", dict(type="counter", title="screen time", lines=[("3 ghante roz", None), ("× 120 din", None)], gap=1.0), 2.0, None),
+    ("s1e", "mg", dict(type="counter", title="3 ghante × 120 din", lines=[("{n} ghante", 360), ("= 15 DIN", None)], gap=1.6), 0, None),
+    ("s1f", "broll", B("library-shelves-2", 1.2, 0.55), 0, 3.0),
+    ("s1f", "mg", dict(type="counter", title="bas 2 ghante wapas lo", lines=[("2 ghante × 120 din", None), ("{n} GHANTE", 240)], gap=1.0), 9.6, None),
+    # ---- STEP 2
+    ("s2a", "mg", dict(type="journey", open=1, new=2, title="STEP 2", sub="padhai = prescription", labels=["240 ghante", "", "", "", "", ""]), 0, None),
+    ("s2b", "broll", B("practical-bp-measurement", 8.9, 0.55), 2.6, 5.0),
+    ("s2c", "mg", dict(type="rx", head="Doctor ka prescription", lines=["Dose: kitni?", "Kitni baar: din mein?", "Kitne din tak?"], **{"from": 2.6}, gap=2.3), 0, None),
+    ("s2e", "mg", dict(type="counter", title="Biology NCERT · Class 11 + 12", lines=[("{n} chapters", 32), ("120 DIN", None)], gap=2.6), 0, None),
+    ("s2f", "mg", dict(type="rx", head="NEET 2027 · 120 din", lines=["Bio NCERT: 1 chapter · roz", "120 din = 3+ baar NCERT"], **{"from": 1.0}, gap=2.6), 0, None),
+    ("s2g", "mg", dict(type="rx", head="NEET 2027 · 120 din", lines=["Bio NCERT: 1 chapter · roz", "120 din = 3+ baar NCERT", "Physics: 30-40 questions · roz", "Chemistry: 1 topic + questions"], shown=2, **{"from": -2.6}, gap=2.6), 0, None),
+    ("s2h", "mg", dict(type="quote", lines=["DOSE NAHI,", "CONSISTENCY."], hl=1), 3.2, None),
+    ("s2i", "broll", B("lab-testtube-over-flame-1", 0.5, 0.6), 3.2, None),
+    # ---- STEP 3
+    ("s3a", "mg", dict(type="journey", open=2, new=3, title="STEP 3", sub="mock test = vitals", labels=["240 ghante", "Prescription", "", "", "", ""]), 0, 2.4),
+    ("s3a", "broll", B("practical-bp-measurement", 9.5, 0.55), 4.6, 8.2),
+    ("s3a", "mg", dict(type="vitals", text="MOCK = VITALS", sub="tumhare mock test tumhare vitals hain"), 8.2, None),
+    ("s3c", "mg", dict(type="quote", lines=["BP NAAPO", "AUR REPORT PHAAD DO?"], hl=1), 1.0, None),
+    ("s3d", "mg", dict(type="tags", title="Galat kyun hua?"), 2.6, None),
+    ("s3e", "mg", dict(type="counter", title="har hafte, kam se kam", lines=[("1 FULL MOCK", None)], gap=1.0), 0.6, None),
+    ("s3f", "mg", dict(type="quote", lines=["1 HONEST ANALYSIS", "> 100 VIDEOS"], hl=1), 2.6, None),
+    # ---- RECAP + PART 2
+    ("r1", "mg", dict(type="journey", open=3, ticks=3, title="ABHI TAK", sub="3 steps done", labels=["240 ghante", "Prescription", "Vitals", "", "", ""]), 0, None),
+    ("r3", "mg", dict(type="end", text="PART 2", sub="jald aa raha hai"), 1.2, None),
+]
+NO_AUTO = ["h1", "h2", "h3", "s1a", "s2a", "s3a", "r1"]
+AUTO_BROLL = [("lab-reagent-bottle-in-hand", 2.13, 0.55), ("practical-microscope-coat-glasses", 4.27, 0.45), ("lecture-blackboard-class", 1.1, 0.5),
+              ("lab-burning-paper-flame", 0.17, 0.7), ("lab-hall-pan", 3.03, 0.5), ("lab-testtube-holder-close", 1.0, 0.55),
+              ("lab-bench-glowing-box-batch", 0.0, 0.6), ("practical-hall-microscopes-crowd", 0.0, 0.55), ("lecture-batch-in-coats-from-back", 0.0, 0.55),
+              ("corridor-batch-walking-ahead", 0.0, 0.5), ("lab-spirit-lamp-topview", 0.0, 0.5), ("hospital-empty-ward-beds", 0.0, 0.55)]
+HIGHLIGHT = {"neet", "2027", "result", "naam", "reels", "choice", "ladai", "pakka", "step", "hisaab", "screen", "ghante", "din", "prescription",
+             "dose", "consistency", "ncert", "chapter", "chapters", "vitals", "mock", "analysis", "bp", "doctor", "subscribe", "part", "plan", "rank"}
+SFX = [("h1", 0.0, "Lit_heartbeat1", -10), ("h1", 0.05, "Quick_whoosh", -14), ("h2", 2.5, "Lit_whoosh_impact", -12), ("h4", 0.0, "Quick_whoosh2", -14),
+       ("h5", 0.0, "Quick_whoosh", -14), ("h6", 2.2, "Quick_whoosh2", -14), ("h8", 0.0, "Lit_Whoosh", -16), ("h9", 2.0, "Lit_Dual_impact", -10),
+       ("h11", 1.1, "My_fav_whoosh", -14), ("s1a", 0.85, "Quick_whoosh3", -16), ("s2a", 0.85, "Quick_whoosh3", -16), ("s3a", 0.85, "Quick_whoosh3", -16),
+       ("s3a", 8.2, "Beeping_Sound_Effect", -20), ("s2h", 3.2, "Quick_whoosh", -16), ("s3c", 1.0, "Quick_whoosh", -16), ("s3f", 2.6, "Quick_whoosh", -16),
+       ("r3", 1.2, "Lit_whoosh_impact", -14)]
