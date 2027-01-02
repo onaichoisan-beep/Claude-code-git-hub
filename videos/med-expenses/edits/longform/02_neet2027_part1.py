@@ -76,7 +76,7 @@ OVER = [   # (segment, kind, params, start, end)   start/end relative to the seg
     ("s2f", "mg", dict(type="rx", head="NEET 2027 · 120 din", lines=["Bio NCERT: 1 chapter · roz", "120 din = 3+ baar NCERT"], **{"from": 1.0}, gap=2.6), 0, None),
     ("s2g", "mg", dict(type="rx", head="NEET 2027 · 120 din", lines=["Bio NCERT: 1 chapter · roz", "120 din = 3+ baar NCERT", "Physics: 30-40 questions · roz", "Chemistry: 1 topic + questions"], shown=2, **{"from": -2.6}, gap=2.6), 0, None),
     ("s2h", "mg", dict(type="quote", lines=["DOSE NAHI,", "CONSISTENCY."], hl=1), 3.2, None),
-    ("s2i", "broll", B("lab-testtube-over-flame-1", 0.5, 0.6), 3.2, None),
+    ("s2i", "broll", B("lab-testtube-over-flame-1", 0.5, 0.2), 3.2, None),
     # ---- STEP 3
     ("s3a", "mg", dict(type="journey", open=2, new=3, title="STEP 3", sub="mock test = vitals", labels=["240 ghante", "Prescription", "", "", "", ""]), 0, 2.4),
     ("s3a", "broll", B("practical-bp-measurement", 9.5, 0.55), 4.6, 8.2),

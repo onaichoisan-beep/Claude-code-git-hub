@@ -246,8 +246,9 @@ MG = dict(journey=mg_journey, counter=mg_counter, quote=mg_quote, rx=mg_rx, vita
 
 def lower(fr, r, p):
     a = ease(r / 0.35); x = int(-700 + 760 * a)
-    d = ImageDraw.Draw(fr); d.rounded_rectangle((x, 800, x + 640, 940), 18, fill=(20, 20, 20, 230)); d.rectangle((x, 800, x + 14, 940), fill=Y)
-    d.text((x + 44, 815), p["title"], font=F("Inter-Bold.ttf", 52), fill=(255, 255, 255)); d.text((x + 44, 885), p["sub"], font=F("Inter-Medium.ttf", 32), fill=(210, 210, 210))
+    d = ImageDraw.Draw(fr); sw = max(640, int(F("Inter-Medium.ttf", 32).getlength(p["sub"])) + 90)
+    d.rounded_rectangle((x, 640, x + sw, 780), 18, fill=(20, 20, 20, 230)); d.rectangle((x, 640, x + 14, 780), fill=Y)
+    d.text((x + 44, 655), p["title"], font=F("Inter-Bold.ttf", 52), fill=(255, 255, 255)); d.text((x + 44, 725), p["sub"], font=F("Inter-Medium.ttf", 32), fill=(210, 210, 210))
 
 # captions: short chunks, one highlighted word in a yellow box (reference style)
 HL = {w.lower() for w in E.get("HIGHLIGHT", [])}
@@ -294,8 +295,8 @@ dec = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", aroll, "-f", "rawv
 enc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-crf", "20",
                         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{END:.3f}", OUT], stdin=subprocess.PIPE)
-readers = {}; fsz = W * H * 3; n = 0; WMF = F("Inter-Medium.ttf", 30)
-while True:
+readers = {}; fsz = W * H * 3; n = 0; WMF = F("Inter-Medium.ttf", 30); NF = int(round(END * FPS))
+while n < NF:
     buf = dec.stdout.read(fsz)
     if len(buf) < fsz: break
     t = n / FPS; fr = Image.frombuffer("RGB", (W, H), buf).convert("RGBA"); full = False
