@@ -327,5 +327,5 @@ while n < NF:
     enc.stdin.write(fr.convert("RGB").tobytes()); n += 1
     if n % 900 == 0: print(f"  {n / FPS:.0f}s / {END:.0f}s", flush=True)
 for r_ in readers.values(): r_.kill()
-enc.stdin.close(); enc.wait(); dec.wait()
+enc.stdin.close(); enc.wait(); dec.kill(); dec.wait()
 print("done", OUT, f"{END:.1f}s")
